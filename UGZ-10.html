@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>UGZ-10 - REVISION: ABIOTIC FACTORS (WATER, SOIL, LIGHT, TEMPERATURE) AND BIOTIC FACTORS (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["\\(", "\\)"]],
+                displayMath: [["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .qb-sec-bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:10px 12px 0; }
+        .qb-sec-chip { padding:6px 12px; border-radius:40px; font-size:0.8rem; font-weight:700; background:#1e3a2f; color:#d1fae5; border:1px solid #2d6a4f; }
+        .qb-sec-chip.now { background:#10b981; color:#fff; border-color:#10b981; }
+        .qb-sec-chip.done { background:#064e3b; color:#6ee7b7; opacity:0.7; }
+        .qb-sec-chip.locked { opacity:0.45; }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    
+        .qb-sent { text-indent: 1.5em; margin: 0 0 0.4em; line-height: 1.7; }
+        .qb-match-prompt { font-weight: 700; margin-bottom: 8px; }
+        .qb-match-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 0.95rem; }
+        .qb-match-table th, .qb-match-table td { border: 1px solid var(--border-light); padding: 8px 10px; vertical-align: top; text-align: left; }
+        .qb-match-table th { background: var(--border-light); font-weight: 700; }
+        .qb-match-num { width: 2em; font-weight: 700; color: var(--accent); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">15:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div id="qbSectionBar" class="qb-sec-bar"></div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> UGZ-10 - UGTRB ZOOLOGY</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "UGTRB ZOOLOGY",
+        testNo: "UGZ-10",
+        date: "30/11/2026",
+        subject: "UGTRB ZOOLOGY",
+        topic: "REVISION: ABIOTIC FACTORS (WATER, SOIL, LIGHT, TEMPERATURE) AND BIOTIC FACTORS",
+        duration: "15",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"What do fungi do while absorbing nutrients from the plants and animals they consume?","ta":"தாவரங்கள் மற்றும் விலங்குகளிடமிருந்து ஊட்டச்சத்துக்களை உறிஞ்சும் போது பூஞ்சைகள் என்ன செய்கின்றன?","optionsEn":["They release enzymes which break down dead organic matter","They excrete soil and micro-organisms","They form the first grazing link in a pond","They stop nutrient recycling"],"optionsTa":["இறந்த கரிமப் பொருட்களை சிதைக்கும் நொதிகளை வெளியிடுகின்றன","மண் மற்றும் நுண்ணுயிரிகளை வெளியேற்றுகின்றன","குளத்தில் முதல் மேய்ச்சல் இணைப்பை உருவாக்குகின்றன","ஊட்டச்சத்து மறுசுழற்சியை நிறுத்துகின்றன"],"answer":0},{"type":"mcq","en":"Which three elements are explicitly named together under Nutrient Cycle as entering the food chain when plants obtain them from the soil?","ta":"தாவரங்கள் மண்ணிலிருந்து பெறும்போது ஊட்டச்சத்து சுழற்சியின் கீழ் உணவுச் சங்கிலியில் நுழையும் மூன்று தனிமங்கள் எவை?","optionsEn":["Carbon, nitrogen, and phosphorus","Gold, silver, and mercury","Neon, argon, and krypton","Hydrogen, helium, and boron"],"optionsTa":["கார்பன், நைட்ரஜன் மற்றும் பாஸ்பரஸ்","தங்கம், வெள்ளி மற்றும் பாதரசம்","நியான், ஆர்கான் மற்றும் கிரிப்டான்","ஹைட்ரஜன், ஹீலியம் மற்றும் போரான்"],"answer":0},{"type":"mcq","en":"According to `biotic 10 (1).pdf`, what do plants need for photosynthesis?","ta":"`biotic 10 (1).pdf` இன் படி, ஒளிச்சேர்க்கைக்கு தாவரங்களுக்கு என்ன தேவை?","optionsEn":["Sunlight and nutrients of the soil","Dead animal carcasses only","Secondary and tertiary consumers only","Nitrogen fixation without soil or sunlight"],"optionsTa":["சூரிய ஒளி மற்றும் மண்ணின் ஊட்டச்சத்துக்கள்","இறந்த விலங்குகளின் உடல்கள் மட்டும்","இரண்டாம் நிலை மற்றும் மூன்றாம் நிலை நுகர்வோர் மட்டும்","மண் அல்லது சூரிய ஒளி இல்லாமல் நைட்ரஜன் நிலைப்படுத்தல்"],"answer":0},{"type":"assertion","en":"Assertion (A): Decomposers make two types of food chains: grazing food chain and detritus food chain.<br><br>Reason (R): In the detritus food chain, decomposers act as the main biotic factor decaying organic matter into nutrients.","ta":"Assertion (A): சிதைப்பவை இரண்டு வகையான உணவுச் சங்கிலிகளை உருவாக்குகின்றன: மேய்ச்சல் உணவுச் சங்கிலி மற்றும் மட்கு உணவுச் சங்கிலி.<br><br>Reason (R): மட்கு உணவுச் சங்கிலியில், கரிமப் பொருட்களை ஊட்டச்சத்துக்களாக சிதைக்கும் முக்கிய உயிரியல் காரணியாக சிதைப்பவை செயல்படுகின்றன.","optionsEn":["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is not the correct explanation of A","A is true, but R is false","A is false, but R is true"],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கம்","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல","A சரி, ஆனால் R தவறு","A தவறு, ஆனால் R சரி"],"answer":0},{"type":"mcq","en":"Which of the following is an incorrect statement?","ta":"பின்வருவனவற்றுள் தவறான கூற்று எது?","optionsEn":["Decomposers form the end / final link of the food chain","Decomposers cycle matter by returning carbon and oxygen to the ecosystem","Dead bodies contain carbon in large carbohydrate molecules and organic nitrogen bound up in proteins","Decomposers are the main biotic factor in the grazing food chain where they decay organic matter into nutrients"],"optionsTa":["சிதைப்பவை உணவுச் சங்கிலியின் இறுதி இணைப்பை உருவாக்குகின்றன","சிதைப்பவை கார்பன் மற்றும் ஆக்சிஜனை சூழலுக்குத் திருப்பிக் கொடுத்து பொருட்களை சுழற்சி செய்கின்றன","இறந்த உடல்களில் பெரிய கார்போஹைட்ரேட் மூலக்கூறுகளில் கார்பனும், புரதங்களில் பிணைந்த கரிம நைட்ரஜனும் உள்ளன","சிதைப்பவை மேய்ச்சல் உணவுச் சங்கிலியில் உள்ள முக்கிய உயிரியல் காரணியாகும், அங்கு அவை கரிமப் பொருட்களை ஊட்டச்சத்துக்களாக சிதைக்கின்றன"],"answer":3},{"type":"mcq","en":"According to decomposers include both:","ta":"சிதைப்பவைகளில் இரண்டும் அடங்கும்:","optionsEn":["Micro-organisms and macro-organisms","Producers and primary carnivores","Long-day and short-day plants","Spring tides and neap tides"],"optionsTa":["நுண்ணுயிரிகள் மற்றும் பேரின உயிரிகள்","உற்பத்தியாளர்கள் மற்றும் முதன்மை ஊனுண்ணிகள்","நீண்ட நாள் மற்றும் குறுகிய நாள் தாவரங்கள்","வசந்த அலைகள் மற்றும் இறால் அலைகள்"],"answer":0},{"type":"mcq","en":"What does the passage state decomposers break down to act as nature's recyclers?","ta":"இயற்கையின் மறுசுழற்சியாளர்களாக செயல்பட சிதைப்பவை எதை சிதைக்கின்றன என்று பத்தி கூறுகிறது?","optionsEn":["Organic matter found in the dead bodies of plants and animals","Solar radiation in the upper atmosphere","Ocean tides during full moon","Chlorophyll inside living leaves"],"optionsTa":["தாவரங்கள் மற்றும் விலங்குகளின் இறந்த உடல்களில் காணப்படும் கரிமப் பொருட்கள்","மேல் வளிமண்டலத்தில் சூரிய கதிர்வீச்சு","பௌர்ணமியின் போது கடல் அலைகள்","வாழும் இலைகளுக்குள் உள்ள பச்சையம்"],"answer":0},{"type":"mcq","en":"Where do decomposers live, and which ecosystem component category do they belong to?","ta":"சிதைப்பவை எங்கு வாழ்கின்றன, மேலும் அவை எந்த சூழலியல் கூறு வகையைச் சேர்ந்தவை?","optionsEn":["They live in the soil and are a component of biotic factors in the ecosystem","They live exclusively in the atmosphere and are abiotic factors","They live only on tree bark and are primary consumers","They live only in deep ocean trenches and are tertiary carnivores"],"optionsTa":["அவை மண்ணில் வாழ்கின்றன மற்றும் சூழலில் உள்ள உயிரியல் காரணிகளின் ஒரு கூறு","அவை வளிமண்டலத்தில் மட்டுமே வாழ்கின்றன மற்றும் உயிரற்ற காரணிகள்","அவை மரப்பட்டையில் மட்டுமே வாழ்கின்றன மற்றும் முதன்மை நுகர்வோர்","அவை ஆழ்கடல் பள்ளங்களில் மட்டுமே வாழ்கின்றன மற்றும் மூன்றாம் நிலை ஊனுண்ணிகள்"],"answer":0},{"type":"mcq","en":"Which three organisms are labelled beneath the photographs?","ta":"புகைப்படங்களுக்கு கீழே எந்த மூன்று உயிரினங்கள் குறிப்பிடப்பட்டுள்ளன?","optionsEn":["Fungi, Bacteria, and Earthworms","Yeasts, Moulds, and Wasps","Cockroaches, Flies, and Earthworms","Bacteria, Dictyota, and Grunion"],"optionsTa":["பூஞ்சைகள், பாக்டீரியா மற்றும் மண்புழுக்கள்","ஈஸ்ட்கள், பூஞ்சைகள் மற்றும் குளவிகள்","கரப்பான்பூச்சிகள், ஈக்கள் மற்றும் மண்புழுக்கள்","பாக்டீரியா, டிக்டியோட்டா மற்றும் க்ரூனியன்"],"answer":0},{"type":"mcq","en":"What is another name for tertiary consumers?","ta":"மூன்றாம் நிலை நுகர்வோருக்கு மற்றொரு பெயர் என்ன?","optionsEn":["Secondary carnivores","Primary carnivores","Herbivores","Key industry animals"],"optionsTa":["இரண்டாம் நிலை ஊனுண்ணிகள்","முதன்மை ஊனுண்ணிகள்","தாவர உண்ணிகள்","முக்கிய தொழில்துறை விலங்குகள்"],"answer":0},{"type":"mcq","en":"Which of the following is true about all animals according to the opening paragraph of Consumers?","ta":"நுகர்வோர் பற்றிய தொடக்கப் பத்தியின்படி அனைத்து விலங்குகள் பற்றிய பின்வரும் கூற்றுகளில் எது சரியானது?","optionsEn":["All animals are consumers","No animals are consumers","Only aquatic animals are consumers","Only nocturnal animals are consumers"],"optionsTa":["அனைத்து விலங்குகளும் நுகர்வோர்","எந்த விலங்கும் நுகர்வோர் அல்ல","நீர்வாழ் விலங்குகள் மட்டுமே நுகர்வோர்","இரவாடி விலங்குகள் மட்டுமே நுகர்வோர்"],"answer":0},{"type":"mcq","en":"Which producers are explicitly mentioned in the Primary Consumers paragraph as being eaten by primary consumers?","ta":"முதன்மை நுகர்வோர் பத்தியில் முதன்மை நுகர்வோரால் உண்ணப்படும் உற்பத்தியாளர்கள் எவை என வெளிப்படையாகக் குறிப்பிடப்பட்டுள்ளது?","optionsEn":["Plants, algae, and bacteria","Fungi, viruses, and mosses","Only flowering trees","Only marine plankton"],"optionsTa":["தாவரங்கள், பாசிகள் மற்றும் பாக்டீரியா","பூஞ்சைகள், வைரஸ்கள் மற்றும் பாசிகள்","பூக்கும் மரங்கள் மட்டும்","கடல் மிதவை உயிரிகள் மட்டும்"],"answer":0},{"type":"mcq","en":"How many types (or more) are consumers further divided into?","ta":"நுகர்வோர் மேலும் எத்தனை வகைகளாக (அல்லது அதற்கு மேற்பட்டவையாக) பிரிக்கப்படுகின்றனர்?","optionsEn":["Three or more types (primary, secondary, and tertiary consumers)","Only two types (producers and reducers)","Exactly five types","None; consumers are undivided"],"optionsTa":["மூன்று அல்லது அதற்கு மேற்பட்ட வகைகள் (முதன்மை, இரண்டாம் நிலை மற்றும் மூன்றாம் நிலை நுகர்வோர்)","இரண்டு வகைகள் மட்டும் (உற்பத்தியாளர்கள் மற்றும் சிதைப்பவர்கள்)","சரியாக ஐந்து வகைகள்","எதுவுமில்லை; நுகர்வோர் பிரிக்கப்படவில்லை"],"answer":0},{"type":"mcq","en":"Why does CO2 pose a warming problem before forest plants consume it?","ta":"வனத் தாவரங்கள் அதை உட்கொள்வதற்கு முன்பே CO2 ஏன் வெப்பமூட்டும் பிரச்சினையை ஏற்படுத்துகிறது?","optionsEn":["Because CO2 is a greenhouse gas which increases the temperature of the Earth","Because CO2 freezes groundwater in lakes","Because CO2 prevents leaves from falling","Because CO2 binds soil particles"],"optionsTa":["ஏனெனில் CO2 ஒரு பசுமைக்குடில் வாயு, இது பூமியின் வெப்பநிலையை அதிகரிக்கிறது","ஏனெனில் CO2 ஏரிகளில் நிலத்தடி நீரை உறைய வைக்கிறது","ஏனெனில் CO2 இலைகள் உதிர்வதைத் தடுக்கிறது","ஏனெனில் CO2 மண் துகள்களைப் பிணைக்கிறது"],"answer":0},{"type":"mcq","en":"What happens to surface water on forest land versus rainwater that percolates the forest soil?","ta":"வன நிலத்தில் உள்ள மேற்பரப்பு நீருக்கும், வன மண்ணில் ஊடுருவும் மழைநீருக்கும் என்ன நடக்கிறது?","optionsEn":["Surface water runs off and goes to lakes; percolating rainwater goes into groundwater","Surface water goes into groundwater; percolating rainwater evaporates into lakes","Both surface water and percolating rainwater evaporate without reaching soil or lakes","Neither enters groundwater nor runs off to lakes"],"optionsTa":["மேற்பரப்பு நீர் வெளியேறி ஏரிகளுக்குச் செல்கிறது; ஊடுருவும் மழைநீர் நிலத்தடி நீராகச் செல்கிறது","மேற்பரப்பு நீர் நிலத்தடி நீராகச் செல்கிறது; ஊடுருவும் மழைநீர் ஏரிகளில் ஆவியாகிறது","மேற்பரப்பு நீர் மற்றும் ஊடுருவும் மழைநீர் இரண்டும் மண்ணையோ ஏரிகளையோ அடையாமல் ஆவியாகின்றன","நிலத்தடி நீராகவோ ஏரிகளுக்கு வெளியேறவோ இல்லை"],"answer":0},{"type":"mcq","en":"Which of the following is an incorrect statement?","ta":"பின்வருவனவற்றுள் தவறான கூற்று எது?","optionsEn":["Forests act like a giant sponge in absorbing rainwater","Roots of forest trees bind soil particles firmly to prevent soil erosion","CO2 is a greenhouse gas that decreases the temperature of the Earth","Forests form a shelter for wild genes of plants and animals"],"optionsTa":["காடுகள் மழைநீரை உறிஞ்சுவதில் ஒரு பெரிய கடற்பஞ்சு போல செயல்படுகின்றன","வன மரங்களின் வேர்கள் மண் அரிப்பைத் தடுக்க மண் துகள்களை உறுதியாகப் பிணைக்கின்றன","CO2 ஒரு பசுமைக்குடில் வாயு, இது பூமியின் வெப்பநிலையைக் குறைக்கிறது","காடுகள் தாவரங்கள் மற்றும் விலங்குகளின் காட்டு மரபணுக்களுக்கு ஒரு தங்குமிடத்தை உருவாக்குகின்றன"],"answer":2},{"type":"mcq","en":"Through which medium does energy flow occur in an ecosystem?","ta":"ஒரு சூழலில் ஆற்றல் எந்த ஊடகம் மூலம் பாய்கிறது?","optionsEn":["Through foods","Through pure rock layers","Through ozone alone","Without any transfer between organisms"],"optionsTa":["உணவுகள் மூலம்","தூய பாறை அடுக்குகள் மூலம்","ஓசோன் மட்டும் மூலம்","உயிரினங்களுக்கிடையே எந்த பரிமாற்றமும் இல்லாமல்"],"answer":0},{"type":"mcq","en":"According to biotic 3.pdf, how do plants run the phosphorus cycle, and in what additional way is phosphorus locked in plant tissues released?","ta":"biotic 3.pdf இன் படி, தாவரங்கள் பாஸ்பரஸ் சுழற்சியை எவ்வாறு நடத்துகின்றன, மேலும் தாவர திசுக்களில் பிணைந்துள்ள பாஸ்பரஸ் கூடுதல் எந்த வழியில் வெளியிடப்படுகிறது?","optionsEn":["Plants absorb phosphates from soil and provide phosphorus-containing foods to animals; phosphorus locked in plant tissues is also released while burning dried plant parts","Plants absorb elemental phosphorus from air and convert it into sulphates","Phosphorus is released only by herbivores during respiration","Plants do not pass soil phosphates to animals"],"optionsTa":["தாவரங்கள் மண்ணிலிருந்து பாஸ்பேட்டுகளை உறிஞ்சி விலங்குகளுக்கு பாஸ்பரஸ் கொண்ட உணவை வழங்குகின்றன; தாவர திசுக்களில் பிணைந்துள்ள பாஸ்பரஸ் உலர்ந்த தாவரப் பகுதிகளை எரிக்கும்போதும் வெளியிடப்படுகிறது","தாவரங்கள் காற்றிலிருந்து தனிம பாஸ்பரஸை உறிஞ்சி அதை சல்பேட்டுகளாக மாற்றுகின்றன","சுவாசத்தின் போது தாவர உண்ணிகளால் மட்டுமே பாஸ்பரஸ் வெளியிடப்படுகிறது","தாவரங்கள் மண் பாஸ்பேட்டுகளை விலங்குகளுக்கு அனுப்புவதில்லை"],"answer":0},{"type":"mcq","en":"In a manner similar to passing soil phosphates in the phosphorus cycle, what do plants help pass to animals through the sulphur cycle?","ta":"பாஸ்பரஸ் சுழற்சியில் மண் பாஸ்பேட்டுகளை அனுப்புவதைப் போலவே, கந்தக சுழற்சி மூலம் தாவரங்கள் விலங்குகளுக்கு எதை அனுப்ப உதவுகின்றன?","optionsEn":["Sulphates in the soil","Atmospheric ozone","Glucose monomers","Sodium chloride"],"optionsTa":["மண்ணில் உள்ள சல்பேட்டுகள்","வளிமண்டல ஓசோன்","குளுக்கோஸ் மோனோமர்கள்","சோடியம் குளோரைடு"],"answer":0},{"type":"mcq","en":"Which of the following is true about the relationship between producers and abiotic factors?","ta":"உற்பத்தியாளர்கள் மற்றும் உயிரற்ற காரணிகளுக்கு இடையேயான உறவு பற்றிய பின்வரும் கூற்றுகளில் எது சரியானது?","optionsEn":["Producers depend on abiotic factors to produce energy and synthesize organic food from inorganic substances","Producers create abiotic factors like minerals and sunlight from organic matter","Producers have no dependence on abiotic factors","Abiotic factors depend on producers for sunlight"],"optionsTa":["ஆற்றலை உற்பத்தி செய்யவும் கனிமப் பொருட்களிலிருந்து கரிம உணவைத் தொகுக்கவும் உற்பத்தியாளர்கள் உயிரற்ற காரணிகளைச் சார்ந்துள்ளனர்","உற்பத்தியாளர்கள் கரிமப் பொருட்களிலிருந்து தாதுக்கள் மற்றும் சூரிய ஒளி போன்ற உயிரற்ற காரணிகளை உருவாக்குகின்றனர்","உற்பத்தியாளர்களுக்கு உயிரற்ற காரணிகளின் மீது எந்த சார்பும் இல்லை","சூரிய ஒளிக்காக உயிரற்ற காரணிகள் உற்பத்தியாளர்களைச் சார்ந்துள்ளன"],"answer":0},{"type":"mcq","en":"In what chemical form do green plants convert the solar energy of sunlight during photosynthesis according to Role of Producers in the Ecosystem?","ta":"சூழலில் உற்பத்தியாளர்களின் பங்கு என்பதன் படி, ஒளிச்சேர்க்கையின் போது பசுமைத் தாவரங்கள் சூரிய ஒளியின் சூரிய ஆற்றலை எந்த வேதியியல் வடிவத்திற்கு மாற்றுகின்றன?","optionsEn":["Chemical energy in the form of sugars","Mechanical energy in the form of motion","Radiant energy in the form of ultraviolet rays","Nuclear energy in the form of isotopes"],"optionsTa":["சர்க்கரைகள் வடிவில் வேதியியல் ஆற்றல்","இயக்க வடிவில் இயந்திர ஆற்றல்","புற ஊதா கதிர்கள் வடிவில் கதிரியக்க ஆற்றல்","ஐசோடோப்புகள் வடிவில் அணு ஆற்றல்"],"answer":0},{"type":"mcq","en":"Which specific simple carbohydrate do producers synthesize using sunlight, chlorophyll, water, CO2, and nutrients?","ta":"சூரிய ஒளி, பச்சையம், நீர், CO2 மற்றும் ஊட்டச்சத்துக்களைப் பயன்படுத்தி உற்பத்தியாளர்கள் எந்த குறிப்பிட்ட எளிய கார்போஹைட்ரேட்டைத் தொகுக்கின்றனர்?","optionsEn":["Glucose","Sucrose","Fructose","Glycogen"],"optionsTa":["குளுக்கோஸ்","சுக்ரோஸ்","பிரக்டோஸ்","கிளைகோஜன்"],"answer":0},{"type":"mcq","en":"Which three macro-level habitat/growth forms of vascular/aquatic plants are listed alongside phytoplankton in the pond producer paragraph?","ta":"குளம் உற்பத்தியாளர் பத்தியில் மிதவைத் தாவரங்களுடன் எந்த மூன்று பெருநிலை வாழ்விடம்/வளர்ச்சி வடிவங்கள் பட்டியலிடப்பட்டுள்ளன?","optionsEn":["Rooted plants, submerged plants, and floating plants","Epiphytic plants, parasitic plants, and desert plants","Alpine plants, tundra plants, and mangroves","Bryophytes, pteridophytes, and gymnosperms"],"optionsTa":["வேரூன்றிய தாவரங்கள், நீரில் மூழ்கிய தாவரங்கள் மற்றும் மிதக்கும் தாவரங்கள்","மேலொட்டுத் தாவரங்கள், ஒட்டுண்ணித் தாவரங்கள் மற்றும் பாலைவனத் தாவரங்கள்","அல்பைன் தாவரங்கள், டுண்ட்ரா தாவரங்கள் மற்றும் சதுப்புநிலத் தாவரங்கள்","பிரையோஃபைட்டுகள், டெரிடோஃபைட்டுகள் மற்றும் ஜிம்னோஸ்பெர்ம்கள்"],"answer":0},{"type":"mcq","en":"According to section 1, what do producers use to synthesize food during photosynthesis?","ta":"பிரிவு 1-இன் படி, ஒளிச்சேர்க்கையின் போது உணவைத் தொகுக்க உற்பத்தியாளர்கள் எவற்றைப் பயன்படுத்துகின்றனர்?","optionsEn":["Chlorophyll along with abiotic factors like light, CO2, water, and minerals","Enzymes secreted into soil debris","Only organic food materials from herbivores","Sunlight alone without water or CO2"],"optionsTa":["ஒளி, CO2, நீர் மற்றும் தாதுக்கள் போன்ற உயிரற்ற காரணிகளுடன் பச்சையம்","மண் சிதைவுகளில் சுரக்கப்படும் நொதிகள்","தாவர உண்ணிகளிடமிருந்து பெறப்படும் கரிம உணவுப் பொருட்கள் மட்டும்","நீர் அல்லது CO2 இன்றி சூரிய ஒளி மட்டும்"],"answer":0},{"type":"mcq","en":"Which process is defined in section 1 as the synthesis of food by producers using chlorophyll and abiotic factors such as light, CO2, water, and minerals?","ta":"பச்சையம் மற்றும் ஒளி, CO2, நீர், தாதுக்கள் போன்ற உயிரற்ற காரணிகளைப் பயன்படுத்தி உற்பத்தியாளர்கள் உணவைத் தொகுக்கும் செயல்முறை பிரிவு 1-இல் எவ்வாறு அழைக்கப்படுகிறது?","optionsEn":["Photosynthesis","Respiration","Decomposition","Transformation"],"optionsTa":["ஒளிச்சேர்க்கை","சுவாசம்","சிதைத்தல்","உருமாற்றம்"],"answer":0},{"type":"mcq","en":"In Fig. 6.1, which components are grouped under the top-left bracket Essential components, and which are under Non essential components?","ta":"படம் 6.1-இல், மேல் இடது அடைப்புக்குறியான அத்தியாவசியக் கூறுகளின் கீழ் உள்ளவை எவை, மற்றும் அத்தியாவசியமற்ற கூறுகளின் கீழ் உள்ளவை எவை?","optionsEn":["Essential components: Sun and producer plants; Non essential components: Herbivore, carnivorous animals (e.g., rat, snake, lion)","Essential components: Herbivore and carnivores; Non essential components: Sun and plants","Essential components: Parasites and scavengers; Non essential components: Producers","Essential components: Nutrients only; Non essential components: Decomposers only"],"optionsTa":["அத்தியாவசியக் கூறுகள்: சூரியன் மற்றும் உற்பத்தியாளர் தாவரங்கள்; அத்தியாவசியமற்ற கூறுகள்: தாவர உண்ணி, ஊன் உண்ணிகள் (எ.கா. எலி, பாம்பு, சிங்கம்)","அத்தியாவசியக் கூறுகள்: தாவர உண்ணி மற்றும் ஊன் உண்ணிகள்; அத்தியாவசியமற்ற கூறுகள்: சூரியன் மற்றும் தாவரங்கள்","அத்தியாவசியக் கூறுகள்: ஒட்டுண்ணிகள் மற்றும் துப்புரவு உயிரிகள்; அத்தியாவசியமற்ற கூறுகள்: உற்பத்தியாளர்கள்","அத்தியாவசியக் கூறுகள்: ஊட்டச்சத்துகள் மட்டும்; அத்தியாவசியமற்ற கூறுகள்: சிதைப்பவை மட்டும்"],"answer":0},{"type":"assertion","en":"Assertion (A): All animals are consumers according to section 2.<br><br>Reason (R): Consumers are organisms that eat or devour other organisms rather than synthesizing organic food from inorganic substances via chlorophyll.","ta":"Assertion (A): பிரிவு 2-இன் படி, அனைத்து விலங்குகளும் நுகர்வோராகும்.<br><br>Reason (R): நுகர்வோர் என்பவை பச்சையம் மூலம் கனிமப் பொருட்களிலிருந்து கரிம உணவைத் தொகுக்காமல், மற்ற உயிரினங்களை உண்ணும் உயிரினங்களாகும்.","optionsEn":["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is not the correct explanation of A","A is true, but R is false","A is false, but R is true"],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கம்","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல","A சரி, ஆனால் R தவறு","A தவறு, ஆனால் R சரி"],"answer":0},{"type":"assertion","en":"Assertion (A): In Palolo worms, swarming on full moon days enhances fertilization.<br><br>Reason (R): During swarming on full moon days, large numbers of Palolo worms come to the sea surface and release eggs and sperms.","ta":"Assertion (A): பலாலோ புழுக்களில், பௌர்ணமி நாட்களில் நிகழும் திரள் கூட்டம் கருவுறுதலை அதிகரிக்கிறது.<br><br>Reason (R): பௌர்ணமி நாட்களில் திரள் கூட்டத்தின் போது பலாலோ புழுக்கள் பெருந்திரளாகக் கடல் மேற்பரப்பிற்கு வந்து முட்டைகளையும் விந்துகளையும் வெளியிடுகின்றன.","optionsEn":["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is not the correct explanation of A","A is true, but R is false","A is false, but R is true"],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கம்","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல","A சரி, ஆனால் R தவறு","A தவறு, ஆனால் R சரி"],"answer":0},{"type":"mcq","en":"During which part of the day do plants with leaf sleep rhythms (like Tamarind tree, Mimosa, and Beans) open their leaves according to section 15?","ta":"பிரிவு 15-இன் படி, இலை உறக்கத் தாளத்தைக் கொண்ட தாவரங்கள் (புளிய மரம், மைமோசா, பீன்ஸ் போன்றவை) நாளின் எந்தப் பகுதியில் தம் இலைகளைத் திறக்கின்றன?","optionsEn":["During night time","During day time","Only during winter","Only at midnight"],"optionsTa":["இரவு நேரத்தில்","பகல் நேரத்தில்","குளிர்காலத்தில் மட்டும்","நள்ளிரவில் மட்டும்"],"answer":1},{"type":"mcq","en":"Which of the following best describes diapause as defined in Example 5 of section 13?","ta":"பிரிவு 13-இன் எடுத்துக்காட்டு 5-இல் வரையறுக்கப்பட்டுள்ளபடி, டையபாஸ் (diapause) என்பதைச் சிறப்பாக விவரிப்பது எது?","optionsEn":["A period of suspended activity in winter in some insects","Vertical daily migration of plankton between 0 and 20 m","Flowering in long-day plants during summer","Leaf opening during daytime in beans"],"optionsTa":["சில பூச்சிகளில் குளிர்காலத்தில் செயல்பாடு தற்காலிகமாக நிறுத்தப்படும் காலம்","0 முதல் 20 மீ வரை மிதவை உயிரிகளின் தினசரிச் செங்குத்து இடம்பெயர்வு","கோடையில் நீண்ட நாள் தாவரங்களில் பூத்தல்","பீன்ஸில் பகல் நேரத்தில் இலை திறத்தல்"],"answer":0},{"type":"mcq","en":"In the sea, planktonic organisms migrate to the depth from the surface in the early morning and to the surface from the depth in the evening. What is this cyclical daily movement called?","ta":"கடலில், மிதவை உயிரிகள் அதிகாலையில் மேற்பரப்பிலிருந்து ஆழத்திற்கும், மாலையில் ஆழத்திலிருந்து மேற்பரப்பிற்கும் இடம்பெயர்கின்றன. இந்தச் சுழற்சி தினசரி இயக்கம் எவ்வாறு அழைக்கப்படுகிறது?","optionsEn":["Photoperiodism","Diurnal migration","Diapause","Photomorphogenesis"],"optionsTa":["ஒளிக்காலவியல்","தினசரி இடம்பெயர்வு","டையபாஸ்","ஒளிவடிவமாக்கம்"],"answer":1},{"type":"mcq","en":"Which plankton genera are explicitly named as examples of diurnal migration in section 14?","ta":"பிரிவு 14-இல் தினசரி இடம்பெயர்வுக்கு எடுத்துக்காட்டுகளாக வெளிப்படையாகக் குறிப்பிடப்பட்டுள்ள மிதவை உயிரிப் பேரினங்கள் எவை?","optionsEn":["Calanus and Daphnia","Proteus and Nereis","Phyllium and Ranatra","Mytilus and Pinnotheres"],"optionsTa":["கலானஸ் மற்றும் டாஃப்னியா","புரோட்டியஸ் மற்றும் நீரிஸ்","ஃபில்லியம் மற்றும் ரனாட்ரா","மைட்டிலஸ் மற்றும் பின்னோதெரஸ்"],"answer":0},{"type":"mcq","en":"How does section 15 (Circadian Rhythm) define rhythm, and what is the period of Earth's rotation with which circadian rhythm is in synchrony?","ta":"பிரிவு 15 (சர்க்காடியன் ரிதம்) ரிதம் என்பதை எவ்வாறு வரையறுக்கிறது, மேலும் சர்க்காடியன் ரிதம் எந்தக் கால அளவிலான பூமியின் சுழற்சியுடன் ஒத்திசைந்துள்ளது?","optionsEn":["Rhythm is a sequence of events repeating through time in the same order and at the same interval; circadian rhythm is a daily rhythm synchronized with Earth's rotation on its own axis once in 24 hours","Rhythm is a random sequence of events occurring once every 12 hours; it is independent of Earth's rotation","Rhythm is an external shock imposed by temperature; it repeats once every 30 days","Rhythm is a plant-only response with no biological clock"],"optionsTa":["ஒரே வரிசையிலும் ஒரே இடைவெளியிலும் காலப்போக்கில் மீண்டும் நிகழும் நிகழ்வுகளின் தொடர் ரிதம் எனப்படும்; சர்க்காடியன் ரிதம் என்பது 24 மணி நேரத்திற்கு ஒருமுறை தன் அச்சில் பூமி சுழலும் தினசரித் தாளத்துடன் ஒத்திசைந்தது","12 மணி நேரத்திற்கு ஒருமுறை நிகழும் சீரற்ற நிகழ்வுகளின் தொடர்; இது பூமியின் சுழற்சியுடன் தொடர்பற்றது","வெப்பநிலையால் ஏற்படும் வெளிப்புற அதிர்ச்சி; இது 30 நாட்களுக்கு ஒருமுறை மீண்டும் நிகழும்","உயிரியல் கடிகாரம் இல்லாத தாவரங்களுக்கு மட்டுமேயான எதிர்வினை"],"answer":0},{"type":"mcq","en":"According to section 15, is the circadian rhythm endogenous or exogenous, and how do environmental factors (like light and temperature) interact with biological clocks?","ta":"பிரிவு 15-இன் படி, சர்க்காடியன் ரிதம் அகத்தூண்டலானதா அல்லது புறத்தூண்டலானதா, மேலும் ஒளி, வெப்பநிலை போன்ற சுற்றுச்சூழல் காரணிகள் உயிரியல் கடிகாரங்களுடன் எவ்வாறு செயல்படுகின்றன?","optionsEn":["It is endogenous (initiated by internal factors) and inherent; biological clocks oscillate continuously, and environmental factors like light and temperature regulate their functions rather than initiating or stopping them","It is purely exogenous; the environment initiates and stops biological clocks every hour","It is not an inherent property of animals; biological clocks stop running in darkness","Environmental factors create biological clocks from scratch each morning"],"optionsTa":["இது உள்ளார்ந்த, அகத்தூண்டலால் தொடங்கும் இயல்பு; உயிரியல் கடிகாரங்கள் தொடர்ந்து இயங்கிக்கொண்டிருக்கும், ஒளி மற்றும் வெப்பநிலை போன்றவை அவற்றைத் தொடங்கவோ நிறுத்தவோ செய்யாமல் அவற்றின் செயல்பாடுகளை ஒழுங்குபடுத்துகின்றன","இது முற்றிலும் புறத்தூண்டலானது; ஒவ்வொரு மணி நேரமும் சூழலே உயிரியல் கடிகாரங்களைத் தொடங்கி நிறுத்தும்","இது விலங்குகளின் உள்ளார்ந்த பண்பு அல்ல; இருளில் உயிரியல் கடிகாரங்கள் நின்றுவிடும்","ஒவ்வொரு காலையிலும் சூழல் காரணிகள் உயிரியல் கடிகாரங்களைப் புதிதாக உருவாக்குகின்றன"],"answer":0},{"type":"mcq","en":"When is phototropism classified as negative according to section 12?","ta":"பிரிவு 12-இன் படி, ஃபோட்டோட்ரோபிசம் (phototropism) எப்போது எதிர்மறையானது என வகைப்படுத்தப்படுகிறது?","optionsEn":["When the entire animal swims towards light","When the part of the organism moves away from the source of light","When the velocity of locomotion decreases in clouds","When males move toward female flashes"],"optionsTa":["முழு விலங்கும் ஒளியை நோக்கி நீந்தும்போது","உயிரினத்தின் பகுதி ஒளி மூலத்திலிருந்து விலகிச் செல்லும்போது","மேகமூட்டத்தில் இடப்பெயர்வுத் திசைவேகம் குறையும்போது","ஆண் பூச்சிகள் பெண் பூச்சிகளின் ஒளியை நோக்கிச் செல்லும்போது"],"answer":1},{"type":"mcq","en":"Which statement about indifferent day length animals is true according to section 8?","ta":"பிரிவு 8-இன் படி, பகல் நீளத்தால் பாதிக்கப்படாத விலங்குகள் (indifferent day length animals) பற்றிய உண்மையான கூற்று எது?","optionsEn":["Their sexual activity is triggered only during full moon days","Their sexual activity is not influenced by light","They reproduce exclusively by UV-induced parthenogenesis","Their gonads are active only in winter"],"optionsTa":["பௌர்ணமி நாட்களில் மட்டுமே அவற்றின் பாலியல் செயல்பாடு தூண்டப்படுகிறது","அவற்றின் பாலியல் செயல்பாடு ஒளியால் பாதிக்கப்படுவதில்லை","அவை UV-ஆல் தூண்டப்படும் கன்னிப்பிறப்பு மூலம் மட்டுமே இனப்பெருக்கம் செய்கின்றன","குளிர்காலத்தில் மட்டுமே அவற்றின் இனப்பெருக்க உறுப்புகள் சுறுசுறுப்பாக இருக்கும்"],"answer":1},{"type":"mcq","en":"How is telotaxis defined in the final line of the passage?","ta":"பத்தியின் இறுதி வரியில் டெலோடாக்சிஸ் (Telotaxis) எவ்வாறு வரையறுக்கப்பட்டுள்ளது?","optionsEn":["The random speed increase of crab larvae in bright light","The movement of males towards the flash of females","The bending of tubicolous worms away from sunlight","The development of unfertilized sea urchin eggs under UV light"],"optionsTa":["பிரகாசமான ஒளியில் நண்டு லார்வாக்களின் சீரற்ற வேக அதிகரிப்பு","பெண் பூச்சிகளின் ஒளியை நோக்கி ஆண் பூச்சிகள் செல்லும் இயக்கம்","சூரிய ஒளியிலிருந்து விலகி குழாய்ப்புழுக்கள் வளைதல்","புற ஊதா ஒளியின் கீழ் கருவுறாத கடல் முள்ளெலி முட்டைகளின் வளர்ச்சி"],"answer":1},{"type":"assertion","en":"Assertion (A): Euglena appears under both phototaxis and phototropism in section 12.<br><br>Reason (R): Whole-body movement of Euglena towards a light source is positive phototaxis, whereas movement of its flagellum in response to light is phototropism.","ta":"Assertion (A): பிரிவு 12-இல் யூக்ளீனா (Euglena) ஃபோட்டோடாக்சிஸ் மற்றும் ஃபோட்டோட்ரோபிசம் ஆகிய இரண்டின் கீழும் இடம்பெற்றுள்ளது.<br><br>Reason (R): ஒளி மூலத்தை நோக்கி யூக்ளீனாவின் முழு உடலும் நகர்வது நேர் ஒளிச்சலனம் (positive phototaxis) ஆகும்; அதேசமயம் ஒளிக்கு ஏற்ப அதன் கசையிழை (flagellum) மட்டும் நகர்வது ஒளிச்சார்பு (phototropism) ஆகும்.","optionsEn":["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is not the correct explanation of A","A is true, but R is false","A is false, but R is true"],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கம்","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல","A சரி, ஆனால் R தவறு","A தவறு, ஆனால் R சரி"],"answer":0}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function qbCdnFallback(url) { var a = String(url || "").split("/"); if (a.length >= 6 && a[2] === "raw.githubusercontent.com") return "https://cdn.jsdelivr.net/gh/" + a[3] + "/" + a[4] + "@" + a[5] + "/" + a.slice(6).join("/"); return ""; }
+    function qbImgFallback(img) { if (img.dataset.fb) return; img.dataset.fb = "1"; const fb = qbCdnFallback(img.src); if (fb) { img.src = fb; return; } img.alt = "Image could not load"; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, qbSecIdx: qbSecIdx, qbSecTimeLeft: qbSecTimeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    // ===== V41 SECTIONAL EXAM: one section, one timer. Time over -> next section starts, previous section locks. =====
+    let QB_SEC_LIST = [];
+    (function(){ var byName={}; var order=[]; QUESTIONS.forEach(function(q){ var nm=(q.section||"General"); if(byName[nm]===undefined){ byName[nm]=QB_SEC_LIST.length; var mm=0; try{ var all=(typeof QB_SECTIONS!=="undefined"&&Array.isArray(QB_SECTIONS))?QB_SECTIONS:[]; var f=all.filter(function(s){return String(s.name)===nm;})[0]; if(f) mm=parseInt(f.minutes)||0; }catch(e){} QB_SEC_LIST.push({name:nm, minutes:mm, count:0}); } QB_SEC_LIST[byName[nm]].count++; }); })();
+    let QB_SECTIONAL = QB_SEC_LIST.length>1;
+    if(QB_SECTIONAL && QB_SEC_LIST.every(function(s){return !(s.minutes>0);})){ var _eq=Math.ceil(((parseInt(dashboard.duration)||30)/QB_SEC_LIST.length)); QB_SEC_LIST.forEach(function(s){ s.minutes=_eq; }); }
+    let qbSecIdx = 0;
+    let qbSecTimeLeft = QB_SECTIONAL ? (QB_SEC_LIST[0].minutes*60) : 0;
+    function qbSecRange(idx){ var s=0; for(var k=0;k<idx;k++){ s+=QB_SEC_LIST[k].count; } return {start:s, end:s+QB_SEC_LIST[idx].count-1}; }
+    function qbSyncSecFromIndex(){ if(!QB_SECTIONAL) return; for(var i=0;i<QB_SEC_LIST.length;i++){ var r=qbSecRange(i); if(currentIndex>=r.start && currentIndex<=r.end){ qbSecIdx=i; return; } } }
+    function qbSectionAllows(idx){ if(!QB_SECTIONAL) return true; var r=qbSecRange(qbSecIdx); return idx>=r.start && idx<=r.end; }
+    function qbUpdateSectionBar(){ var bar=document.getElementById("qbSectionBar"); if(!bar) return; if(!QB_SECTIONAL){ bar.innerHTML=""; return; } qbSyncSecFromIndex(); var html=""; QB_SEC_LIST.forEach(function(s,i){ var cls="qb-sec-chip"+(i===qbSecIdx?" now":(i<qbSecIdx?" done":" locked")); var tag=i===qbSecIdx?" ● NOW":(i<qbSecIdx?" ✔ DONE":" 🔓"); html+="<span class="+cls+">"+s.name+" · "+s.minutes+" min"+tag+"</span>"; }); bar.innerHTML=html; }
+    function qbNextSection(){ if(!QB_SECTIONAL) return; if(qbSecIdx>=QB_SEC_LIST.length-1){ submitQuiz(); return; } qbSecIdx++; qbSecTimeLeft=QB_SEC_LIST[qbSecIdx].minutes*60; var r=qbSecRange(qbSecIdx); currentIndex=r.start; renderQuestion(); updatePalette(); autoSaveState(); }
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+            // Passage renderer: every sentence starts on its own indented line.
+        // RC passages, puzzle / seating-arrangement paragraphs, directions
+        // that carry a passage. Input is RAW text. Output is HTML.
+        function qbPassageHtml(text){
+            let raw = String(text || '');
+            raw = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<(p|div|li)[^>]*>/gi, '\n');
+            raw = raw.replace(/<\/?[A-Za-z][^>]*>/g, '');
+            if(!raw.trim()) return '';
+            let s = escapeHtml(raw);
+            const prot = [];
+            const protect = (m) => { prot.push(m); return '\u0002' + (prot.length - 1) + '\u0002'; };
+            s = s.replace(/\$[^$]+\$/g, (m) => protect(m));
+            s = s.replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|No|Rs|vs|etc|e\.g|i\.e)\./gi, (m) => protect(m));
+            s = s.replace(/(\d)\.(\d)/g, (m) => protect(m));
+            s = s.replace(/\b(Q|q)\.\s*(\d)/g, (m, a, b) => protect(a + '.' + b));
+            const blocks = [];
+            s.split(/\n+/).forEach(line => {
+                line = line.trim();
+                if(!line) return;
+                const parts = line.split(/(?<=[.!?])\s+(?=[A-Z0-9"“'\(\u0002])/);
+                parts.forEach(p => { p = p.trim(); if(p) blocks.push(p); });
+            });
+            const restore = (t) => t.replace(/\u0002(\d+)\u0002/g, (m, n) => prot[+n]);
+            return blocks.map(b => '<p class="qb-sent">' + restore(b) + '</p>').join('');
+        }
+        // Match-the-Following: "Match List I with List II" text into two
+        // aligned columns. Returns HTML, or '' if it does not parse.
+        function qbMatchTableHtml(text){
+            let raw = String(text || '');
+            raw = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<(p|div|li)[^>]*>/gi, '\n');
+            raw = raw.replace(/<\/?[A-Za-z][^>]*>/g, '');
+            const s = escapeHtml(raw);
+            const lines = s.split(/\n+/).map(l => l.trim()).filter(Boolean);
+            const head = [], list1 = [], list2 = [];
+            lines.forEach(line => {
+                let m = line.match(/^\(?([A-E\u0b85\u0b86\u0b87\u0b88])\)?[.)]\s+(.*)$/);
+                if(m){ list1.push({mark: m[1], text: m[2]}); return; }
+                m = line.match(/^\(?(\d+)\)?[.)]\s+(.*)$/);
+                if(m){ list2.push({mark: m[1], text: m[2]}); return; }
+                m = line.match(/^\(?([P-Tp-t])\)?[.)]\s+(.*)$/);
+                if(m){ list2.push({mark: m[1], text: m[2]}); return; }
+                m = line.match(/^\(?(iv|iii|ii|i|v)\)?[.)]?\s+(.*)$/i);
+                if(m && /^(i|ii|iii|iv|v)$/i.test(m[1])){ list2.push({mark: m[1], text: m[2]}); return; }
+                head.push(line);
+            });
+            if(list1.length < 2 || list2.length < 2) return '';
+            const prompt = head.join(' ');
+            let rows = '';
+            const n = Math.max(list1.length, list2.length);
+            for(let i = 0; i < n; i++){
+                const a = list1[i], b = list2[i];
+                rows += '<tr><td class="qb-match-num">' + (a ? a.mark + '.' : '') + '</td><td>' + (a ? a.text : '') + '</td><td class="qb-match-num">' + (b ? b.mark + '.' : '') + '</td><td>' + (b ? b.text : '') + '</td></tr>';
+            }
+            return '<div class="qb-match-prompt">' + prompt + '</div><table class="qb-match-table"><thead><tr><th colspan="2">List I</th><th colspan="2">List II</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        }
+function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        qbSyncSecFromIndex(); qbUpdateSectionBar();
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        let directionHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || "");
+        if (dirText) directionHtml = `<div class="direction-box">🧭 <b>Directions:</b> ${qbPassageHtml(dirText)}</div>`;
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${qbPassageHtml(pText)}</div>`;
+            else displayTxt = `<div class="passage-box">${qbPassageHtml(txt)}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${qbPassageHtml(txt)}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match) {
+            const tbl = qbMatchTableHtml(txt);
+            if (tbl) { displayTxt = tbl; extraClass = "question-text"; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy" onerror="qbImgFallback(this)"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${directionHtml}
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (QB_SECTIONAL){ var _r=qbSecRange(qbSecIdx); if (currentIndex === _r.end){ if (qbSecIdx === QB_SEC_LIST.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`; else html += `<button class="btn" style="background:#F5B700;color:#000;" onclick="qbNextSection()">Finish Section → ${QB_SEC_LIST[qbSecIdx+1].name}</button>`; } else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`; }
+        else if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { if (QB_SECTIONAL && currentIndex<=qbSecRange(qbSecIdx).start) return; currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { if (QB_SECTIONAL && currentIndex>=qbSecRange(qbSecIdx).end) return; currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            if (QB_SECTIONAL && !qbSectionAllows(i)) btn.style.opacity = "0.35";
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted && qbSectionAllows(idx)) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (QB_SECTIONAL){
+                qbSecTimeLeft--;
+                var m = Math.floor(Math.max(qbSecTimeLeft,0)/60), s = Math.max(qbSecTimeLeft,0)%60;
+                var td=document.getElementById("timerDisplay"); if(td) td.innerText = QB_SEC_LIST[qbSecIdx].name + " " + m.toString().padStart(2,"0") + ":" + s.toString().padStart(2,"0");
+                if (qbSecTimeLeft % 10 === 0) autoSaveState();
+                if (qbSecTimeLeft <= 0){ if (qbSecIdx>=QB_SEC_LIST.length-1){ submitQuiz(); } else { alert("⏰ Time over for " + QB_SEC_LIST[qbSecIdx].name + ". Moving to " + QB_SEC_LIST[qbSecIdx+1].name + ". You cannot go back to the previous section."); qbNextSection(); } }
+                return;
+            }
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || "");
+            if (dirTextR) passageHtml = `<div class="direction-box">🧭 <b>Directions:</b> ${dirTextR}</div>`;
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml += `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager" onerror="qbImgFallback(this)">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
