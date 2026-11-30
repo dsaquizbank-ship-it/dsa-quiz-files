@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>UGM-16 - BAYES' THEOREM (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["\\(", "\\)"]],
+                displayMath: [["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .qb-sec-bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:10px 12px 0; }
+        .qb-sec-chip { padding:6px 12px; border-radius:40px; font-size:0.8rem; font-weight:700; background:#1e3a2f; color:#d1fae5; border:1px solid #2d6a4f; }
+        .qb-sec-chip.now { background:#10b981; color:#fff; border-color:#10b981; }
+        .qb-sec-chip.done { background:#064e3b; color:#6ee7b7; opacity:0.7; }
+        .qb-sec-chip.locked { opacity:0.45; }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    
+        .qb-sent { text-indent: 1.5em; margin: 0 0 0.4em; line-height: 1.7; }
+        .qb-match-prompt { font-weight: 700; margin-bottom: 8px; }
+        .qb-match-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 0.95rem; }
+        .qb-match-table th, .qb-match-table td { border: 1px solid var(--border-light); padding: 8px 10px; vertical-align: top; text-align: left; }
+        .qb-match-table th { background: var(--border-light); font-weight: 700; }
+        .qb-match-num { width: 2em; font-weight: 700; color: var(--accent); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="display: none;">தமிழ்</button>
+            </div>
+        </div>
+        <div id="qbSectionBar" class="qb-sec-bar"></div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> UGM-16 - UGTRB MATHS</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "UGTRB MATHS",
+        testNo: "UGM-16",
+        date: "30/11/2026",
+        subject: "UGTRB MATHS",
+        topic: "BAYES' THEOREM",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QB_SECTIONS = []; let QUESTIONS = [{"type":"mcq","match":false,"en":"If E₁,E₂,…,Eₙ are mutually exclusive and exhaustive events with P(Eᵢ)>0, and A is any event with P(A)>0, then Bayes' theorem states that for any k,","ta":"If E₁,E₂,…,Eₙ are mutually exclusive and exhaustive events with P(Eᵢ)>0, and A is any event with P(A)>0, then Bayes' theorem states that for any k,","directionEn":"","directionTa":"","optionsEn":["P(Eₖ∣A)=(P(Eₖ)P(A∣Eₖ))/(Σ (i=1 to nP)(Eᵢ)P(A∣Eᵢ))","P(Eₖ∣A)=(P(A∣Eₖ))/(Σ (i=1 to nP)(Eᵢ))","P(Eₖ∣A)=(P(Eₖ)P(A∣Eₖ))/(P(A∣Eₖ))","P(Eₖ∣A)=P(Eₖ)P(A∣Eₖ)"],"optionsTa":["P(Eₖ∣A)=(P(Eₖ)P(A∣Eₖ))/(Σ (i=1 to nP)(Eᵢ)P(A∣Eᵢ))","P(Eₖ∣A)=(P(A∣Eₖ))/(Σ (i=1 to nP)(Eᵢ))","P(Eₖ∣A)=(P(Eₖ)P(A∣Eₖ))/(P(A∣Eₖ))","P(Eₖ∣A)=P(Eₖ)P(A∣Eₖ)"],"answer":0},{"type":"mcq","match":false,"en":"Bayes' theorem is essentially a statement of","ta":"Bayes' theorem is essentially a statement of","directionEn":"","directionTa":"","optionsEn":["The law of total probability","The multiplication rule of probability","The definition of conditional probability combined with the law of total probability","The addition rule of probability"],"optionsTa":["The law of total probability","The multiplication rule of probability","The definition of conditional probability combined with the law of total probability","The addition rule of probability"],"answer":2},{"type":"mcq","match":false,"en":"In Bayes' theorem, the term P(Eₖ) is called the","ta":"In Bayes' theorem, the term P(Eₖ) is called the","directionEn":"","directionTa":"","optionsEn":["Likelihood","Posterior probability","Prior probability","Marginal probability"],"optionsTa":["Likelihood","Posterior probability","Prior probability","Marginal probability"],"answer":2},{"type":"mcq","match":false,"en":"The term P(A∣Eₖ) in Bayes' theorem is known as the","ta":"The term P(A∣Eₖ) in Bayes' theorem is known as the","directionEn":"","directionTa":"","optionsEn":["Prior","Posterior","Evidence","Likelihood"],"optionsTa":["Prior","Posterior","Evidence","Likelihood"],"answer":3},{"type":"mcq","match":false,"en":"The denominator in Bayes' theorem, Σ (i to P)(Eᵢ)P(A∣Eᵢ), represents","ta":"The denominator in Bayes' theorem, Σ (i to P)(Eᵢ)P(A∣Eᵢ), represents","directionEn":"","directionTa":"","optionsEn":["The prior probability of A","The total probability of A","The posterior probability of A","The likelihood of A"],"optionsTa":["The prior probability of A","The total probability of A","The posterior probability of A","The likelihood of A"],"answer":1},{"type":"mcq","match":false,"en":"For Bayes' theorem to apply, the events E₁,E₂,…,Eₙ must be","ta":"For Bayes' theorem to apply, the events E₁,E₂,…,Eₙ must be","directionEn":"","directionTa":"","optionsEn":["Independent","Mutually exclusive only","Exhaustive only","Mutually exclusive and exhaustive"],"optionsTa":["Independent","Mutually exclusive only","Exhaustive only","Mutually exclusive and exhaustive"],"answer":3},{"type":"mcq","match":false,"en":"If P(E₁)=0.4, P(E₂)=0.6, P(A∣E₁)=0.3, and P(A∣E₂)=0.2, then P(E₁∣A) is","ta":"If P(E₁)=0.4, P(E₂)=0.6, P(A∣E₁)=0.3, and P(A∣E₂)=0.2, then P(E₁∣A) is","directionEn":"","directionTa":"","optionsEn":["$0.50","$0.40","$0.30","$0.20"],"optionsTa":["$0.50","$0.40","$0.30","$0.20"],"answer":0},{"type":"mcq","match":false,"en":"If P(E₁)=0.5, P(E₂)=0.3, P(E₃)=0.2, P(A∣E₁)=0.1, P(A∣E₂)=0.2, and P(A∣E₃)=0.3, then P(E₂∣A) is","ta":"If P(E₁)=0.5, P(E₂)=0.3, P(E₃)=0.2, P(A∣E₁)=0.1, P(A∣E₂)=0.2, and P(A∣E₃)=0.3, then P(E₂∣A) is","directionEn":"","directionTa":"","optionsEn":["4/17","5/17","6/17","3/17"],"optionsTa":["4/17","5/17","6/17","3/17"],"answer":2},{"type":"mcq","match":false,"en":"For two events E and F with P(E)>0, P(F)>0, Bayes' theorem can be written as","ta":"For two events E and F with P(E)>0, P(F)>0, Bayes' theorem can be written as","directionEn":"","directionTa":"","optionsEn":["P(E∣F)=(P(F∣E)P(E))/(P(F))","P(E∣F)=(P(F∣E)P(F))/(P(E))","P(E∣F)=(P(E∣F)P(E))/(P(F))","P(E∣F)=(P(F)P(E))/(P(F∣E))"],"optionsTa":["P(E∣F)=(P(F∣E)P(E))/(P(F))","P(E∣F)=(P(F∣E)P(F))/(P(E))","P(E∣F)=(P(E∣F)P(E))/(P(F))","P(E∣F)=(P(F)P(E))/(P(F∣E))"],"answer":0},{"type":"mcq","match":false,"en":"If E and F are independent events with P(E)>0, P(F)>0, then P(E∣F) equals","ta":"If E and F are independent events with P(E)>0, P(F)>0, then P(E∣F) equals","directionEn":"","directionTa":"","optionsEn":["P(F)","P(E)","P(E∩ F)","0"],"optionsTa":["P(F)","P(E)","P(E∩ F)","0"],"answer":1},{"type":"mcq","match":false,"en":"There are two boxes. Box I contains 3 red and 2 white balls; Box II contains 2 red and 4 white balls. A box is chosen at random and a ball is drawn. If the drawn ball is red, the probability that it came from Box I is","ta":"There are two boxes. Box I contains 3 red and 2 white balls; Box II contains 2 red and 4 white balls. A box is chosen at random and a ball is drawn. If the drawn ball is red, the probability that it came from Box I is","directionEn":"","directionTa":"","optionsEn":["9/14","5/14","3/5","2/5"],"optionsTa":["9/14","5/14","3/5","2/5"],"answer":0},{"type":"mcq","match":false,"en":"Bag A contains 2 white and 3 red balls; Bag B contains 4 white and 5 red balls. One bag is chosen at random and a ball is drawn; it is red. The probability that it was drawn from Bag B is","ta":"Bag A contains 2 white and 3 red balls; Bag B contains 4 white and 5 red balls. One bag is chosen at random and a ball is drawn; it is red. The probability that it was drawn from Bag B is","directionEn":"","directionTa":"","optionsEn":["5/14","5/16","5/18","25/52"],"optionsTa":["5/14","5/16","5/18","25/52"],"answer":3},{"type":"mcq","match":false,"en":"The chances of defective screws in three boxes A,B,C are 1/5,1/6,1/7 respectively. A box is selected at random and a screw drawn is found defective. The probability that it came from box A is","ta":"The chances of defective screws in three boxes A,B,C are 1/5,1/6,1/7 respectively. A box is selected at random and a screw drawn is found defective. The probability that it came from box A is","directionEn":"","directionTa":"","optionsEn":["16/29","1/15","27/59","42/107"],"optionsTa":["16/29","1/15","27/59","42/107"],"answer":3},{"type":"mcq","match":false,"en":"A candidate travels to an examination centre using exactly one of bus, scooter, or car. The probabilities of going by bus, scooter, and car are 2/5,1/5,2/5 respectively. The probabilities of being late are 1/5,1/3,1/4 respectively. Given that the candidate is late, the probability that he went by bus is","ta":"A candidate travels to an examination centre using exactly one of bus, scooter, or car. The probabilities of going by bus, scooter, and car are 2/5,1/5,2/5 respectively. The probabilities of being late are 1/5,1/3,1/4 respectively. Given that the candidate is late, the probability that he went by bus is","directionEn":"","directionTa":"","optionsEn":["12/37","5/37","10/37","15/37"],"optionsTa":["12/37","5/37","10/37","15/37"],"answer":0},{"type":"mcq","match":false,"en":"In a multiple-choice test, a student either knows the answer or guesses. The probability that the student knows the answer is p (0 < p < 1). If the student does not know the answer, he guesses randomly among 5 alternatives, exactly one of which is correct. Given that the student answered correctly, the probability that he did not tick the answer randomly (i.e., he knew the answer) is","ta":"In a multiple-choice test, a student either knows the answer or guesses. The probability that the student knows the answer is p (0 < p < 1). If the student does not know the answer, he guesses randomly among 5 alternatives, exactly one of which is correct. Given that the student answered correctly, the probability that he did not tick the answer randomly (i.e., he knew the answer) is","directionEn":"","directionTa":"","optionsEn":["3p/(4p+3)","5p/(4p+1)","5p/(3p+2)","4p/(3p+1)"],"optionsTa":["3p/(4p+3)","5p/(4p+1)","5p/(3p+2)","4p/(3p+1)"],"answer":1},{"type":"mcq","match":false,"en":"A doctor correctly diagnoses disease X with probability 0.6. A patient with disease X dies after correct diagnosis with probability 0.4, and after wrong diagnosis with probability 0.7. A patient who had disease X died. The probability that the disease was diagnosed correctly is","ta":"A doctor correctly diagnoses disease X with probability 0.6. A patient with disease X dies after correct diagnosis with probability 0.4, and after wrong diagnosis with probability 0.7. A patient who had disease X died. The probability that the disease was diagnosed correctly is","directionEn":"","directionTa":"","optionsEn":["5/13","6/13","2/13","7/13"],"optionsTa":["5/13","6/13","2/13","7/13"],"answer":3},{"type":"mcq","match":false,"en":"A man is known to speak the truth 3 out of 4 times. He throws a fair die and reports that it is a six. The probability that it is actually a six is","ta":"A man is known to speak the truth 3 out of 4 times. He throws a fair die and reports that it is a six. The probability that it is actually a six is","directionEn":"","directionTa":"","optionsEn":["3/8","1/5","1/6","3/4"],"optionsTa":["3/8","1/5","1/6","3/4"],"answer":0},{"type":"mcq","match":false,"en":"A blood test detects a disease 95% of the time when the disease is present. It gives a false positive $0.5% of the time when the disease is absent. One percent of the population has the disease. The probability that a person has the disease given that the test is positive is approximately","ta":"A blood test detects a disease 95% of the time when the disease is present. It gives a false positive $0.5% of the time when the disease is absent. One percent of the population has the disease. The probability that a person has the disease given that the test is positive is approximately","directionEn":"","directionTa":"","optionsEn":["$0.324","$0.657","$0.945","$0.995"],"optionsTa":["$0.324","$0.657","$0.945","$0.995"],"answer":1},{"type":"mcq","match":false,"en":"Upon arrival at a hospital's emergency room, 10% of patients are critical, 30% are serious, and the rest are stable. The death probabilities are 40% for critical, 10% for serious, and 1% for stable. Given that a patient survived, the probability that the patient was categorized as serious is","ta":"Upon arrival at a hospital's emergency room, 10% of patients are critical, 30% are serious, and the rest are stable. The death probabilities are 40% for critical, 10% for serious, and 1% for stable. Given that a patient survived, the probability that the patient was categorized as serious is","directionEn":"","directionTa":"","optionsEn":["$0.06","$0.29","$0.30","$0.39"],"optionsTa":["$0.06","$0.29","$0.30","$0.39"],"answer":1},{"type":"mcq","match":false,"en":"For two events A and B, if P(A)>0 and P(B)>0, then","ta":"For two events A and B, if P(A)>0 and P(B)>0, then","directionEn":"","directionTa":"","optionsEn":["P(A∣B)+P(Aᶜ∣B)=1","P(A∣B)+P(B∣A)=1","P(A∣B)=P(B∣A)","P(A∣B)=1-P(B∣A)"],"optionsTa":["P(A∣B)+P(Aᶜ∣B)=1","P(A∣B)+P(B∣A)=1","P(A∣B)=P(B∣A)","P(A∣B)=1-P(B∣A)"],"answer":0},{"type":"mcq","match":false,"en":"If P(A∣B)=P(A), then","ta":"If P(A∣B)=P(A), then","directionEn":"","directionTa":"","optionsEn":["A and B are mutually exclusive","A and B are independent","A implies B","B implies A"],"optionsTa":["A and B are mutually exclusive","A and B are independent","A implies B","B implies A"],"answer":1},{"type":"mcq","match":false,"en":"A ship has three engines E₁,E₂,E₃ functioning independently with probabilities 1/2,1/4,1/4 respectively. The ship is operational if at least two engines function. Let X be the event that the ship is operational. The conditional probability P(X∣E₁) is","ta":"A ship has three engines E₁,E₂,E₃ functioning independently with probabilities 1/2,1/4,1/4 respectively. The ship is operational if at least two engines function. Let X be the event that the ship is operational. The conditional probability P(X∣E₁) is","directionEn":"","directionTa":"","optionsEn":["3/16","5/16","7/16","9/16"],"optionsTa":["3/16","5/16","7/16","9/16"],"answer":2},{"type":"mcq","match":false,"en":"A letter is known to have arrived either from KANPUR or from ANANTPUR. On the envelope, only two consecutive letters AN are visible. The probability that the letter came from ANANTPUR is","ta":"A letter is known to have arrived either from KANPUR or from ANANTPUR. On the envelope, only two consecutive letters AN are visible. The probability that the letter came from ANANTPUR is","directionEn":"","directionTa":"","optionsEn":["10/17","7/17","5/17","3/17"],"optionsTa":["10/17","7/17","5/17","3/17"],"answer":0},{"type":"mcq","match":false,"en":"There are two boxes, each containing 10 balls. A ball is drawn at random from one of the boxes and found to be black. If the probability that the black ball came from the second box is 1/5, and the number of black balls in the second box is n₂, then the possible number of black balls in the first box is","ta":"There are two boxes, each containing 10 balls. A ball is drawn at random from one of the boxes and found to be black. If the probability that the black ball came from the second box is 1/5, and the number of black balls in the second box is n₂, then the possible number of black balls in the first box is","directionEn":"","directionTa":"","optionsEn":["2 or 6","4 or 8","3 or 9","5 or 10"],"optionsTa":["2 or 6","4 or 8","3 or 9","5 or 10"],"answer":1},{"type":"mcq","match":false,"en":"An actuary studied driver collision probabilities. The table is:\nGiven that a driver has been involved in at least one collision in the past year, the probability that the driver is a young adult is","ta":"An actuary studied driver collision probabilities. The table is:\nGiven that a driver has been involved in at least one collision in the past year, the probability that the driver is a young adult is","directionEn":"","directionTa":"","optionsEn":["$0.06","$0.16","$0.19","$0.22"],"optionsTa":["$0.06","$0.16","$0.19","$0.22"],"answer":3,"imageUrl":"https://raw.githubusercontent.com/dsaquizbank-ship-it/dsa-quiz-files/main/images/UGM-16-hb9c4aa8e721dec0d.png"}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function qbCdnFallback(url) { var a = String(url || "").split("/"); if (a.length >= 6 && a[2] === "raw.githubusercontent.com") return "https://cdn.jsdelivr.net/gh/" + a[3] + "/" + a[4] + "@" + a[5] + "/" + a.slice(6).join("/"); return ""; }
+    function qbImgFallback(img) { if (img.dataset.fb) return; img.dataset.fb = "1"; const fb = qbCdnFallback(img.src); if (fb) { img.src = fb; return; } img.alt = "Image could not load"; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, qbSecIdx: qbSecIdx, qbSecTimeLeft: qbSecTimeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    // ===== V41 SECTIONAL EXAM: one section, one timer. Time over -> next section starts, previous section locks. =====
+    let QB_SEC_LIST = [];
+    (function(){ var byName={}; var order=[]; QUESTIONS.forEach(function(q){ var nm=(q.section||"General"); if(byName[nm]===undefined){ byName[nm]=QB_SEC_LIST.length; var mm=0; try{ var all=(typeof QB_SECTIONS!=="undefined"&&Array.isArray(QB_SECTIONS))?QB_SECTIONS:[]; var f=all.filter(function(s){return String(s.name)===nm;})[0]; if(f) mm=parseInt(f.minutes)||0; }catch(e){} QB_SEC_LIST.push({name:nm, minutes:mm, count:0}); } QB_SEC_LIST[byName[nm]].count++; }); })();
+    let QB_SECTIONAL = QB_SEC_LIST.length>1;
+    if(QB_SECTIONAL && QB_SEC_LIST.every(function(s){return !(s.minutes>0);})){ var _eq=Math.ceil(((parseInt(dashboard.duration)||30)/QB_SEC_LIST.length)); QB_SEC_LIST.forEach(function(s){ s.minutes=_eq; }); }
+    let qbSecIdx = 0;
+    let qbSecTimeLeft = QB_SECTIONAL ? (QB_SEC_LIST[0].minutes*60) : 0;
+    function qbSecRange(idx){ var s=0; for(var k=0;k<idx;k++){ s+=QB_SEC_LIST[k].count; } return {start:s, end:s+QB_SEC_LIST[idx].count-1}; }
+    function qbSyncSecFromIndex(){ if(!QB_SECTIONAL) return; for(var i=0;i<QB_SEC_LIST.length;i++){ var r=qbSecRange(i); if(currentIndex>=r.start && currentIndex<=r.end){ qbSecIdx=i; return; } } }
+    function qbSectionAllows(idx){ if(!QB_SECTIONAL) return true; var r=qbSecRange(qbSecIdx); return idx>=r.start && idx<=r.end; }
+    function qbUpdateSectionBar(){ var bar=document.getElementById("qbSectionBar"); if(!bar) return; if(!QB_SECTIONAL){ bar.innerHTML=""; return; } qbSyncSecFromIndex(); var html=""; QB_SEC_LIST.forEach(function(s,i){ var cls="qb-sec-chip"+(i===qbSecIdx?" now":(i<qbSecIdx?" done":" locked")); var tag=i===qbSecIdx?" ● NOW":(i<qbSecIdx?" ✔ DONE":" 🔓"); html+="<span class="+cls+">"+s.name+" · "+s.minutes+" min"+tag+"</span>"; }); bar.innerHTML=html; }
+    function qbNextSection(){ if(!QB_SECTIONAL) return; if(qbSecIdx>=QB_SEC_LIST.length-1){ submitQuiz(); return; } qbSecIdx++; qbSecTimeLeft=QB_SEC_LIST[qbSecIdx].minutes*60; var r=qbSecRange(qbSecIdx); currentIndex=r.start; renderQuestion(); updatePalette(); autoSaveState(); }
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+            // Passage renderer: every sentence starts on its own indented line.
+        // RC passages, puzzle / seating-arrangement paragraphs, directions
+        // that carry a passage. Input is RAW text. Output is HTML.
+        function qbPassageHtml(text){
+            let raw = String(text || '');
+            raw = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<(p|div|li)[^>]*>/gi, '\n');
+            raw = raw.replace(/<\/?[A-Za-z][^>]*>/g, '');
+            if(!raw.trim()) return '';
+            let s = escapeHtml(raw);
+            const prot = [];
+            const protect = (m) => { prot.push(m); return '\u0002' + (prot.length - 1) + '\u0002'; };
+            s = s.replace(/\$[^$]+\$/g, (m) => protect(m));
+            s = s.replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|No|Rs|vs|etc|e\.g|i\.e)\./gi, (m) => protect(m));
+            s = s.replace(/(\d)\.(\d)/g, (m) => protect(m));
+            s = s.replace(/\b(Q|q)\.\s*(\d)/g, (m, a, b) => protect(a + '.' + b));
+            const blocks = [];
+            s.split(/\n+/).forEach(line => {
+                line = line.trim();
+                if(!line) return;
+                const parts = line.split(/(?<=[.!?])\s+(?=[A-Z0-9"“'\(\u0002])/);
+                parts.forEach(p => { p = p.trim(); if(p) blocks.push(p); });
+            });
+            const restore = (t) => t.replace(/\u0002(\d+)\u0002/g, (m, n) => prot[+n]);
+            return blocks.map(b => '<p class="qb-sent">' + restore(b) + '</p>').join('');
+        }
+        // Match-the-Following: "Match List I with List II" text into two
+        // aligned columns. Returns HTML, or '' if it does not parse.
+        function qbMatchTableHtml(text){
+            let raw = String(text || '');
+            raw = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<(p|div|li)[^>]*>/gi, '\n');
+            raw = raw.replace(/<\/?[A-Za-z][^>]*>/g, '');
+            const s = escapeHtml(raw);
+            const lines = s.split(/\n+/).map(l => l.trim()).filter(Boolean);
+            const head = [], list1 = [], list2 = [];
+            lines.forEach(line => {
+                let m = line.match(/^\(?([A-E\u0b85\u0b86\u0b87\u0b88])\)?[.)]\s+(.*)$/);
+                if(m){ list1.push({mark: m[1], text: m[2]}); return; }
+                m = line.match(/^\(?(\d+)\)?[.)]\s+(.*)$/);
+                if(m){ list2.push({mark: m[1], text: m[2]}); return; }
+                m = line.match(/^\(?([P-Tp-t])\)?[.)]\s+(.*)$/);
+                if(m){ list2.push({mark: m[1], text: m[2]}); return; }
+                m = line.match(/^\(?(iv|iii|ii|i|v)\)?[.)]?\s+(.*)$/i);
+                if(m && /^(i|ii|iii|iv|v)$/i.test(m[1])){ list2.push({mark: m[1], text: m[2]}); return; }
+                head.push(line);
+            });
+            if(list1.length < 2 || list2.length < 2) return '';
+            const prompt = head.join(' ');
+            let rows = '';
+            const n = Math.max(list1.length, list2.length);
+            for(let i = 0; i < n; i++){
+                const a = list1[i], b = list2[i];
+                rows += '<tr><td class="qb-match-num">' + (a ? a.mark + '.' : '') + '</td><td>' + (a ? a.text : '') + '</td><td class="qb-match-num">' + (b ? b.mark + '.' : '') + '</td><td>' + (b ? b.text : '') + '</td></tr>';
+            }
+            return '<div class="qb-match-prompt">' + prompt + '</div><table class="qb-match-table"><thead><tr><th colspan="2">List I</th><th colspan="2">List II</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        }
+function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        qbSyncSecFromIndex(); qbUpdateSectionBar();
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        let directionHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || "");
+        if (dirText) directionHtml = `<div class="direction-box">🧭 <b>Directions:</b> ${qbPassageHtml(dirText)}</div>`;
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${qbPassageHtml(pText)}</div>`;
+            else displayTxt = `<div class="passage-box">${qbPassageHtml(txt)}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${qbPassageHtml(txt)}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match) {
+            const tbl = qbMatchTableHtml(txt);
+            if (tbl) { displayTxt = tbl; extraClass = "question-text"; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy" onerror="qbImgFallback(this)"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${directionHtml}
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (QB_SECTIONAL){ var _r=qbSecRange(qbSecIdx); if (currentIndex === _r.end){ if (qbSecIdx === QB_SEC_LIST.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`; else html += `<button class="btn" style="background:#F5B700;color:#000;" onclick="qbNextSection()">Finish Section → ${QB_SEC_LIST[qbSecIdx+1].name}</button>`; } else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`; }
+        else if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { if (QB_SECTIONAL && currentIndex<=qbSecRange(qbSecIdx).start) return; currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { if (QB_SECTIONAL && currentIndex>=qbSecRange(qbSecIdx).end) return; currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            if (QB_SECTIONAL && !qbSectionAllows(i)) btn.style.opacity = "0.35";
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted && qbSectionAllows(idx)) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (QB_SECTIONAL){
+                qbSecTimeLeft--;
+                var m = Math.floor(Math.max(qbSecTimeLeft,0)/60), s = Math.max(qbSecTimeLeft,0)%60;
+                var td=document.getElementById("timerDisplay"); if(td) td.innerText = QB_SEC_LIST[qbSecIdx].name + " " + m.toString().padStart(2,"0") + ":" + s.toString().padStart(2,"0");
+                if (qbSecTimeLeft % 10 === 0) autoSaveState();
+                if (qbSecTimeLeft <= 0){ if (qbSecIdx>=QB_SEC_LIST.length-1){ submitQuiz(); } else { alert("⏰ Time over for " + QB_SEC_LIST[qbSecIdx].name + ". Moving to " + QB_SEC_LIST[qbSecIdx+1].name + ". You cannot go back to the previous section."); qbNextSection(); } }
+                return;
+            }
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || "");
+            if (dirTextR) passageHtml = `<div class="direction-box">🧭 <b>Directions:</b> ${dirTextR}</div>`;
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml += `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager" onerror="qbImgFallback(this)">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
