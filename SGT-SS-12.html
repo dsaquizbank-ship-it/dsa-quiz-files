@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>SGT-SS-12 - 9TH INDUSTRIAL REVOLUTION (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">15:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="display: none;">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> SGT-SS-12 - SOCIAL SCIENCE</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "ta";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "SOCIAL SCIENCE",
+        testNo: "SGT-SS-12",
+        date: "02/12/2026",
+        subject: "SOCIAL SCIENCE",
+        topic: "9TH INDUSTRIAL REVOLUTION",
+        duration: "15",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [
+  {
+    "type": "mcq",
+    "en": "தொழிற்புரட்சி முதன்முதலில் இங்கிலாந்தில் தோன்றியதற்குக் காரணமாக இல்லாதது எது?",
+    "ta": "தொழிற்புரட்சி முதன்முதலில் இங்கிலாந்தில் தோன்றியதற்குக் காரணமாக இல்லாதது எது?",
+    "optionsEn": ["காலனி நாடுகளிலிருந்து மூலப்பொருட்கள் கிடைத்தமை", "வளர்ச்சியடைந்த வங்கி முறை இருந்தமை", "அரசியல் நிலையற்ற தன்மை நிலவியமை", "அறிவியல் கண்டுபிடிப்புகளுக்கு அரசு ஊக்கமளித்தமை"],
+    "optionsTa": ["காலனி நாடுகளிலிருந்து மூலப்பொருட்கள் கிடைத்தமை", "வளர்ச்சியடைந்த வங்கி முறை இருந்தமை", "அரசியல் நிலையற்ற தன்மை நிலவியமை", "அறிவியல் கண்டுபிடிப்புகளுக்கு அரசு ஊக்கமளித்தமை"],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "கீழ்க்காணும் இணைகளில் சரியானது எது?",
+    "ta": "கீழ்க்காணும் இணைகளில் சரியானது எது?",
+    "optionsEn": ["பறக்கும் நாடா – ஜேம்ஸ் ஹார்கிரீவ்ஸ்", "நீர்ச்சட்டகம் – ரிச்சர்ட் ஆர்க்ரைட்", "ஸ்பின்னிங் மியூல் – ஜான் கே", "பஞ்சக் கடைசல் கருவி – சாமுவேல் கிராம்ப்டன்"],
+    "optionsTa": ["பறக்கும் நாடா – ஜேம்ஸ் ஹார்கிரீவ்ஸ்", "நீர்ச்சட்டகம் – ரிச்சர்ட் ஆர்க்ரைட்", "ஸ்பின்னிங் மியூல் – ஜான் கே", "பஞ்சக் கடைசல் கருவி – சாமுவேல் கிராம்ப்டன்"],
+    "answer": 1
+  },
+  {
+    "type": "match",
+    "en": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>கண்டுபிடிப்பு</b></td><td style='width:50%; padding:6px 0;'><b>கண்டுபிடித்தவர்</b></td></tr><tr><td style='padding:6px 0;'>a. நீராவி இயந்திரம் (மேம்படுத்தப்பட்டது)</td><td style='padding:6px 0;'>1. ஹென்றி பெஸ்ஸிமர்</td></tr><tr><td style='padding:6px 0;'>b. பாதுகாப்பு விளக்கு</td><td style='padding:6px 0;'>2. ஜேம்ஸ் வாட்</td></tr><tr><td style='padding:6px 0;'>c. குறைந்த செலவில் எஃகு தயாரிப்பு</td><td style='padding:6px 0;'>3. ஹம்ப்ரி டேவி</td></tr><tr><td style='padding:6px 0;'>d. விசைத்தறி</td><td style='padding:6px 0;'>4. எட்மண்ட் கார்ட்ரைட்</td></tr></table>",
+    "ta": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>கண்டுபிடிப்பு</b></td><td style='width:50%; padding:6px 0;'><b>கண்டுபிடித்தவர்</b></td></tr><tr><td style='padding:6px 0;'>a. நீராவி இயந்திரம் (மேம்படுத்தப்பட்டது)</td><td style='padding:6px 0;'>1. ஹென்றி பெஸ்ஸிமர்</td></tr><tr><td style='padding:6px 0;'>b. பாதுகாப்பு விளக்கு</td><td style='padding:6px 0;'>2. ஜேம்ஸ் வாட்</td></tr><tr><td style='padding:6px 0;'>c. குறைந்த செலவில் எஃகு தயாரிப்பு</td><td style='padding:6px 0;'>3. ஹம்ப்ரி டேவி</td></tr><tr><td style='padding:6px 0;'>d. விசைத்தறி</td><td style='padding:6px 0;'>4. எட்மண்ட் கார்ட்ரைட்</td></tr></table>",
+    "optionsEn": ["a-2, b-3, c-1, d-4", "a-1, b-2, c-3, d-4", "a-3, b-1, c-2, d-4", "a-2, b-1, c-4, d-3"],
+    "optionsTa": ["a-2, b-3, c-1, d-4", "a-1, b-2, c-3, d-4", "a-3, b-1, c-2, d-4", "a-2, b-1, c-4, d-3"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "கீழ்க்காணும்வற்றில் ஒற்றைப்படை எது?",
+    "ta": "கீழ்க்காணும்வற்றில் ஒற்றைப்படை எது?",
+    "optionsEn": ["ஜான் கே", "ஜேம்ஸ் ஹார்கிரீவ்ஸ்", "எலி விட்னி", "ராபர்ட் ஃபுல்டன்"],
+    "optionsTa": ["ஜான் கே", "ஜேம்ஸ் ஹார்கிரீவ்ஸ்", "எலி விட்னி", "ராபர்ட் ஃபுல்டன்"],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "கூற்று (A): மான்செஸ்டர் நகரம் ஜவுளி உற்பத்தியின் தலைநகரமாக மாறியது.<br><br>காரணம் (R): அதன் குளிர்ச்சியான காலநிலை, லிவர்பூல் துறைமுகம் மற்றும் லங்காஷயர் நிலக்கரிச் சுரங்கங்களுக்கு அருகாமை.",
+    "ta": "கூற்று (A): மான்செஸ்டர் நகரம் ஜவுளி உற்பத்தியின் தலைநகரமாக மாறியது.<br><br>காரணம் (R): அதன் குளிர்ச்சியான காலநிலை, லிவர்பூல் துறைமுகம் மற்றும் லங்காஷயர் நிலக்கரிச் சுரங்கங்களுக்கு அருகாமை.",
+    "optionsEn": [
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கமல்ல",
+      "A சரி, R தவறு",
+      "A தவறு, R சரி"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கமல்ல",
+      "A சரி, R தவறு",
+      "A தவறு, R சரி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "1832 சீர்திருத்த மசோதாவினால் ஏற்பட்ட விளைவு எது?",
+    "ta": "1832 சீர்திருத்த மசோதாவினால் ஏற்பட்ட விளைவு எது?",
+    "optionsEn": ["அனைவருக்கும் வாக்குரிமை அளிக்கப்பட்டது", "நடுத்தர வர்க்கத்திற்கு மட்டும் வாக்குரிமை அளிக்கப்பட்டது", "தொழிலாளர்களுக்குத் தொழிற்சங்கம் அமைக்க அனுமதி அளிக்கப்பட்டது", "பெண்களுக்கு வாக்குரிமை அளிக்கப்பட்டது"],
+    "optionsTa": ["அனைவருக்கும் வாக்குரிமை அளிக்கப்பட்டது", "நடுத்தர வர்க்கத்திற்கு மட்டும் வாக்குரிமை அளிக்கப்பட்டது", "தொழிலாளர்களுக்குத் தொழிற்சங்கம் அமைக்க அனுமதி அளிக்கப்பட்டது", "பெண்களுக்கு வாக்குரிமை அளிக்கப்பட்டது"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்.",
+    "ta": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்.",
+    "optionsEn": ["ஜெர்மனியில் 1871க்கு முன் ஒரே நாடாக இருந்தது", "ஜோல்வெரீன் ஒன்றியம் இங்கிலாந்தில் உருவாக்கப்பட்டது", "ஜெர்மனியில் இருப்புப்பாதைகள் தொழிற்புரட்சிக்கும் நாட்டு ஒருங்கிணைப்பிற்கும் உதவின", "ஜெர்மனியில் இயற்கை வளங்கள் இல்லாதிருந்தன"],
+    "optionsTa": ["ஜெர்மனியில் 1871க்கு முன் ஒரே நாடாக இருந்தது", "ஜோல்வெரீன் ஒன்றியம் இங்கிலாந்தில் உருவாக்கப்பட்டது", "ஜெர்மனியில் இருப்புப்பாதைகள் தொழிற்புரட்சிக்கும் நாட்டு ஒருங்கிணைப்பிற்கும் உதவின", "ஜெர்மனியில் இயற்கை வளங்கள் இல்லாதிருந்தன"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "அமெரிக்கத் தொழிற்புரட்சியின் தந்தை என அழைக்கப்பட்டவர் யார்?",
+    "ta": "அமெரிக்கத் தொழிற்புரட்சியின் தந்தை என அழைக்கப்பட்டவர் யார்?",
+    "optionsEn": ["ஆண்ட்ரூ கார்னகி", "சாமுவேல் சிலேட்டர்", "ஜான் டி. ராக்பெல்லர்", "தாமஸ் ஆல்வா எடிசன்"],
+    "optionsTa": ["ஆண்ட்ரூ கார்னகி", "சாமுவேல் சிலேட்டர்", "ஜான் டி. ராக்பெல்லர்", "தாமஸ் ஆல்வா எடிசன்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "ஹை மார்க்கெட் படுகொலை நிகழ்ந்த ஆண்டு மற்றும் இடம் சரியாக உள்ளது எது?",
+    "ta": "ஹை மார்க்கெட் படுகொலை நிகழ்ந்த ஆண்டு மற்றும் இடம் சரியாக உள்ளது எது?",
+    "optionsEn": ["1877 – மேற்கு வெர்ஜீனியா", "1886 – சிகாகோ", "1836 – லண்டன்", "1848 – மான்செஸ்டர்"],
+    "optionsTa": ["1877 – மேற்கு வெர்ஜீனியா", "1886 – சிகாகோ", "1836 – லண்டன்", "1848 – மான்செஸ்டர்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "கீழ்க்காணும் இணைகளில் தவறானது எது?",
+    "ta": "கீழ்க்காணும் இணைகளில் தவறானது எது?",
+    "optionsEn": ["ஸ்டாக்டன்-டார்லிங்டன் – முதல் ரயில்பாதை", "மெக்ஆடம் – சாலை அமைக்கும் முறை", "ராபர்ட் ஃபுல்டன் – நீராவிப் படகு", "ஜார்ஜ் ஸ்டீபன்சன் – காட்டன் ஜின்"],
+    "optionsTa": ["ஸ்டாக்டன்-டார்லிங்டன் – முதல் ரயில்பாதை", "மெக்ஆடம் – சாலை அமைக்கும் முறை", "ராபர்ட் ஃபுல்டன் – நீராவிப் படகு", "ஜார்ஜ் ஸ்டீபன்சன் – காட்டன் ஜின்"],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "தொழிற்புரட்சியினால் இந்தியாவில் ஏற்பட்ட முக்கிய விளைவு எது?",
+    "ta": "தொழிற்புரட்சியினால் இந்தியாவில் ஏற்பட்ட முக்கிய விளைவு எது?",
+    "optionsEn": ["இந்திய நெசவுத் தொழில் வளர்ச்சி பெற்றது", "இந்தியா மூலப்பொருள் ஏற்றுமதி நாடாக மாறியது", "இந்திய கைத்தறித் தொழிலாளர்களின் வாழ்வாதாரம் மேம்பட்டது", "இந்தியாவில் தொழிற்சாலைகள் பெருகின"],
+    "optionsTa": ["இந்திய நெசவுத் தொழில் வளர்ச்சி பெற்றது", "இந்தியா மூலப்பொருள் ஏற்றுமதி நாடாக மாறியது", "இந்திய கைத்தறித் தொழிலாளர்களின் வாழ்வாதாரம் மேம்பட்டது", "இந்தியாவில் தொழிற்சாலைகள் பெருகின"],
+    "answer": 1
+  },
+  {
+    "type": "match",
+    "en": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிகழ்வு / கண்டுபிடிப்பு</b></td><td style='width:50%; padding:6px 0;'><b>ஆண்டு</b></td></tr><tr><td style='padding:6px 0;'>a. பறக்கும் நாடா</td><td style='padding:6px 0;'>1. 1764</td></tr><tr><td style='padding:6px 0;'>b. ஸ்பின்னிங் ஜென்னி</td><td style='padding:6px 0;'>2. 1733</td></tr><tr><td style='padding:6px 0;'>c. காட்டன் ஜின்</td><td style='padding:6px 0;'>3. 1856</td></tr><tr><td style='padding:6px 0;'>d. பெஸ்ஸிமர் முறை</td><td style='padding:6px 0;'>4. 1793</td></tr></table>",
+    "ta": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிகழ்வு / கண்டுபிடிப்பு</b></td><td style='width:50%; padding:6px 0;'><b>ஆண்டு</b></td></tr><tr><td style='padding:6px 0;'>a. பறக்கும் நாடா</td><td style='padding:6px 0;'>1. 1764</td></tr><tr><td style='padding:6px 0;'>b. ஸ்பின்னிங் ஜென்னி</td><td style='padding:6px 0;'>2. 1733</td></tr><tr><td style='padding:6px 0;'>c. காட்டன் ஜின்</td><td style='padding:6px 0;'>3. 1856</td></tr><tr><td style='padding:6px 0;'>d. பெஸ்ஸிமர் முறை</td><td style='padding:6px 0;'>4. 1793</td></tr></table>",
+    "optionsEn": ["a-2, b-1, c-4, d-3", "a-1, b-2, c-3, d-4", "a-3, b-4, c-1, d-2", "a-2, b-3, c-1, d-4"],
+    "optionsTa": ["a-2, b-1, c-4, d-3", "a-1, b-2, c-3, d-4", "a-3, b-4, c-1, d-2", "a-2, b-3, c-1, d-4"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "ஒற்றைப்படை எது?",
+    "ta": "ஒற்றைப்படை எது?",
+    "optionsEn": ["பென்ஸ்", "டெய்ம்லர்", "ரெனால்ட்", "ஜோல்வெரீன்"],
+    "optionsTa": ["பென்ஸ்", "டெய்ம்லர்", "ரெனால்ட்", "ஜோல்வெரீன்"],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "கூற்று (A): சாசன இயக்கம் (Chartism) 1836 முதல் 1848 வரை செயல்பட்டது.<br><br>காரணம் (R): இருபத்தியொரு வயது ஆண்களுக்கு வாக்குரிமை, ரகசிய வாக்கெடுப்பு ஆகியவற்றைக் கோரியது.",
+    "ta": "கூற்று (A): சாசன இயக்கம் (Chartism) 1836 முதல் 1848 வரை செயல்பட்டது.<br><br>காரணம் (R): இருபத்தியொரு வயது ஆண்களுக்கு வாக்குரிமை, ரகசிய வாக்கெடுப்பு ஆகியவற்றைக் கோரியது.",
+    "optionsEn": [
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கமல்ல",
+      "A சரி, R தவறு",
+      "A தவறு, R சரி"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கமல்ல",
+      "A சரி, R தவறு",
+      "A தவறு, R சரி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "பிரான்சில் தொழிற்புரட்சி வளர உதவிய முக்கிய காரணி எது?",
+    "ta": "பிரான்சில் தொழிற்புரட்சி வளர உதவிய முக்கிய காரணி எது?",
+    "optionsEn": ["பிரெஞ்சுப் புரட்சியின் போது வணிகர்கள் இங்கிலாந்தில் தங்கியிருந்து தொழில்நுட்பத்தைக் கொண்டுவந்தமை", "நிலையான அரசியல் சூழல்", "ஏராளமான இயற்கை வளங்கள்", "வலுவான தொழிற்சங்கங்கள்"],
+    "optionsTa": ["பிரெஞ்சுப் புரட்சியின் போது வணிகர்கள் இங்கிலாந்தில் தங்கியிருந்து தொழில்நுட்பத்தைக் கொண்டுவந்தமை", "நிலையான அரசியல் சூழல்", "ஏராளமான இயற்கை வளங்கள்", "வலுவான தொழிற்சங்கங்கள்"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்.",
+    "ta": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்.",
+    "optionsEn": ["இங்கிலாந்தில் 1750இல் நிலக்கரி உற்பத்தி 250 மில்லியன் டன்களாக இருந்தது", "1900இல் நிலக்கரி உற்பத்தி 4.7 மில்லியன் டன்களாக உயர்ந்தது", "1750இல் 4.7 மில்லியன் டன் நிலக்கரி உற்பத்தி 1900இல் 250 மில்லியன் டன்களாக உயர்ந்தது", "நிலக்கரி உற்பத்தி குறைந்தது"],
+    "optionsTa": ["இங்கிலாந்தில் 1750இல் நிலக்கரி உற்பத்தி 250 மில்லியன் டன்களாக இருந்தது", "1900இல் நிலக்கரி உற்பத்தி 4.7 மில்லியன் டன்களாக உயர்ந்தது", "1750இல் 4.7 மில்லியன் டன் நிலக்கரி உற்பத்தி 1900இல் 250 மில்லியன் டன்களாக உயர்ந்தது", "நிலக்கரி உற்பத்தி குறைந்தது"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "அமெரிக்காவில் முதல் நீராற்றல் மூலம் இயங்கிய ஜவுளி ஆலையைத் தொடங்கியவர் யார்?",
+    "ta": "அமெரிக்காவில் முதல் நீராற்றல் மூலம் இயங்கிய ஜவுளி ஆலையைத் தொடங்கியவர் யார்?",
+    "optionsEn": ["ஆண்ட்ரூ கார்னகி", "சாமுவேல் சிலேட்டர்", "எலியாஸ் ஹோவே", "சாமுவேல் மோர்ஸ்"],
+    "optionsTa": ["ஆண்ட்ரூ கார்னகி", "சாமுவேல் சிலேட்டர்", "எலியாஸ் ஹோவே", "சாமுவேல் மோர்ஸ்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "கீழ்க்காணும் இணைகளில் சரியானது எது?",
+    "ta": "கீழ்க்காணும் இணைகளில் சரியானது எது?",
+    "optionsEn": ["ஹை மார்க்கெட் – மே தினம் தோன்றக் காரணம்", "சாசன இயக்கம் – ஜெர்மனி", "ஜோல்வெரீன் – பிரான்ஸ்", "பெஸ்ஸிமர் – நீராவி இயந்திரம்"],
+    "optionsTa": ["ஹை மார்க்கெட் – மே தினம் தோன்றக் காரணம்", "சாசன இயக்கம் – ஜெர்மனி", "ஜோல்வெரீன் – பிரான்ஸ்", "பெஸ்ஸிமர் – நீராவி இயந்திரம்"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "தொழிற்புரட்சியின்போது தொழிலாளர்களின் வாழ்க்கை நிலை பற்றிய சரியான விளக்கம் எது?",
+    "ta": "தொழிற்புரட்சியின்போது தொழிலாளர்களின் வாழ்க்கை நிலை பற்றிய சரியான விளக்கம் எது?",
+    "optionsEn": ["சுகாதாரமான வீடுகளில் வாழ்ந்தனர்", "குழந்தைகள் வேலைக்கு அமர்த்தப்படவில்லை", "சிறிய, அழுக்கடைந்த, சுகாதாரமற்ற வீடுகளில் வாழ்ந்தனர்; தொற்றுநோய்கள் பரவின", "உயர்ந்த ஊதியம் பெற்றனர்"],
+    "optionsTa": ["சுகாதாரமான வீடுகளில் வாழ்ந்தனர்", "குழந்தைகள் வேலைக்கு அமர்த்தப்படவில்லை", "சிறிய, அழுக்கடைந்த, சுகாதாரமற்ற வீடுகளில் வாழ்ந்தனர்; தொற்றுநோய்கள் பரவின", "உயர்ந்த ஊதியம் பெற்றனர்"],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நாடு</b></td><td style='width:50%; padding:6px 0;'><b>முக்கிய அம்சம்</b></td></tr><tr><td style='padding:6px 0;'>a. இங்கிலாந்து</td><td style='padding:6px 0;'>1. ஜோல்வெரீன் ஒன்றியம்</td></tr><tr><td style='padding:6px 0;'>b. ஜெர்மனி</td><td style='padding:6px 0;'>2. சாசன இயக்கம்</td></tr><tr><td style='padding:6px 0;'>c. அமெரிக்கா</td><td style='padding:6px 0;'>3. ஹை மார்க்கெட் படுகொலை</td></tr><tr><td style='padding:6px 0;'>d. பிரான்ஸ்</td><td style='padding:6px 0;'>4. டி வெண்டல் குடும்பம்</td></tr></table>",
+    "ta": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நாடு</b></td><td style='width:50%; padding:6px 0;'><b>முக்கிய அம்சம்</b></td></tr><tr><td style='padding:6px 0;'>a. இங்கிலாந்து</td><td style='padding:6px 0;'>1. ஜோல்வெரீன் ஒன்றியம்</td></tr><tr><td style='padding:6px 0;'>b. ஜெர்மனி</td><td style='padding:6px 0;'>2. சாசன இயக்கம்</td></tr><tr><td style='padding:6px 0;'>c. அமெரிக்கா</td><td style='padding:6px 0;'>3. ஹை மார்க்கெட் படுகொலை</td></tr><tr><td style='padding:6px 0;'>d. பிரான்ஸ்</td><td style='padding:6px 0;'>4. டி வெண்டல் குடும்பம்</td></tr></table>",
+    "optionsEn": ["a-2, b-1, c-3, d-4", "a-1, b-2, c-4, d-3", "a-3, b-4, c-1, d-2", "a-2, b-3, c-1, d-4"],
+    "optionsTa": ["a-2, b-1, c-3, d-4", "a-1, b-2, c-4, d-3", "a-3, b-4, c-1, d-2", "a-2, b-3, c-1, d-4"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "ஒற்றைப்படை எது?",
+    "ta": "ஒற்றைப்படை எது?",
+    "optionsEn": ["தாமஸ் நியூகோமன்", "ஜேம்ஸ் வாட்", "ஹம்ப்ரி டேவி", "எலி விட்னி"],
+    "optionsTa": ["தாமஸ் நியூகோமன்", "ஜேம்ஸ் வாட்", "ஹம்ப்ரி டேவி", "எலி விட்னி"],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "கூற்று (A): தொழிற்புரட்சி இந்திய கைத்தறித் தொழிலை அழித்தது.<br><br>காரணம் (R): பிரிட்டிஷ் தொழிற்சாலைத் துணிகள் இந்திய சந்தையில் குறைந்த விலையில் விற்கப்பட்டன.",
+    "ta": "கூற்று (A): தொழிற்புரட்சி இந்திய கைத்தறித் தொழிலை அழித்தது.<br><br>காரணம் (R): பிரிட்டிஷ் தொழிற்சாலைத் துணிகள் இந்திய சந்தையில் குறைந்த விலையில் விற்கப்பட்டன.",
+    "optionsEn": [
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கமல்ல",
+      "A சரி, R தவறு",
+      "A தவறு, R சரி"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி; R ஆனது A-க்குச் சரியான விளக்கமல்ல",
+      "A சரி, R தவறு",
+      "A தவறு, R சரி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "ஜெர்மனியில் முதல் இருப்புப்பாதை அமைக்கப்பட்ட ஆண்டு எது?",
+    "ta": "ஜெர்மனியில் முதல் இருப்புப்பாதை அமைக்கப்பட்ட ஆண்டு எது?",
+    "optionsEn": ["1825", "1835", "1871", "1842"],
+    "optionsTa": ["1825", "1835", "1871", "1842"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்.",
+    "ta": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்.",
+    "optionsEn": ["கார்ல் மார்க்ஸ் முதலாளித்துவத்தைப் பாதுகாக்க சோசலிசத்தை முன்வைத்தார்", "தொழிலாளர்களுக்குத் தொழிற்சங்கம் அமைக்க அனுமதி இருந்தது", "கார்ல் மார்க்ஸ் உழைக்கும் வர்க்கத்தைப் பாதுகாக்க அறிவியல்பூர்வப் பொதுவுடைமையை முன்வைத்தார்", "நடுத்தர வர்க்கம் தொழிலாளர்களின் நலனைப் பாதுகாத்தது"],
+    "optionsTa": ["கார்ல் மார்க்ஸ் முதலாளித்துவத்தைப் பாதுகாக்க சோசலிசத்தை முன்வைத்தார்", "தொழிலாளர்களுக்குத் தொழிற்சங்கம் அமைக்க அனுமதி இருந்தது", "கார்ல் மார்க்ஸ் உழைக்கும் வர்க்கத்தைப் பாதுகாக்க அறிவியல்பூர்வப் பொதுவுடைமையை முன்வைத்தார்", "நடுத்தர வர்க்கம் தொழிலாளர்களின் நலனைப் பாதுகாத்தது"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "கீழ்க்காணும்வற்றில் தொழிற்புரட்சியின் பண்பு அல்லாதது எது?",
+    "ta": "கீழ்க்காணும்வற்றில் தொழிற்புரட்சியின் பண்பு அல்லாதது எது?",
+    "optionsEn": ["புதிய மூலப்பொருட்கள் (இரும்பு, எஃகு) பயன்பாடு", "இயந்திரங்களின் கண்டுபிடிப்பு", "வேளாண்மையை முழுமையாக ஒழித்தல்", "போக்குவரத்து மற்றும் தகவல் தொடர்பு வளர்ச்சி"],
+    "optionsTa": ["புதிய மூலப்பொருட்கள் (இரும்பு, எஃகு) பயன்பாடு", "இயந்திரங்களின் கண்டுபிடிப்பு", "வேளாண்மையை முழுமையாக ஒழித்தல்", "போக்குவரத்து மற்றும் தகவல் தொடர்பு வளர்ச்சி"],
+    "answer": 2
+  }
+];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
