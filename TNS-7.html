@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>TNS-7 - EARLY AGITATION AGAINST BRITISH RULE (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">15:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> TNS-7 - TAMILNADU SOCIETY</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "TAMILNADU SOCIETY",
+        testNo: "TNS-7",
+        date: "02/12/2026",
+        subject: "TAMILNADU SOCIETY",
+        topic: "EARLY AGITATION AGAINST BRITISH RULE",
+        duration: "15",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [
+  {
+    "type": "match",
+    "en": "Match the persons with the places associated with them:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a. Yusuf Khan</td><td></td><td style='padding:6px 0;'>1. Nelkatumseval</td></tr><tr><td style='padding:6px 0;'>b. George Pigot</td><td></td><td style='padding:6px 0;'>2. Governor of Madurai</td></tr><tr><td style='padding:6px 0;'>c. Puli Thevar</td><td></td><td style='padding:6px 0;'>3. Ramanathapuram</td></tr><tr><td style='padding:6px 0;'>d. Velunachiyar</td><td></td><td style='padding:6px 0;'>4. Governor of Madras</td></tr></table>",
+    "ta": "நபர்களை அவர்களுடன் தொடர்புடைய இடங்களுடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>நெடுவரிசை 1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>நெடுவரிசை 2</b></td></tr><tr><td style='padding:6px 0;'>a. யூசுப் கான்</td><td></td><td style='padding:6px 0;'>1. நெல்கட்டும்சேவல்</td></tr><tr><td style='padding:6px 0;'>b. ஜார்ஜ் பிகாட்</td><td></td><td style='padding:6px 0;'>2. மதுரை ஆளுநர்</td></tr><tr><td style='padding:6px 0;'>c. புலி தேவர்</td><td></td><td style='padding:6px 0;'>3. ராமநாதபுரம்</td></tr><tr><td style='padding:6px 0;'>d. வேலுநாச்சியார்</td><td></td><td style='padding:6px 0;'>4. சென்னை ஆளுநர்</td></tr></table>",
+    "optionsEn": ["a-2, b-4, c-1, d-3", "a-2, b-4, c-3, d-1", "a-2, b-3, c-4, d-1", "a-1, b-3, c-2, d-4", "Answer not known"],
+    "optionsTa": ["a-2, b-4, c-1, d-3", "a-2, b-4, c-3, d-1", "a-2, b-3, c-4, d-1", "a-1, b-3, c-2, d-4", "விடை தெரியவில்லை"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which book that guided the Poligar confederacy against the British had the maxim \"Pretend submission and procrastinate surrender before the formidable enemy\"?",
+    "ta": "பிரிட்டிஷாருக்கு எதிரான பாளையக்காரர் கூட்டமைப்பிற்கு வழிகாட்டிய எந்த நூலில் \"வலிமையான எதிரிக்கு முன் சரணடைவதைத் தள்ளிப்போட்டு, சரணடைவது போல் நடித்து\" என்ற குறிக்கோள் இருந்தது?",
+    "optionsEn": ["Mahabharatam", "Ramayanam", "Panchathantram", "Silappathikaram", "Answer not known"],
+    "optionsTa": ["மகாபாரதம்", "ராமாயணம்", "பஞ்சதந்திரம்", "சிலப்பதிகாரம்", "விடை தெரியவில்லை"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following are true about Velu Thambi?<br><br>A. Thambi had planned a secret attack with the native people.<br>B. He was a Tahsildar in charge of a Southern Travancore tract.<br>C. He worked closely with the British Government.",
+    "ta": "வேலு தம்பி பற்றிய பின்வரும் கூற்றுகளில் எவை சரியானவை?<br><br>A. தம்பி உள்ளூர் மக்களுடன் ஒரு ரகசியத் தாக்குதலைத் திட்டமிட்டிருந்தார்.<br>B. அவர் தென் திருவிதாங்கூர் பகுதியின் பொறுப்பில் இருந்த தாசில்தார்.<br>C. அவர் பிரிட்டிஷ் அரசாங்கத்துடன் நெருக்கமாகப் பணியாற்றினார்.",
+    "optionsEn": ["C only", "A only", "B only", "A and B only", "Answer not known"],
+    "optionsTa": ["C மட்டும்", "A மட்டும்", "B மட்டும்", "A மற்றும் B மட்டும்", "விடை தெரியவில்லை"],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following Palayakarars of Tamil Nadu was the pioneer to fight against the English rule?",
+    "ta": "தமிழ்நாட்டின் பின்வரும் பாளையக்காரர்களில் ஆங்கிலேய ஆட்சிக்கு எதிராகப் போராடிய முன்னோடி யார்?",
+    "optionsEn": ["Kattabomman", "Marudu brothers", "Velu Nachiyar", "Puli Thevar", "Answer not known"],
+    "optionsTa": ["கட்டபொம்மன்", "மருது சகோதரர்கள்", "வேலு நாச்சியார்", "புலி தேவர்", "விடை தெரியவில்லை"],
+    "answer": 3
+  },
+  {
+    "type": "match",
+    "en": "Match List I with List II:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>List I</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>List II</b></td></tr><tr><td style='padding:6px 0;'>a. Puli Thevar</td><td></td><td style='padding:6px 0;'>1. Siruvayal</td></tr><tr><td style='padding:6px 0;'>b. Marudu Brothers</td><td></td><td style='padding:6px 0;'>2. Dindigul</td></tr><tr><td style='padding:6px 0;'>c. Gopala Nayak</td><td></td><td style='padding:6px 0;'>3. Anamalai</td></tr><tr><td style='padding:6px 0;'>d. Yadul Nayak</td><td></td><td style='padding:6px 0;'>4. Nerkattumseval</td></tr></table>",
+    "ta": "பட்டியல் I ஐ பட்டியல் II உடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>பட்டியல் I</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>பட்டியல் II</b></td></tr><tr><td style='padding:6px 0;'>a. புலி தேவர்</td><td></td><td style='padding:6px 0;'>1. சிறுவயல்</td></tr><tr><td style='padding:6px 0;'>b. மருது சகோதரர்கள்</td><td></td><td style='padding:6px 0;'>2. திண்டுக்கல்</td></tr><tr><td style='padding:6px 0;'>c. கோபால நாயக்</td><td></td><td style='padding:6px 0;'>3. ஆனைமலை</td></tr><tr><td style='padding:6px 0;'>d. யாதுல் நாயக்</td><td></td><td style='padding:6px 0;'>4. நெற்கட்டும்சேவல்</td></tr></table>",
+    "optionsEn": ["a-1, b-2, c-3, d-4", "a-4, b-1, c-2, d-3", "a-4, b-2, c-1, d-3", "a-1, b-3, c-2, d-4", "Answer not known"],
+    "optionsTa": ["a-1, b-2, c-3, d-4", "a-4, b-1, c-2, d-3", "a-4, b-2, c-1, d-3", "a-1, b-3, c-2, d-4", "விடை தெரியவில்லை"],
+    "answer": 1
+  },
+  {
+    "type": "match",
+    "en": "Match the persons with places:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a. Oomaithurai</td><td></td><td style='padding:6px 0;'>1. Odanilai</td></tr><tr><td style='padding:6px 0;'>b. Marudu Brothers</td><td></td><td style='padding:6px 0;'>2. Thirumayam</td></tr><tr><td style='padding:6px 0;'>c. Alagumuthu Kone</td><td></td><td style='padding:6px 0;'>3. Kalayar Kovil</td></tr><tr><td style='padding:6px 0;'>d. Theeran Chinnamalai</td><td></td><td style='padding:6px 0;'>4. Kattalankulam</td></tr></table>",
+    "ta": "நபர்களை இடங்களுடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>நெடுவரிசை 1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>நெடுவரிசை 2</b></td></tr><tr><td style='padding:6px 0;'>a. ஊமைத்துரை</td><td></td><td style='padding:6px 0;'>1. ஓடாநிலை</td></tr><tr><td style='padding:6px 0;'>b. மருது சகோதரர்கள்</td><td></td><td style='padding:6px 0;'>2. திருமயம்</td></tr><tr><td style='padding:6px 0;'>c. அழகுமுத்து கோன்</td><td></td><td style='padding:6px 0;'>3. காளையார் கோவில்</td></tr><tr><td style='padding:6px 0;'>d. தீரன் சின்னமலை</td><td></td><td style='padding:6px 0;'>4. கட்டாளங்குளம்</td></tr></table>",
+    "optionsEn": ["a-3, b-2, c-4, d-1", "a-2, b-3, c-4, d-1", "a-4, b-1, c-2, d-3", "a-1, b-2, c-3, d-4", "Answer not known"],
+    "optionsTa": ["a-3, b-2, c-4, d-1", "a-2, b-3, c-4, d-1", "a-4, b-1, c-2, d-3", "a-1, b-2, c-3, d-4", "விடை தெரியவில்லை"],
+    "answer": 1
+  },
+  {
+    "type": "match",
+    "en": "Match correctly the Poligars with their ruling territories:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a. Kattabomman</td><td></td><td style='padding:6px 0;'>1. Dindigul</td></tr><tr><td style='padding:6px 0;'>b. Gopala Nayak</td><td></td><td style='padding:6px 0;'>2. Coimbatore</td></tr><tr><td style='padding:6px 0;'>c. Maruthupandiyan</td><td></td><td style='padding:6px 0;'>3. Panchalankurichi</td></tr><tr><td style='padding:6px 0;'>d. Kerala Varma</td><td></td><td style='padding:6px 0;'>4. Sivagangai</td></tr></table>",
+    "ta": "பாளையக்காரர்களை அவர்களின் ஆட்சிப் பிரதேசங்களுடன் சரியாகப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>நெடுவரிசை 1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>நெடுவரிசை 2</b></td></tr><tr><td style='padding:6px 0;'>a. கட்டபொம்மன்</td><td></td><td style='padding:6px 0;'>1. திண்டுக்கல்</td></tr><tr><td style='padding:6px 0;'>b. கோபால நாயக்</td><td></td><td style='padding:6px 0;'>2. கோயம்புத்தூர்</td></tr><tr><td style='padding:6px 0;'>c. மருதுபாண்டியன்</td><td></td><td style='padding:6px 0;'>3. பாஞ்சாலங்குறிச்சி</td></tr><tr><td style='padding:6px 0;'>d. கேரள வர்மா</td><td></td><td style='padding:6px 0;'>4. சிவகங்கை</td></tr></table>",
+    "optionsEn": ["a-3, b-4, c-2, d-1", "a-2, b-4, c-1, d-3", "a-3, b-1, c-4, d-2", "a-2, b-1, c-4, d-3", "Answer not known"],
+    "optionsTa": ["a-3, b-4, c-2, d-1", "a-2, b-4, c-1, d-3", "a-3, b-1, c-4, d-2", "a-2, b-1, c-4, d-3", "விடை தெரியவில்லை"],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a. Kattabomman</td><td></td><td style='padding:6px 0;'>1. Col. Bon Jour</td></tr><tr><td style='padding:6px 0;'>b. Maruthu Brothers</td><td></td><td style='padding:6px 0;'>2. Captain Campbell</td></tr><tr><td style='padding:6px 0;'>c. Yusuf Khan</td><td></td><td style='padding:6px 0;'>3. Colin Macaulay</td></tr><tr><td style='padding:6px 0;'>d. Muthu Vadugar</td><td></td><td style='padding:6px 0;'>4. Bannerman</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>நெடுவரிசை 1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>நெடுவரிசை 2</b></td></tr><tr><td style='padding:6px 0;'>a. கட்டபொம்மன்</td><td></td><td style='padding:6px 0;'>1. கர்னல் பொன் ஜூர்</td></tr><tr><td style='padding:6px 0;'>b. மருது சகோதரர்கள்</td><td></td><td style='padding:6px 0;'>2. கேப்டன் கேம்பெல்</td></tr><tr><td style='padding:6px 0;'>c. யூசுப் கான்</td><td></td><td style='padding:6px 0;'>3. கோலின் மெக்காலே</td></tr><tr><td style='padding:6px 0;'>d. முத்து வடுகர்</td><td></td><td style='padding:6px 0;'>4. பானர்மேன்</td></tr></table>",
+    "optionsEn": ["a-2, b-3, c-1, d-4", "a-3, b-2, c-1, d-4", "a-2, b-4, c-1, d-3", "a-4, b-3, c-2, d-1", "Answer not known"],
+    "optionsTa": ["a-2, b-3, c-1, d-4", "a-3, b-2, c-1, d-4", "a-2, b-4, c-1, d-3", "a-4, b-3, c-2, d-1", "விடை தெரியவில்லை"],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion [A]: The Fort of Sivagiri was eminently suited both for offensive and defensive operations.<br><br>Reason [R]: It is at the foot of the Western Ghats with formidable barriers around it.",
+    "ta": "Assertion [A]: சிவகிரி கோட்டை தாக்குதல் மற்றும் தற்காப்பு நடவடிக்கைகள் இரண்டிற்கும் மிகவும் பொருத்தமானதாக இருந்தது.<br><br>Reason [R]: இது மேற்குத் தொடர்ச்சி மலையின் அடிவாரத்தில் வலிமையான தடைகளுடன் அமைந்துள்ளது.",
+    "optionsEn": [
+      "[A] is correct, [R] is not the correct explanation of [A]",
+      "Both [A] and [R] are wrong",
+      "[A] is correct, [R] is the correct explanation of [A]",
+      "[A] is wrong, [R] is correct",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "[A] சரி, [R] என்பது [A]-விற்கான சரியான விளக்கம் அல்ல",
+      "[A] மற்றும் [R] இரண்டும் தவறு",
+      "[A] சரி, [R] என்பது [A]-விற்கான சரியான விளக்கம்",
+      "[A] தவறு, [R] சரி",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the right pairs:<br><br>(1) Colonel Maxwell – Maruthu Brothers<br>(2) Collector W.C. Jackson – Kattabomman<br>(3) Colonel Agnew – Gopal Nayak<br>(4) Colonel Innes – Velu Nachiyar",
+    "ta": "சரியான இணைகளைத் தேர்ந்தெடுக்கவும்:<br><br>(1) கர்னல் மேக்ஸ்வெல் – மருது சகோதரர்கள்<br>(2) கலெக்டர் டபிள்யூ.சி. ஜாக்சன் – கட்டபொம்மன்<br>(3) கர்னல் அக்னியூ – கோபால் நாயக்<br>(4) கர்னல் இன்னஸ் – வேலு நாச்சியார்",
+    "optionsEn": ["(1) and (2) are correct", "(3) and (4) are correct", "(2) and (3) are correct", "(1) and (4) are correct", "Answer not known"],
+    "optionsTa": ["(1) மற்றும் (2) சரி", "(3) மற்றும் (4) சரி", "(2) மற்றும் (3) சரி", "(1) மற்றும் (4) சரி", "விடை தெரியவில்லை"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "The fort that was not controlled by Pulithevar is",
+    "ta": "புலித்தேவரால் கட்டுப்படுத்தப்படாத கோட்டை எது?",
+    "optionsEn": ["Nerkattumseval", "Vasudevanallur", "Panayur", "Sivagiri", "Answer not known"],
+    "optionsTa": ["நெற்கட்டும்சேவல்", "வாசுதேவநல்லூர்", "பணையூர்", "சிவகிரி", "விடை தெரியவில்லை"],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Which English general was defeated by Pulithevan?",
+    "ta": "புலித்தேவனால் தோற்கடிக்கப்பட்ட ஆங்கிலேயத் தளபதி யார்?",
+    "optionsEn": ["General Alexander Heran", "General Shepherd", "General Macaulay", "General Watson", "Answer not known"],
+    "optionsTa": ["ஜெனரல் அலெக்சாண்டர் ஹெரான்", "ஜெனரல் ஷெப்பர்ட்", "ஜெனரல் மெக்காலே", "ஜெனரல் வாட்சன்", "விடை தெரியவில்லை"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "When was Kattabomman hanged by the British?",
+    "ta": "கட்டபொம்மன் எப்போது பிரிட்டிஷாரால் தூக்கிலிடப்பட்டார்?",
+    "optionsEn": ["October 1799", "December 1799", "October 1801", "December 1801", "Answer not known"],
+    "optionsTa": ["அக்டோபர் 1799", "டிசம்பர் 1799", "அக்டோபர் 1801", "டிசம்பர் 1801", "விடை தெரியவில்லை"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following statements are true about Kattabomman?<br><br>A. Jackson agreed to meet Kattabomman at Ramalinga Vilas in Ramanathapuram.<br>B. Kattabomman was hanged by the British.<br>C. He was defeated at the Kalakkadu Battle.<br>D. He was a brother of Velu Nachiyar.",
+    "ta": "கட்டபொம்மன் பற்றிய பின்வரும் கூற்றுகளில் எவை சரியானவை?<br><br>A. ஜாக்சன் ராமநாதபுரத்தில் உள்ள ராமலிங்க விலாஸில் கட்டபொம்மனைச் சந்திக்க ஒப்புக்கொண்டார்.<br>B. கட்டபொம்மன் பிரிட்டிஷாரால் தூக்கிலிடப்பட்டார்.<br>C. அவர் கலக்காடு போரில் தோற்கடிக்கப்பட்டார்.<br>D. அவர் வேலு நாச்சியாரின் சகோதரர்.",
+    "optionsEn": ["D only", "B and C only", "C and D only", "A and B only", "Answer not known"],
+    "optionsTa": ["D மட்டும்", "B மற்றும் C மட்டும்", "C மற்றும் D மட்டும்", "A மற்றும் B மட்டும்", "விடை தெரியவில்லை"],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following statements are correct?<br><br>A. Veerapandiya Kattabomman was hanged in October 1799 at Kayaththaru.<br>B. Oomaiththurai was hanged in November 1801 at Panchalankurichi.<br>C. Maruthu Brothers were hanged in October 1801 at Thiruppaththur.<br>D. Theeran Chinnamalai was hanged in July 1806 at Sangagiri (Sankari).",
+    "ta": "பின்வரும் கூற்றுகளில் எவை சரியானவை?<br><br>A. வீரபாண்டிய கட்டபொம்மன் அக்டோபர் 1799 இல் கயத்தாறில் தூக்கிலிடப்பட்டார்.<br>B. ஊமைத்துரை நவம்பர் 1801 இல் பாஞ்சாலங்குறிச்சியில் தூக்கிலிடப்பட்டார்.<br>C. மருது சகோதரர்கள் அக்டோபர் 1801 இல் திருப்பத்தூரில் தூக்கிலிடப்பட்டனர்.<br>D. தீரன் சின்னமலை ஜூலை 1806 இல் சங்ககிரியில் (சங்கரி) தூக்கிலிடப்பட்டார்.",
+    "optionsEn": ["A and C", "A and B", "A, B and C", "All of the above", "Answer not known"],
+    "optionsTa": ["A மற்றும் C", "A மற்றும் B", "A, B மற்றும் C", "மேலே உள்ள அனைத்தும்", "விடை தெரியவில்லை"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Consider the following statements and identify the wrong answers.<br><br>A. On 1st September 1798 Major Bannerman served an ultimatum directing Kattabomman to see him at Palayamkottai.<br>B. Kattabomman's Fort, 500 feet long and 300 feet broad, was constructed entirely of mud.<br>C. On September 16, 1799 Veera Pandiya Kattabomman was tried before an assembly of Palayakkarars at Kayatar.<br>D. On 1st June 1799 Kattabomman, attended by 500 men, proceeded to Sivagangai.",
+    "ta": "பின்வரும் கூற்றுகளை ஆராய்ந்து தவறான பதில்களை அடையாளம் காண்க.<br><br>A. செப்டம்பர் 1, 1798 அன்று மேஜர் பானர்மேன், கட்டபொம்மனை பாளையங்கோட்டையில் சந்திக்க உத்தரவிட்டு ஒரு இறுதி எச்சரிக்கையை வழங்கினார்.<br>B. 500 அடி நீளமும் 300 அடி அகலமும் கொண்ட கட்டபொம்மனின் கோட்டை முழுவதும் சேற்றால் கட்டப்பட்டது.<br>C. செப்டம்பர் 16, 1799 அன்று வீரபாண்டிய கட்டபொம்மன் கயத்தாறில் பாளையக்காரர்கள் கூட்டத்தின் முன் விசாரிக்கப்பட்டார்.<br>D. ஜூன் 1, 1799 அன்று கட்டபொம்மன் 500 பேருடன் சிவகங்கைக்குச் சென்றார்.",
+    "optionsEn": ["A is wrong", "B is wrong", "A and C are wrong", "B and D are wrong", "Answer not known"],
+    "optionsTa": ["A தவறு", "B தவறு", "A மற்றும் C தவறு", "B மற்றும் D தவறு", "விடை தெரியவில்லை"],
+    "answer": 2
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion [A]: The Company asked the Collector of Ramnad to summon Kattabomman to his office at Ramnad.<br><br>Reason [R]: Kattabomman was asked to meet the Collector in connection with the arrears of tribute that he owed to the Company.",
+    "ta": "Assertion [A]: கம்பெனி ராமநாத்தின் கலெக்டரை கட்டபொம்மனை ராமநாத்தில் உள்ள அவரது அலுவலகத்திற்கு வரவழைக்கச் சொன்னது.<br><br>Reason [R]: கம்பெனிக்கு செலுத்த வேண்டிய திறை பாக்கி தொடர்பாக கலெக்டரைச் சந்திக்குமாறு கட்டபொம்மனுக்கு உத்தரவிடப்பட்டது.",
+    "optionsEn": [
+      "[A] is true, [R] is true",
+      "Both [A] and [R] are false",
+      "Both [A] and [R] are true; and [R] is the correct explanation of [A]",
+      "Both [A] and [R] are true; and [R] is not the correct explanation of [A]",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "[A] சரி, [R] சரி",
+      "[A] மற்றும் [R] இரண்டும் தவறு",
+      "[A] மற்றும் [R] இரண்டும் சரி; மேலும் [R] என்பது [A]-விற்கான சரியான விளக்கம்",
+      "[A] மற்றும் [R] இரண்டும் சரி; ஆனால் [R] என்பது [A]-விற்கான சரியான விளக்கம் அல்ல",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which one of the following statements is/are wrong regarding Edward Clive, the Governor of Madras Presidency?",
+    "ta": "சென்னை மாகாணத்தின் ஆளுநரான எட்வர்ட் கிளைவ் தொடர்பாக பின்வரும் கூற்றுகளில் எது/எவை தவறானவை?",
+    "optionsEn": ["He usurped the regime of the Nawab of Arcot", "He abolished the poligar system", "During his tenure, the Supreme Court of Judicature in Madras was founded", "He did not show interest in the letter of Veera Pandya Kattabomman stating the insult inflicted on him by Collector Jackson"],
+    "optionsTa": ["அவர் ஆற்காடு நவாபின் ஆட்சியைக் கைப்பற்றினார்", "அவர் பாளையக்காரர் முறையை ஒழித்தார்", "அவரது பதவிக்காலத்தில், சென்னையில் உச்ச நீதிமன்றம் நிறுவப்பட்டது", "கலெக்டர் ஜாக்சனால் தனக்கு இழைக்கப்பட்ட அவமானத்தைக் கூறி வீரபாண்டிய கட்டபொம்மன் எழுதிய கடிதத்தில் அவர் ஆர்வம் காட்டவில்லை"],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "_____'s original name was Kumarasamy Nayak.",
+    "ta": "_____ இன் இயற்பெயர் குமாரசாமி நாயக்.",
+    "optionsEn": ["Kattabomman", "Oomaithurai", "Dheeran Chinnamalai", "Marudhu Pandiyar", "Answer not known"],
+    "optionsTa": ["கட்டபொம்மன்", "ஊமைத்துரை", "தீரன் சின்னமலை", "மருது பாண்டியர்", "விடை தெரியவில்லை"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The enquiry commission which enquired into the Ramanathapuram incident (Collector Jackson and Kattabomman) consisted of<br><br>I. William Brown<br>II. William Orm<br>III. John Casmayor<br>IV. S.R. Lushington",
+    "ta": "ராமநாதபுரம் சம்பவத்தை (கலெக்டர் ஜாக்சன் மற்றும் கட்டபொம்மன்) விசாரித்த விசாரணை ஆணையத்தில் இருந்தவர்கள்<br><br>I. வில்லியம் பிரவுன்<br>II. வில்லியம் ஓர்ம்<br>III. ஜான் காஸ்மயூர்<br>IV. எஸ்.ஆர். லுஷிங்டன்",
+    "optionsEn": ["I, II only", "II, III only", "III, IV only", "I, II and III only", "Answer not known"],
+    "optionsTa": ["I, II மட்டும்", "II, III மட்டும்", "III, IV மட்டும்", "I, II மற்றும் III மட்டும்", "விடை தெரியவில்லை"],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Which English army officer attacked the Panchalankurichi Fort in 1783?",
+    "ta": "1783 இல் பாஞ்சாலங்குறிச்சி கோட்டையைத் தாக்கிய ஆங்கிலேய இராணுவ அதிகாரி யார்?",
+    "optionsEn": ["William Flint", "William Fullerton", "Bannerman", "Colin Macaulay", "Answer not known"],
+    "optionsTa": ["வில்லியம் ஃபிளிண்ட்", "வில்லியம் ஃபுல்லர்டன்", "பானர்மேன்", "கோலின் மெக்காலே", "விடை தெரியவில்லை"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Kattabomman was hanged to death by",
+    "ta": "கட்டபொம்மன் யாரால் தூக்கிலிடப்பட்டார்?",
+    "optionsEn": ["Col. Heron", "Major Bannerman", "Edward Clive", "John Cradock", "Answer not known"],
+    "optionsTa": ["கர்னல் ஹெரான்", "மேஜர் பானர்மேன்", "எட்வர்ட் கிளைவ்", "ஜான் கிராடாக்", "விடை தெரியவில்லை"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Vira Pandiya Kattabomman, who fought against the British, was hanged to death at",
+    "ta": "பிரிட்டிஷாருக்கு எதிராகப் போராடிய வீரபாண்டிய கட்டபொம்மன் எங்கே தூக்கிலிடப்பட்டார்?",
+    "optionsEn": ["Kayattaru", "Nagalapuram", "Pudukottai", "Panchalankurichi", "Answer not known"],
+    "optionsTa": ["கயத்தாறு", "நாகலாபுரம்", "புதுக்கோட்டை", "பாஞ்சாலங்குறிச்சி", "விடை தெரியவில்லை"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following statements are true about Veerapandya Kattabomman?<br><br>A. He was the Raja of Travancore.<br>B. He was captured and executed by the British.<br>C. He was the poligar of Panchalankurichi.<br>D. His territory was restored to him after the end of the revolt.",
+    "ta": "வீரபாண்டிய கட்டபொம்மன் பற்றிய பின்வரும் கூற்றுகளில் எவை சரியானவை?<br><br>A. அவர் திருவிதாங்கூர் மன்னர்.<br>B. அவர் பிரிட்டிஷாரால் கைது செய்யப்பட்டு மரண தண்டனைக்குள்ளாக்கப்பட்டார்.<br>C. அவர் பாஞ்சாலங்குறிச்சியின் பாளையக்காரர்.<br>D. கிளர்ச்சி முடிந்த பிறகு அவரது பிரதேசம் அவருக்குத் திருப்பித் தரப்பட்டது.",
+    "optionsEn": ["A and B", "B and C", "C and D", "D and A", "Answer not known"],
+    "optionsTa": ["A மற்றும் B", "B மற்றும் C", "C மற்றும் D", "D மற்றும் A", "விடை தெரியவில்லை"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Umaithurai was impaled on",
+    "ta": "உமைத்துரை எப்போது கழுவில் ஏற்றப்பட்டார்?",
+    "optionsEn": ["November 16, 1802", "November 14, 1801", "November 16, 1801", "November 11, 1801", "Answer not known"],
+    "optionsTa": ["நவம்பர் 16, 1802", "நவம்பர் 14, 1801", "நவம்பர் 16, 1801", "நவம்பர் 11, 1801", "விடை தெரியவில்லை"],
+    "answer": 2
+  }
+];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
