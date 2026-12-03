@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>SPT-SC-5 - REVISION: 7TH TERM 2 - HEAT AND TEMPERATURE, 7TH TERM 2 - ELECTRICITY, 7TH TERM 2 - CHANGES AROUND US, 7TH TERM 2 - CELL BIOLOGY, 7TH TERM 2 - BASIS OF CLASSIFICATION, 7TH TERM 2 - DIGITAL PAINTING (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: normal; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: normal !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> SPT-SC-5 - SCIENCE</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "SCIENCE",
+        testNo: "SPT-SC-5",
+        date: "03/12/2026",
+        subject: "SCIENCE",
+        topic: "REVISION: 7TH TERM 2 - HEAT AND TEMPERATURE, 7TH TERM 2 - ELECTRICITY, 7TH TERM 2 - CHANGES AROUND US, 7TH TERM 2 - CELL BIOLOGY, 7TH TERM 2 - BASIS OF CLASSIFICATION, 7TH TERM 2 - DIGITAL PAINTING",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [
+  {
+    "type": "mcq",
+    "en": "The SI unit of temperature is",
+    "ta": "வெப்பநிலையின் SI அலகு",
+    "optionsEn": ["Celsius", "Fahrenheit", "Kelvin", "Rankine"],
+    "optionsTa": ["செல்சியஸ்", "பாரன்ஹீட்", "கெல்வின்", "ரேங்கின்"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following correctly represents the relation between Celsius and Fahrenheit scales?",
+    "ta": "பின்வருவனவற்றுள் எது செல்சியஸ் மற்றும் பாரன்ஹீட் அளவுகளுக்கு இடையேயான தொடர்பை சரியாகக் குறிக்கிறது?",
+    "optionsEn": ["$\\frac{F - 32}{5} = \\frac{C}{9}$", "$\\frac{F - 32}{9} = \\frac{C}{5}$", "$\\frac{F + 32}{9} = \\frac{C}{5}$", "$\\frac{F - 32}{9} = \\frac{C}{9}$"],
+    "optionsTa": ["$\\frac{F - 32}{5} = \\frac{C}{9}$", "$\\frac{F - 32}{9} = \\frac{C}{5}$", "$\\frac{F + 32}{9} = \\frac{C}{5}$", "$\\frac{F - 32}{9} = \\frac{C}{9}$"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair:",
+    "ta": "சரியான இணையைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["Clinical thermometer – Range –10°C to 110°C", "Laboratory thermometer – Kink present near the bulb", "Clinical thermometer – Range 35°C to 42°C", "Laboratory thermometer – Used only for human body temperature"],
+    "optionsTa": ["மருத்துவ வெப்பமானி – அளவு –10°C முதல் 110°C", "ஆய்வக வெப்பமானி – பல்புக்கு அருகில் வளைவு உள்ளது", "மருத்துவ வெப்பமானி – அளவு 35°C முதல் 42°C", "ஆய்வக வெப்பமானி – மனித உடல் வெப்பநிலைக்கு மட்டுமே பயன்படுகிறது"],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Scale</b></td><td style='width:50%; padding:6px 0;'><b>Characteristic</b></td></tr><tr><td style='padding:6px 0;'>a. Celsius</td><td style='padding:6px 0;'>1. Absolute zero is 0</td></tr><tr><td style='padding:6px 0;'>b. Fahrenheit</td><td style='padding:6px 0;'>2. Freezing point of water is 0°</td></tr><tr><td style='padding:6px 0;'>c. Kelvin</td><td style='padding:6px 0;'>3. Freezing point of water is 32°</td></tr></table>",
+    "ta": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>அளவு</b></td><td style='width:50%; padding:6px 0;'><b>பண்பு</b></td></tr><tr><td style='padding:6px 0;'>a. செல்சியஸ்</td><td style='padding:6px 0;'>1. தனிம வெப்பநிலை 0</td></tr><tr><td style='padding:6px 0;'>b. பாரன்ஹீட்</td><td style='padding:6px 0;'>2. நீரின் உறைநிலை 0°</td></tr><tr><td style='padding:6px 0;'>c. கெல்வின்</td><td style='padding:6px 0;'>3. நீரின் உறைநிலை 32°</td></tr></table>",
+    "optionsEn": ["a-2, b-3, c-1", "a-1, b-2, c-3", "a-3, b-1, c-2", "a-2, b-1, c-3"],
+    "optionsTa": ["a-2, b-3, c-1", "a-1, b-2, c-3", "a-3, b-1, c-2", "a-2, b-1, c-3"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Odd one out:",
+    "ta": "பொருந்தாததைக் கண்டறிக:",
+    "optionsEn": ["Mercury expands uniformly", "Mercury sticks to glass", "Mercury is opaque and shining", "Mercury has high boiling point"],
+    "optionsTa": ["பாதரசம் சீராக விரிவடைகிறது", "பாதரசம் கண்ணாடியில் ஒட்டும்", "பாதரசம் ஒளிபுகாதது மற்றும் பளபளக்கிறது", "பாதரசத்தின் கொதிநிலை அதிகம்"],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): A clinical thermometer has a kink.<br><br>Reason (R): The kink prevents the mercury from falling back into the bulb when the thermometer is taken out of the mouth.",
+    "ta": "Assertion (A): மருத்துவ வெப்பமானியில் ஒரு வளைவு உள்ளது.<br><br>Reason (R): வெப்பமானியை வாயிலிருந்து எடுக்கும்போது பாதரசம் மீண்டும் பல்புக்குள் விழாமல் வளைவு தடுக்கிறது.",
+    "optionsEn": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is not the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-விற்கான சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-விற்கான சரியான விளக்கம் அல்ல",
+      "A சரி, ஆனால் R தவறு",
+      "A தவறு, ஆனால் R சரி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "The temperature at which the reading is the same on both Celsius and Fahrenheit scales is",
+    "ta": "செல்சியஸ் மற்றும் பாரன்ஹீட் அளவுகள் இரண்டிலும் ஒரே அளவீட்டைக் காட்டும் வெப்பநிலை:",
+    "optionsEn": ["0°", "32°", "–40°", "100°"],
+    "optionsTa": ["0°", "32°", "–40°", "100°"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statement:",
+    "ta": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["Alcohol is preferred in thermometers for measuring very high temperatures", "Mercury is preferred because its freezing point is less than –100°C", "Alcohol has a large expansion per degree Celsius rise and can be coloured", "Water can be used as thermometric liquid without any problem"],
+    "optionsTa": ["மிக அதிக வெப்பநிலைகளை அளவிட ஆல்கஹால் வெப்பமானிகளில் விரும்பப்படுகிறது", "பாதரசத்தின் உறைநிலை –100°C க்கும் குறைவாக இருப்பதால் இது விரும்பப்படுகிறது", "ஆல்கஹால் ஒவ்வொரு டிகிரி செல்சியஸ் உயர்வுக்கும் அதிக விரிவடைந்து நிறமேற்றப்படலாம்", "எந்தப் பிரச்சினையும் இல்லாமல் நீரை வெப்ப அளவீட்டுத் திரவமாகப் பயன்படுத்தலாம்"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Convert 68°F into Celsius and Kelvin. The correct values are",
+    "ta": "68°F ஐ செல்சியஸ் மற்றும் கெல்வினாக மாற்றுக. சரியான மதிப்புகள்:",
+    "optionsEn": ["20°C and 293.15 K", "30°C and 303.15 K", "20°C and 273.15 K", "36°C and 309.15 K"],
+    "optionsTa": ["20°C மற்றும் 293.15 K", "30°C மற்றும் 303.15 K", "20°C மற்றும் 273.15 K", "36°C மற்றும் 309.15 K"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "In a clinical thermometer, the temperature is measured in Fahrenheit because",
+    "ta": "மருத்துவ வெப்பமானியில், வெப்பநிலை பாரன்ஹீட்டில் அளவிடப்படுகிறது ஏனெனில்:",
+    "optionsEn": ["Celsius scale is more sensitive", "Fahrenheit scale is more sensitive than Celsius scale", "Both scales are equally sensitive", "Kelvin scale is used for body temperature"],
+    "optionsTa": ["செல்சியஸ் அளவு அதிக உணர்திறன் கொண்டது", "பாரன்ஹீட் அளவு செல்சியஸ் அளவை விட அதிக உணர்திறன் கொண்டது", "இரு அளவுகளும் சம உணர்திறன் கொண்டவை", "உடல் வெப்பநிலைக்கு கெல்வின் அளவு பயன்படுத்தப்படுகிறது"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The flow of electric charges constitutes",
+    "ta": "மின்னூட்டங்களின் ஓட்டம் எதை உருவாக்குகிறது?",
+    "optionsEn": ["Potential difference", "Electric current", "Resistance", "Conductivity"],
+    "optionsTa": ["மின்னழுத்த வேறுபாடு", "மின்னோட்டம்", "மின்தடை", "கடத்துத்திறன்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair:",
+    "ta": "சரியான இணையைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["Conventional current – Flow from negative to positive", "Electron flow – Flow from positive to negative", "Conventional current – Opposite to electron flow", "Electron flow – Same direction as conventional current"],
+    "optionsTa": ["வழக்கமான மின்னோட்டம் – எதிர்மறையிலிருந்து நேர்மறைக்கு ஓட்டம்", "எலக்ட்ரான் ஓட்டம் – நேர்மறையிலிருந்து எதிர்மறைக்கு ஓட்டம்", "வழக்கமான மின்னோட்டம் – எலக்ட்ரான் ஓட்டத்திற்கு எதிரானது", "எலக்ட்ரான் ஓட்டம் – வழக்கமான மின்னோட்டத்தின் அதே திசை"],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Quantity</b></td><td style='width:50%; padding:6px 0;'><b>SI Unit</b></td></tr><tr><td style='padding:6px 0;'>a. Current</td><td style='padding:6px 0;'>1. Volt</td></tr><tr><td style='padding:6px 0;'>b. Potential difference</td><td style='padding:6px 0;'>2. Ohm</td></tr><tr><td style='padding:6px 0;'>c. Resistance</td><td style='padding:6px 0;'>3. Ampere</td></tr><tr><td style='padding:6px 0;'>d. Charge</td><td style='padding:6px 0;'>4. Coulomb</td></tr></table>",
+    "ta": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>அளவு</b></td><td style='width:50%; padding:6px 0;'><b>SI அலகு</b></td></tr><tr><td style='padding:6px 0;'>a. மின்னோட்டம்</td><td style='padding:6px 0;'>1. வோல்ட்</td></tr><tr><td style='padding:6px 0;'>b. மின்னழுத்த வேறுபாடு</td><td style='padding:6px 0;'>2. ஓம்</td></tr><tr><td style='padding:6px 0;'>c. மின்தடை</td><td style='padding:6px 0;'>3. ஆம்பியர்</td></tr><tr><td style='padding:6px 0;'>d. மின்னூட்டம்</td><td style='padding:6px 0;'>4. கூலூம்</td></tr></table>",
+    "optionsEn": ["a-3, b-1, c-2, d-4", "a-1, b-3, c-4, d-2", "a-2, b-4, c-1, d-3", "a-4, b-2, c-3, d-1"],
+    "optionsTa": ["a-3, b-1, c-2, d-4", "a-1, b-3, c-4, d-2", "a-2, b-4, c-1, d-3", "a-4, b-2, c-3, d-1"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Odd one out with respect to electrical conductivity:",
+    "ta": "மின் கடத்துத்திறனைக் குறிப்பிடுகையில் பொருந்தாததைக் கண்டறிக:",
+    "optionsEn": ["Silver", "Copper", "Aluminium", "Wood"],
+    "optionsTa": ["வெள்ளி", "செப்பு", "அலுமினியம்", "மரம்"],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): An ammeter is always connected in series in a circuit.<br><br>Reason (R): Ammeter has very low resistance so that it does not affect the current in the circuit.",
+    "ta": "Assertion (A): அம்மீட்டர் எப்போதும் ஒரு சுற்றில் தொடரிணைப்பில் இணைக்கப்படுகிறது.<br><br>Reason (R): அம்மீட்டருக்கு மிகக் குறைந்த மின்தடை உள்ளது, இதனால் சுற்றில் உள்ள மின்னோட்டத்தை பாதிக்காது.",
+    "optionsEn": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is not the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-விற்கான சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-விற்கான சரியான விளக்கம் அல்ல",
+      "A சரி, ஆனால் R தவறு",
+      "A தவறு, ஆனால் R சரி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "If 30 coulomb of charge flows through a wire in 2 minutes, the current is",
+    "ta": "2 நிமிடங்களில் 30 கூலூம் மின்னூட்டம் ஒரு கம்பி வழியாகப் பாய்ந்தால், மின்னோட்டம்:",
+    "optionsEn": ["0.25 A", "0.5 A", "15 A", "60 A"],
+    "optionsTa": ["0.25 A", "0.5 A", "15 A", "60 A"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statement:",
+    "ta": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["In a series circuit there are multiple paths for current", "In a parallel circuit the total current is the sum of branch currents", "Short circuit increases the resistance of the circuit", "Fuse wire melts only when current is less than the rated value"],
+    "optionsTa": ["தொடர் சுற்றில் மின்னோட்டத்திற்கு பல பாதைகள் உள்ளன", "பக்க இணைப்பு சுற்றில் மொத்த மின்னோட்டம் கிளை மின்னோட்டங்களின் கூட்டுத்தொகை", "குறு சுற்று சுற்றின் மின்தடையை அதிகரிக்கிறது", "மதிப்பிடப்பட்ட மதிப்பை விட மின்னோட்டம் குறைவாக இருக்கும்போது மட்டுமே ஃபியூஸ் கம்பி உருகும்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The SI unit of electrical conductivity is",
+    "ta": "மின் கடத்துத்திறனின் SI அலகு:",
+    "optionsEn": ["Ohm-metre", "Siemens/metre", "Ampere", "Volt"],
+    "optionsTa": ["ஓம்-மீட்டர்", "சீமென்ஸ்/மீட்டர்", "ஆம்பியர்", "வோல்ட்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "One coulomb is approximately equal to the charge of",
+    "ta": "ஒரு கூலூம் தோராயமாக எத்தனை எலக்ட்ரான்களின் மின்னூட்டத்திற்குச் சமம்?",
+    "optionsEn": ["$6.242 \\times 10^{18}$ electrons", "$6.242 \\times 10^{16}$ electrons", "$6.242 \\times 10^{20}$ electrons", "$6.242 \\times 10^{15}$ electrons"],
+    "optionsTa": ["$6.242 \\times 10^{18}$ எலக்ட்ரான்கள்", "$6.242 \\times 10^{16}$ எலக்ட்ரான்கள்", "$6.242 \\times 10^{20}$ எலக்ட்ரான்கள்", "$6.242 \\times 10^{15}$ எலக்ட்ரான்கள்"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Resistance of a component is given by",
+    "ta": "ஒரு கூறின் மின்தடை எவ்வாறு வழங்கப்படுகிறது?",
+    "optionsEn": ["$R = \\frac{I}{V}$", "$R = \\frac{V}{I}$", "$R = VI$", "$R = V \\times I$"],
+    "optionsTa": ["$R = \\frac{I}{V}$", "$R = \\frac{V}{I}$", "$R = VI$", "$R = V \\times I$"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Melting of ice is a",
+    "ta": "பனிக்கட்டி உருகுவது ஒரு:",
+    "optionsEn": ["Chemical change", "Physical change", "Periodic change", "Non-periodic irreversible change"],
+    "optionsTa": ["வேதியியல் மாற்றம்", "இயற்பியல் மாற்றம்", "காலமுறை மாற்றம்", "காலமுறையற்ற மீளமுடியாத மாற்றம்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair:",
+    "ta": "சரியான இணையைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["Melting – Exothermic", "Freezing – Endothermic", "Condensation – Exothermic", "Evaporation – Exothermic"],
+    "optionsTa": ["உருகுதல் – வெப்ப வெளியேற்றம்", "உறைதல் – வெப்ப உட்கொள்ளல்", "ஒடுங்குதல் – வெப்ப வெளியேற்றம்", "ஆவியாதல் – வெப்ப வெளியேற்றம்"],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Process</b></td><td style='width:50%; padding:6px 0;'><b>Type of change</b></td></tr><tr><td style='padding:6px 0;'>a. Rusting of iron</td><td style='padding:6px 0;'>1. Physical</td></tr><tr><td style='padding:6px 0;'>b. Melting of ice</td><td style='padding:6px 0;'>2. Chemical</td></tr><tr><td style='padding:6px 0;'>c. Burning of paper</td><td style='padding:6px 0;'>3. Periodic</td></tr><tr><td style='padding:6px 0;'>d. Occurrence of tides</td><td style='padding:6px 0;'>4. Non-periodic</td></tr></table>",
+    "ta": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>செயல்முறை</b></td><td style='width:50%; padding:6px 0;'><b>மாற்ற வகை</b></td></tr><tr><td style='padding:6px 0;'>a. இரும்பு துருப்பிடித்தல்</td><td style='padding:6px 0;'>1. இயற்பியல்</td></tr><tr><td style='padding:6px 0;'>b. பனிக்கட்டி உருகுதல்</td><td style='padding:6px 0;'>2. வேதியியல்</td></tr><tr><td style='padding:6px 0;'>c. காகிதம் எரிதல்</td><td style='padding:6px 0;'>3. காலமுறை</td></tr><tr><td style='padding:6px 0;'>d. அலைகள் ஏற்படுதல்</td><td style='padding:6px 0;'>4. காலமுறையற்றது</td></tr></table>",
+    "optionsEn": ["a-2, b-1, c-2, d-3", "a-1, b-2, c-1, d-4", "a-2, b-2, c-1, d-3", "a-1, b-1, c-2, d-4"],
+    "optionsTa": ["a-2, b-1, c-2, d-3", "a-1, b-2, c-1, d-4", "a-2, b-2, c-1, d-3", "a-1, b-1, c-2, d-4"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Odd one out:",
+    "ta": "பொருந்தாததைக் கண்டறிக:",
+    "optionsEn": ["Digestion of food", "Rusting of iron", "Melting of wax", "Burning of wood"],
+    "optionsTa": ["உணவு செரித்தல்", "இரும்பு துருப்பிடித்தல்", "மெழுகு உருகுதல்", "மரம் எரிதல்"],
+    "answer": 2
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Boiling of water is a physical change.<br><br>Reason (R): No new substance is formed; only the state changes from liquid to gas.",
+    "ta": "Assertion (A): நீர் கொதிப்பது ஒரு இயற்பியல் மாற்றம்.<br><br>Reason (R): புதிய பொருள் எதுவும் உருவாகவில்லை; நிலை திரவத்திலிருந்து வாயுவாக மட்டுமே மாறுகிறது.",
+    "optionsEn": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is not the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-விற்கான சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-விற்கான சரியான விளக்கம் அல்ல",
+      "A சரி, ஆனால் R தவறு",
+      "A தவறு, ஆனால் R சரி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Sublimation is the change of state from",
+    "ta": "பதங்கமாதல் என்பது எந்த நிலை மாற்றம்?",
+    "optionsEn": ["Solid to liquid", "Liquid to gas", "Solid to gas", "Gas to liquid"],
+    "optionsTa": ["திடத்திலிருந்து திரவம்", "திரவத்திலிருந்து வாயு", "திடத்திலிருந்து வாயு", "வாயுவிலிருந்து திரவம்"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statement:",
+    "ta": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["Evaporation occurs only at boiling point", "Boiling occurs at any temperature", "Evaporation can take place at any temperature below boiling point", "Condensation is an endothermic process"],
+    "optionsTa": ["ஆவியாதல் கொதிநிலையில் மட்டுமே நிகழ்கிறது", "கொதித்தல் எந்த வெப்பநிலையிலும் நிகழ்கிறது", "ஆவியாதல் கொதிநிலைக்குக் கீழே எந்த வெப்பநிலையிலும் நிகழலாம்", "ஒடுங்குதல் ஒரு வெப்ப உட்கொள்ளல் செயல்முறை"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "A change that repeats itself after a definite interval of time is called",
+    "ta": "ஒரு குறிப்பிட்ட நேர இடைவெளிக்குப் பிறகு மீண்டும் நிகழும் மாற்றம் எவ்வாறு அழைக்கப்படுகிறது?",
+    "optionsEn": ["Non-periodic change", "Chemical change", "Periodic change", "Irreversible change"],
+    "optionsTa": ["காலமுறையற்ற மாற்றம்", "வேதியியல் மாற்றம்", "காலமுறை மாற்றம்", "மீளமுடியாத மாற்றம்"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Dissolution of sugar in water is a",
+    "ta": "நீரில் சர்க்கரை கரைவது ஒரு:",
+    "optionsEn": ["Chemical change", "Physical change", "Endothermic chemical change", "Periodic change"],
+    "optionsTa": ["வேதியியல் மாற்றம்", "இயற்பியல் மாற்றம்", "வெப்ப உட்கொள்ளும் வேதியியல் மாற்றம்", "காலமுறை மாற்றம்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Heat is absorbed in which of the following processes?",
+    "ta": "பின்வரும் எந்தச் செயல்முறைகளில் வெப்பம் உட்கொள்ளப்படுகிறது?",
+    "optionsEn": ["Freezing and condensation", "Melting and vaporization", "Condensation and melting", "Freezing and vaporization"],
+    "optionsTa": ["உறைதல் மற்றும் ஒடுங்குதல்", "உருகுதல் மற்றும் ஆவியாதல்", "ஒடுங்குதல் மற்றும் உருகுதல்", "உறைதல் மற்றும் ஆவியாதல்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The basic structural and functional unit of life is",
+    "ta": "வாழ்க்கையின் அடிப்படை கட்டமைப்பு மற்றும் செயல்பாட்டு அலகு:",
+    "optionsEn": ["Tissue", "Organ", "Cell", "Organ system"],
+    "optionsTa": ["திசு", "உறுப்பு", "செல்", "உறுப்பு மண்டலம்"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair:",
+    "ta": "சரியான இணையைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["Plant cell – Irregular shape", "Animal cell – Cell wall present", "Plant cell – Cell wall made of cellulose", "Animal cell – Large central vacuole"],
+    "optionsTa": ["தாவர செல் – சீரற்ற வடிவம்", "விலங்கு செல் – செல் சுவர் உள்ளது", "தாவர செல் – செல்லுலோஸால் ஆன செல் சுவர்", "விலங்கு செல் – பெரிய மைய நுண்குழி"],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Structure</b></td><td style='width:50%; padding:6px 0;'><b>Function</b></td></tr><tr><td style='padding:6px 0;'>a. Cell wall</td><td style='padding:6px 0;'>1. Controls cell activities</td></tr><tr><td style='padding:6px 0;'>b. Nucleus</td><td style='padding:6px 0;'>2. Provides rigidity and support</td></tr><tr><td style='padding:6px 0;'>c. Cell membrane</td><td style='padding:6px 0;'>3. Selectively permeable boundary</td></tr><tr><td style='padding:6px 0;'>d. Cytoplasm</td><td style='padding:6px 0;'>4. Site of most cellular activities</td></tr></table>",
+    "ta": "பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>கட்டமைப்பு</b></td><td style='width:50%; padding:6px 0;'><b>செயல்பாடு</b></td></tr><tr><td style='padding:6px 0;'>a. செல் சுவர்</td><td style='padding:6px 0;'>1. செல் செயல்பாடுகளைக் கட்டுப்படுத்துகிறது</td></tr><tr><td style='padding:6px 0;'>b. உட்கரு</td><td style='padding:6px 0;'>2. விறைப்பு மற்றும் ஆதரவை வழங்குகிறது</td></tr><tr><td style='padding:6px 0;'>c. செல் சவ்வு</td><td style='padding:6px 0;'>3. தேர்ந்தெடுக்கப்பட்ட ஊடுருவக்கூடிய எல்லை</td></tr><tr><td style='padding:6px 0;'>d. சைட்டோபிளாஸம்</td><td style='padding:6px 0;'>4. பெரும்பாலான செல் செயல்பாடுகளின் இடம்</td></tr></table>",
+    "optionsEn": ["a-2, b-1, c-3, d-4", "a-1, b-2, c-4, d-3", "a-3, b-4, c-1, d-2", "a-4, b-3, c-2, d-1"],
+    "optionsTa": ["a-2, b-1, c-3, d-4", "a-1, b-2, c-4, d-3", "a-3, b-4, c-1, d-2", "a-4, b-3, c-2, d-1"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Odd one out:",
+    "ta": "பொருந்தாததைக் கண்டறிக:",
+    "optionsEn": ["Amoeba", "Chlamydomonas", "Bacteria", "Human"],
+    "optionsTa": ["அமீபா", "கிளமிடோமோனாஸ்", "பாக்டீரியா", "மனிதன்"],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Plant cells have a rigid regular shape.<br><br>Reason (R): Plant cells possess a cell wall made mainly of cellulose.",
+    "ta": "Assertion (A): தாவர செல்கள் கடினமான வழக்கமான வடிவத்தைக் கொண்டுள்ளன.<br><br>Reason (R): தாவர செல்கள் முக்கியமாக செல்லுலோஸால் ஆன செல் சுவரைக் கொண்டுள்ளன.",
+    "optionsEn": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is not the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-விற்கான சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-விற்கான சரியான விளக்கம் அல்ல",
+      "A சரி, ஆனால் R தவறு",
+      "A தவறு, ஆனால் R சரி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Unicellular organisms are those that",
+    "ta": "ஒற்றைச் செல் உயிரினங்கள் என்பவை:",
+    "optionsEn": ["Consist of many cells", "Consist of only one cell", "Have tissues and organs", "Are always visible to the naked eye"],
+    "optionsTa": ["பல செல்களைக் கொண்டவை", "ஒரே ஒரு செல்லைக் கொண்டவை", "திசுக்கள் மற்றும் உறுப்புகளைக் கொண்டவை", "எப்போதும் வெறும் கண்களுக்குத் தெரியும்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Plasmodesmata are",
+    "ta": "பிளாஸ்மோடெஸ்மாட்டா என்பவை:",
+    "optionsEn": ["Openings connecting neighbouring plant cells", "Organelles in animal cells", "Present only in bacterial cells", "Used for locomotion in amoeba"],
+    "optionsTa": ["அண்டை தாவர செல்களை இணைக்கும் திறப்புகள்", "விலங்கு செல்களில் உள்ள உறுப்புகள்", "பாக்டீரியா செல்களில் மட்டுமே உள்ளன", "அமீபாவில் இயக்கத்திற்குப் பயன்படுகின்றன"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statement:",
+    "ta": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["All cells have a cell wall", "Animal cells have a large central vacuole", "Cell is the basic unit of structure and function in living organisms", "Nucleus is absent in all eukaryotic cells"],
+    "optionsTa": ["அனைத்து செல்களுக்கும் செல் சுவர் உள்ளது", "விலங்கு செல்களில் பெரிய மைய நுண்குழி உள்ளது", "செல் என்பது உயிரினங்களில் கட்டமைப்பு மற்றும் செயல்பாட்டின் அடிப்படை அலகு", "அனைத்து யூகேரியோட்டிக் செல்களிலும் உட்கரு இல்லை"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Different types of cells in the human body are specialised because",
+    "ta": "மனித உடலில் உள்ள வெவ்வேறு வகையான செல்கள் சிறப்புப் பெற்றவை ஏனெனில்:",
+    "optionsEn": ["They have the same shape and size", "They perform different specific functions", "They lack organelles", "They are all identical"],
+    "optionsTa": ["அவை ஒரே வடிவம் மற்றும் அளவைக் கொண்டுள்ளன", "அவை வெவ்வேறு குறிப்பிட்ட செயல்பாடுகளைச் செய்கின்றன", "அவற்றில் உறுப்புகள் இல்லை", "அவை அனைத்தும் ஒரே மாதிரியானவை"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The hierarchy from cell to organism is correctly given by",
+    "ta": "செல்லிலிருந்து உயிரினம் வரையிலான படிநிலை சரியாகக் கொடுக்கப்பட்டிருப்பது:",
+    "optionsEn": ["Cell → Organ → Tissue → Organ system → Organism", "Cell → Tissue → Organ → Organ system → Organism", "Tissue → Cell → Organ → Organism", "Organ → Tissue → Cell → Organism"],
+    "optionsTa": ["செல் → உறுப்பு → திசு → உறுப்பு மண்டலம் → உயிரினம்", "செல் → திசு → உறுப்பு → உறுப்பு மண்டலம் → உயிரினம்", "திசு → செல் → உறுப்பு → உயிரினம்", "உறுப்பு → திசு → செல் → உயிரினம்"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "A laboratory thermometer is preferred over a clinical thermometer to measure the temperature of boiling water because",
+    "ta": "கொதிக்கும் நீரின் வெப்பநிலையை அளவிட மருத்துவ வெப்பமானியை விட ஆய்வக வெப்பமானி விரும்பப்படுகிறது ஏனெனில்:",
+    "optionsEn": ["It has a kink", "Its range is higher (–10°C to 110°C)", "It is smaller in size", "Mercury does not expand in it"],
+    "optionsTa": ["அதில் ஒரு வளைவு உள்ளது", "அதன் அளவு அதிகம் (–10°C முதல் 110°C வரை)", "அதன் அளவு சிறியது", "அதில் பாதரசம் விரிவடையாது"],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair regarding thermometric liquids:",
+    "ta": "வெப்ப அளவீட்டுத் திரவங்கள் தொடர்பாக சரியான இணையைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["Mercury – Freezing point less than –100°C", "Alcohol – Boiling point 357°C", "Mercury – Does not stick to glass and expands uniformly", "Alcohol – Opaque and shining"],
+    "optionsTa": ["பாதரசம் – உறைநிலை –100°C க்கும் குறைவு", "ஆல்கஹால் – கொதிநிலை 357°C", "பாதரசம் – கண்ணாடியில் ஒட்டாது மற்றும் சீராக விரிவடைகிறது", "ஆல்கஹால் – ஒளிபுகாதது மற்றும் பளபளப்பானது"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "In the formula $I = \\frac{q}{t}$, if charge is doubled and time is halved, the current becomes",
+    "ta": "$I = \\frac{q}{t}$ சூத்திரத்தில், மின்னூட்டம் இரட்டிப்பாகி நேரம் பாதியாக்கப்பட்டால், மின்னோட்டம்:",
+    "optionsEn": ["Same", "Doubled", "Four times", "Half"],
+    "optionsTa": ["அதே", "இரட்டிப்பு", "நான்கு மடங்கு", "பாதி"],
+    "answer": 2
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Digital thermometers are preferred nowadays.<br><br>Reason (R): Mercury is a toxic substance and difficult to dispose of if the thermometer breaks.",
+    "ta": "Assertion (A): இப்போதெல்லாம் டிஜிட்டல் வெப்பமானிகள் விரும்பப்படுகின்றன.<br><br>Reason (R): பாதரசம் ஒரு நச்சுப் பொருள் மற்றும் வெப்பமானி உடைந்தால் அதை அகற்றுவது கடினம்.",
+    "optionsEn": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is not the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-விற்கான சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-விற்கான சரியான விளக்கம் அல்ல",
+      "A சரி, ஆனால் R தவறு",
+      "A தவறு, ஆனால் R சரி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "The process in which a liquid changes into vapour without reaching its boiling point is",
+    "ta": "ஒரு திரவம் அதன் கொதிநிலையை அடையாமல் வாயுவாக மாறும் செயல்முறை:",
+    "optionsEn": ["Boiling", "Condensation", "Evaporation", "Sublimation"],
+    "optionsTa": ["கொதித்தல்", "ஒடுங்குதல்", "ஆவியாதல்", "பதங்கமாதல்"],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the following correctly:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Change</b></td><td style='width:50%; padding:6px 0;'><b>Example</b></td></tr><tr><td style='padding:6px 0;'>a. Physical</td><td style='padding:6px 0;'>1. Rusting of iron</td></tr><tr><td style='padding:6px 0;'>b. Chemical</td><td style='padding:6px 0;'>2. Melting of ice</td></tr><tr><td style='padding:6px 0;'>c. Periodic</td><td style='padding:6px 0;'>3. Occurrence of day and night</td></tr><tr><td style='padding:6px 0;'>d. Non-periodic</td><td style='padding:6px 0;'>4. Earthquake</td></tr></table>",
+    "ta": "சரியாகப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>மாற்றம்</b></td><td style='width:50%; padding:6px 0;'><b>எடுத்துக்காட்டு</b></td></tr><tr><td style='padding:6px 0;'>a. இயற்பியல்</td><td style='padding:6px 0;'>1. இரும்பு துருப்பிடித்தல்</td></tr><tr><td style='padding:6px 0;'>b. வேதியியல்</td><td style='padding:6px 0;'>2. பனிக்கட்டி உருகுதல்</td></tr><tr><td style='padding:6px 0;'>c. காலமுறை</td><td style='padding:6px 0;'>3. பகல் மற்றும் இரவு ஏற்படுதல்</td></tr><tr><td style='padding:6px 0;'>d. காலமுறையற்றது</td><td style='padding:6px 0;'>4. நிலநடுக்கம்</td></tr></table>",
+    "optionsEn": ["a-2, b-1, c-3, d-4", "a-1, b-2, c-4, d-3", "a-3, b-4, c-1, d-2", "a-4, b-3, c-2, d-1"],
+    "optionsTa": ["a-2, b-1, c-3, d-4", "a-1, b-2, c-4, d-3", "a-3, b-4, c-1, d-2", "a-4, b-3, c-2, d-1"],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Odd one out with respect to plant cell:",
+    "ta": "தாவர செல்லைக் குறிப்பிடுகையில் பொருந்தாததைக் கண்டறிக:",
+    "optionsEn": ["Cell wall", "Large vacuole", "Chloroplast", "Centrosome"],
+    "optionsTa": ["செல் சுவர்", "பெரிய நுண்குழி", "பச்சையம்", "சென்ட்ரோசோம்"],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statement about series and parallel circuits:",
+    "ta": "தொடர் மற்றும் பக்க இணைப்பு சுற்றுகள் பற்றிய சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:",
+    "optionsEn": ["In series circuit each component receives full voltage", "In parallel circuit current is the same through all components", "In series circuit there is only one path for current", "Parallel circuit has higher total resistance than series"],
+    "optionsTa": ["தொடர் சுற்றில் ஒவ்வொரு கூறும் முழு மின்னழுத்தத்தைப் பெறுகிறது", "பக்க இணைப்பு சுற்றில் அனைத்து கூறுகளிலும் மின்னோட்டம் ஒரே மாதிரி இருக்கும்", "தொடர் சுற்றில் மின்னோட்டத்திற்கு ஒரே ஒரு பாதை மட்டுமே உள்ளது", "பக்க இணைப்பு சுற்றுக்கு தொடர் சுற்றை விட அதிக மொத்த மின்தடை உள்ளது"],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "The absolute temperature scale that starts from absolute zero and has the same degree size as Fahrenheit is",
+    "ta": "தனிம வெப்பநிலையிலிருந்து தொடங்கி, பாரன்ஹீட்டின் அதே டிகிரி அளவைக் கொண்ட முழுமையான வெப்பநிலை அளவு:",
+    "optionsEn": ["Celsius", "Kelvin", "Rankine", "Réaumur"],
+    "optionsTa": ["செல்சியஸ்", "கெல்வின்", "ரேங்கின்", "ரேமூர்"],
+    "answer": 2
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Cell is called the fundamental unit of life.<br><br>Reason (R): All living organisms are made up of one or more cells and cell is the smallest unit that can carry out all life processes.",
+    "ta": "Assertion (A): செல் வாழ்க்கையின் அடிப்படை அலகு என்று அழைக்கப்படுகிறது.<br><br>Reason (R): அனைத்து உயிரினங்களும் ஒன்று அல்லது அதற்கு மேற்பட்ட செல்களால் ஆனவை மற்றும் அனைத்து வாழ்க்கை செயல்முறைகளையும் செய்யக்கூடிய மிகச் சிறிய அலகு செல் ஆகும்.",
+    "optionsEn": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is not the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "optionsTa": [
+      "A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-விற்கான சரியான விளக்கம்",
+      "A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-விற்கான சரியான விளக்கம் அல்ல",
+      "A சரி, ஆனால் R தவறு",
+      "A தவறு, ஆனால் R சரி"
+    ],
+    "answer": 0
+  }
+];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
