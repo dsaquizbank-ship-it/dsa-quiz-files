@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>UGZ-12 - BIOGEOCYCLE-OXYGEN,CARBAN,NITROGEN (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> UGZ-12 - UGTRB ZOOLOGY</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "UGTRB ZOOLOGY",
+        testNo: "UGZ-12",
+        date: "04/12/2026",
+        subject: "UGTRB ZOOLOGY",
+        topic: "BIOGEOCYCLE-OXYGEN,CARBAN,NITROGEN",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [
+  {
+    "type": "mcq",
+    "en": "Reduction of one molecule of O<sub>2</sub> to two molecules of H<sub>2</sub>O via cytochrome c oxidase requires how many electrons and protons?",
+    "ta": "சைட்டோக்ரோம் c ஆக்ஸிடேஸ் வழியாக ஒரு O<sub>2</sub> மூலக்கூறு இரண்டு H<sub>2</sub>O மூலக்கூறுகளாக ஒடுக்கப்படுவதற்கு எத்தனை எலக்ட்ரான்கள் மற்றும் புரோட்டான்கள் தேவைப்படுகின்றன?",
+    "optionsEn": [
+      "2 electrons and 2 protons",
+      "4 electrons and 4 protons",
+      "2 electrons and 4 protons",
+      "4 electrons and 2 protons"
+    ],
+    "optionsTa": [
+      "2 எலக்ட்ரான்கள் மற்றும் 2 புரோட்டான்கள்",
+      "4 எலக்ட்ரான்கள் மற்றும் 4 புரோட்டான்கள்",
+      "2 எலக்ட்ரான்கள் மற்றும் 4 புரோட்டான்கள்",
+      "4 எலக்ட்ரான்கள் மற்றும் 2 புரோட்டான்கள்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which reactive oxygen species (ROS) is formed by single-electron reduction of molecular oxygen?",
+    "ta": "மூலக்கூறு ஆக்ஸிஜனின் ஒற்றை-எலக்ட்ரான் ஒடுக்கத்தால் உருவாகும் வினைத்திறன் மிக்க ஆக்ஸிஜன் சிற்றினம் (ROS) எது?",
+    "optionsEn": [
+      "Ozone (O<sub>3</sub>)",
+      "Superoxide radical (O<sub>2</sub><sup>∙-</sup>)",
+      "Singlet oxygen (<sup>1</sup>O<sub>2</sub>)",
+      "Peroxynitrite (ONOO<sup>-</sup>)"
+    ],
+    "optionsTa": [
+      "ஓசோன் (O<sub>3</sub>)",
+      "சூப்பர்ஆக்ஸைடு ரேடிக்கல் (O<sub>2</sub><sup>∙-</sup>)",
+      "சிங்கிளெட் ஆக்ஸிஜன் (<sup>1</sup>O<sub>2</sub>)",
+      "பெராக்ஸிநைட்ரைட் (ONOO<sup>-</sup>)"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which enzyme converts superoxide radicals into hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>) and O<sub>2</sub>?",
+    "ta": "சூப்பர்ஆக்ஸைடு ரேடிக்கல்களை ஹைட்ரஜன் பெராக்ஸைடு (H<sub>2</sub>O<sub>2</sub>) மற்றும் O<sub>2</sub> ஆக மாற்றும் நொதி எது?",
+    "optionsEn": [
+      "Catalase",
+      "Glutathione reductase",
+      "Superoxide dismutase",
+      "Peroxidase"
+    ],
+    "optionsTa": [
+      "கேட்டலேஸ்",
+      "குளுதாதயோன் ரிடக்டேஸ்",
+      "சூப்பர்ஆக்ஸைடு டிஸ்முடேஸ்",
+      "பெராக்ஸிடேஸ்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which respiratory pigment is found in certain polychaete worms (e.g., Sabella) and appears green in dilute solution and red in concentrated solution?",
+    "ta": "சில பாலிக்கீட் புழுக்களில் (எ.கா., சபெல்லா) காணப்படும் மற்றும் நீர்த்த கரைசலில் பச்சையாகவும் செறிவூட்டப்பட்ட கரைசலில் சிவப்பாகவும் தோன்றும் சுவாச நிறமி எது?",
+    "optionsEn": [
+      "Hemerythrin",
+      "Chlorocruorin",
+      "Hemocyanin",
+      "Leghemoglobin"
+    ],
+    "optionsTa": [
+      "ஹீமெரித்ரின்",
+      "குளோரோகுரூரின்",
+      "ஹீமோசயனின்",
+      "லெக்ஹீமோகுளோபின்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Hemerythrin, found in sipunculids, priapulids, and brachiopods, lacks a heme ring and binds O<sub>2</sub> via:",
+    "ta": "சிபுன்குலிட்கள், பிரையாபுலிட்கள் மற்றும் பிராக்கியோபோட்களில் காணப்படும் ஹீமெரித்ரின், ஹீம் வளையம் இல்லாமல் எதன் மூலம் O<sub>2</sub>-உடன் பிணைகிறது?",
+    "optionsEn": [
+      "A single iron atom",
+      "A binuclear non-heme iron center",
+      "Magnesium porphyrin",
+      "Vanadium complex"
+    ],
+    "optionsTa": [
+      "ஒற்றை இரும்பு அணு",
+      "இரு-அணு ஹீம்-அல்லாத இரும்பு மையம்",
+      "மெக்னீசியம் போர்பைரின்",
+      "வனேடியம் சேர்மம்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The Bohr effect describes the decrease in hemoglobin's affinity for O<sub>2</sub> caused by:",
+    "ta": "போர் விளைவு (Bohr effect) என்பது எதனால் ஹீமோகுளோபினின் O<sub>2</sub> உடனான நாட்டம் குறைவதை விவரிக்கிறது?",
+    "optionsEn": [
+      "High pH and low CO<sub>2</sub>",
+      "High temperature drop",
+      "Low 2,3-bisphosphoglycerate (2,3-BPG)",
+      "Low pH (high H<sup>+</sup>) and elevated CO<sub>2</sub>"
+    ],
+    "optionsTa": [
+      "அதிக pH மற்றும் குறைந்த CO<sub>2</sub>",
+      "அதிக வெப்பநிலை வீழ்ச்சி",
+      "குறைந்த 2,3-பிஸ்ஃபாஸ்போகிளிசரேட் (2,3-BPG)",
+      "குறைந்த pH (அதிக H<sup>+</sup>) மற்றும் உயர்ந்த CO<sub>2</sub>"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "In insects, oxygen is delivered directly to tissues primarily via:",
+    "ta": "பூச்சிகளில், திசுக்களுக்கு ஆக்ஸிஜன் முதன்மையாக எதன் வழியே நேரடியாகக் கொண்டு செல்லப்படுகிறது?",
+    "optionsEn": [
+      "Closed circulatory system with hemocyanin",
+      "Tracheal system ending in fluid-filled tracheoles",
+      "Pulmonary alveoli",
+      "Lateral line system"
+    ],
+    "optionsTa": [
+      "ஹீமோசயனின் கொண்ட மூடிய சுற்றோட்ட மண்டலம்",
+      "திரவம் நிரம்பிய டிரக்கியோல்களில் முடியும் மூச்சுக்குழல் மண்டலம்",
+      "நுரையீரல் காற்றுப் பைகள்",
+      "பக்கக் கோடு மண்டலம்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "During discontinuous gas exchange (DGC) in diapausing insects, the spiracular control phases are:",
+    "ta": "இடைநிறுத்த வளர்ச்சி நிலையில் (diapause) உள்ள பூச்சிகளில் தொடர்ச்சியற்ற வாயுப் பரிமாற்றத்தின் (DGC) போது, சுவாசத்துளைக் கட்டுப்பாட்டு நிலைகள் யாவை?",
+    "optionsEn": [
+      "Closed (C), Flutter (F), and Open (O) phases",
+      "Inspiration (I), Expiration (E), and Apnea (A)",
+      "Systole (S), Diastole (D), and Pause (P)",
+      "Glycolysis (G), Krebs (K), and ETS"
+    ],
+    "optionsTa": [
+      "மூடிய (C), படபடப்பு (F) மற்றும் திறந்த (O) நிலைகள்",
+      "உள்ளிழுத்தல் (I), வெளியிடுதல் (E) மற்றும் மூச்சுத் தடை (A)",
+      "சிஸ்டோல் (S), டயஸ்டோல் (D) மற்றும் இடைநிறுத்தம் (P)",
+      "கிளைகோலிசிஸ் (G), கிரெப்ஸ் (K) மற்றும் ETS"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which geochemical process consumes free oxygen during continental weathering?",
+    "ta": "கண்ட வானிலைச் சிதைவின் போது தனி ஆக்ஸிஜனை நுகரும் புவிவேதியியல் செயல்முறை எது?",
+    "optionsEn": [
+      "Oxidative weathering of pyrite (FeS<sub>2</sub>) and reduced iron minerals",
+      "Precipitation of halite",
+      "Formation of quartz veins",
+      "Metamorphism of pure marble"
+    ],
+    "optionsTa": [
+      "பைரைட் (FeS<sub>2</sub>) மற்றும் ஒடுக்கப்பட்ட இரும்புக் கனிமங்களின் ஆக்ஸிஜனேற்ற வானிலைச் சிதைவு",
+      "ஹாலைட் வீழ்படிதல்",
+      "குவார்ட்ஸ் நரம்புகள் உருவாதல்",
+      "தூய பளிங்கு உருமாற்றம்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following is NOT listed as a required chemical for organisms?",
+    "ta": "உயிரினங்களுக்குத் தேவையான வேதிப்பொருளாக பின்வருவனவற்றுள் எது பட்டியலிடப்படவில்லை?",
+    "optionsEn": [
+      "N<sub>2</sub>",
+      "O<sub>2</sub>",
+      "Fe",
+      "P"
+    ],
+    "optionsTa": [
+      "N<sub>2</sub>",
+      "O<sub>2</sub>",
+      "Fe",
+      "P"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "The main reservoirs in sedimentary cycles are:",
+    "ta": "படிவு சுழற்சிகளில் உள்ள முக்கிய தேக்கங்கள் யாவை?",
+    "optionsEn": [
+      "Atmosphere and ocean",
+      "Soil and rocks",
+      "Living organisms",
+      "Water and air"
+    ],
+    "optionsTa": [
+      "வளிமண்டலம் மற்றும் பெருங்கடல்",
+      "மண் மற்றும் பாறைகள்",
+      "உயிருள்ள உயிரினங்கள்",
+      "நீர் மற்றும் காற்று"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following cycles is classified as a gaseous cycle?",
+    "ta": "பின்வரும் சுழற்சிகளில் எது வாயு சுழற்சியாக வகைப்படுத்தப்பட்டுள்ளது?",
+    "optionsEn": [
+      "Sulphur cycle",
+      "Phosphorus cycle",
+      "Carbon cycle",
+      "Sedimentary cycle"
+    ],
+    "optionsTa": [
+      "கந்தக சுழற்சி",
+      "பாஸ்பரஸ் சுழற்சி",
+      "கார்பன் சுழற்சி",
+      "படிவு சுழற்சி"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "The text mentions that organisms require certain chemicals continuously for:",
+    "ta": "உயிரினங்களுக்குத் தொடர்ச்சியாகச் சில வேதிப்பொருட்கள் எதற்காகத் தேவைப்படுகின்றன எனக் குறிப்பிடப்பட்டுள்ளது?",
+    "optionsEn": [
+      "Reproduction",
+      "Survival",
+      "Decomposition",
+      "Weathering"
+    ],
+    "optionsTa": [
+      "இனப்பெருக்கம்",
+      "உயிர்வாழ்தல்",
+      "சிதைவு",
+      "வானிலைச் சிதைவு"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following is a correct example of a sedimentary cycle?",
+    "ta": "படிவு சுழற்சிக்கான சரியான உதாரணம் பின்வருவனவற்றுள் எது?",
+    "optionsEn": [
+      "Oxygen cycle",
+      "Carbon cycle",
+      "Sulphur cycle",
+      "Nitrogen cycle"
+    ],
+    "optionsTa": [
+      "ஆக்ஸிஜன் சுழற்சி",
+      "கார்பன் சுழற்சி",
+      "கந்தக சுழற்சி",
+      "நைட்ரஜன் சுழற்சி"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "The main difference between gaseous and sedimentary cycles lies in:",
+    "ta": "வாயு மற்றும் படிவு சுழற்சிகளுக்கு இடையிலான முக்கிய வேறுபாடு எதில் உள்ளது?",
+    "optionsEn": [
+      "The organisms involved",
+      "The main reservoirs of chemicals",
+      "The duration of the cycle",
+      "The type of food chain"
+    ],
+    "optionsTa": [
+      "ஈடுபடும் உயிரினங்கள்",
+      "வேதிப்பொருட்களின் முக்கியத் தேக்கங்கள்",
+      "சுழற்சியின் கால அளவு",
+      "உணவுச் சங்கிலியின் வகை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following is NOT a use of glucose in plants?",
+    "ta": "தாவரங்களில் குளுக்கோஸின் பயன்பாடாக பின்வருவனவற்றுள் எது இல்லை?",
+    "optionsEn": [
+      "Synthesis of carbohydrates",
+      "Synthesis of proteins",
+      "Synthesis of lipids",
+      "Synthesis of calcium carbonate"
+    ],
+    "optionsTa": [
+      "கார்போஹைட்ரேட்டுகளின் தொகுப்பு",
+      "புரதங்களின் தொகுப்பு",
+      "லிப்பிடுகளின் தொகுப்பு",
+      "கால்சியம் கார்பனேட்டின் தொகுப்பு"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "The equation 6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> represents which process?",
+    "ta": "6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> என்ற சமன்பாடு எந்தச் செயல்முறையைக் குறிக்கிறது?",
+    "optionsEn": [
+      "Respiration",
+      "Photosynthesis",
+      "Decomposition",
+      "Combustion"
+    ],
+    "optionsTa": [
+      "சுவாசம்",
+      "ஒளிச்சேர்க்கை",
+      "சிதைவு",
+      "எரிதல்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The Great Oxidation Event (GOE) occurred roughly how many billion years ago?",
+    "ta": "பெரும் ஆக்ஸிஜனேற்ற நிகழ்வு (GOE) தோராயமாக எத்தனை பில்லியன் ஆண்டுகளுக்கு முன்பு நிகழ்ந்தது?",
+    "optionsEn": [
+      "0.5–0.7 billion years ago",
+      "1.2–1.5 billion years ago",
+      "2.3–2.4 billion years ago",
+      "4.0–4.2 billion years ago"
+    ],
+    "optionsTa": [
+      "0.5–0.7 பில்லியன் ஆண்டுகளுக்கு முன்பு",
+      "1.2–1.5 பில்லியன் ஆண்டுகளுக்கு முன்பு",
+      "2.3–2.4 பில்லியன் ஆண்டுகளுக்கு முன்பு",
+      "4.0–4.2 பில்லியன் ஆண்டுகளுக்கு முன்பு"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which geological formation provides classic evidence of rising free oxygen during the Paleoproterozoic?",
+    "ta": "பழைய புரோட்டரோசோயிக் (Paleoproterozoic) காலத்தில் தனி ஆக்ஸிஜன் அதிகரித்ததற்கான செவ்வியல் சான்றை வழங்கும் புவியியல் அமைப்பு எது?",
+    "optionsEn": [
+      "Karst limestone caves",
+      "Banded Iron Formations (BIFs)",
+      "Evaporite halite beds",
+      "Kimberlite pipes"
+    ],
+    "optionsTa": [
+      "கார்ஸ்ட் சுண்ணாம்புக்கல் குகைகள்",
+      "பட்டை இரும்புப் படிவங்கள் (BIFs)",
+      "ஆவியாதல் ஹாலைட் படுகைகள்",
+      "கிம்பர்லைட் குழாய்கள்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Anoxic bottom waters in marine Oxygen Minimum Zones (OMZs) favor which microbial metabolism?",
+    "ta": "கடல் ஆக்ஸிஜன் குறைந்தபட்ச மண்டலங்களில் (OMZs) உள்ள ஆக்ஸிஜனற்ற அடிப்பகுதி நீர்கள் எந்த நுண்ணுயிர் வளர்சிதை மாற்றத்திற்கு சாதகமாக உள்ளன?",
+    "optionsEn": [
+      "Oxygenic photosynthesis",
+      "Denitrification and anaerobic ammonium oxidation (anammox)",
+      "Obligate aerobes",
+      "Photorespiration"
+    ],
+    "optionsTa": [
+      "ஆக்ஸிஜனேற்ற ஒளிச்சேர்க்கை",
+      "நைட்ரேட் நீக்கம் மற்றும் காற்றில்லா அம்மோனியம் ஆக்ஸிஜனேற்றம் (anammox)",
+      "கட்டாயக் காற்று சுவாசிப்பவை",
+      "ஒளிச்சுவாசம்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which respiratory pigment contains copper instead of iron and binds one O<sub>2</sub> molecule per two copper atoms?",
+    "ta": "இரும்பிற்குப் பதிலாக தாமிரத்தைக் கொண்டிருந்து, இரண்டு தாமிர அணுக்களுக்கு ஒரு O<sub>2</sub> மூலக்கூறைப் பிணைக்கும் சுவாச நிறமி எது?",
+    "optionsEn": [
+      "Hemoglobin",
+      "Myoglobin",
+      "Hemocyanin",
+      "Chlorocruorin"
+    ],
+    "optionsTa": [
+      "ஹீமோகுளோபின்",
+      "மையோகுளோபின்",
+      "ஹீமோசயனின்",
+      "குளோரோகுரூரின்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "In aquatic sediments, the redox cascade (electron acceptor sequence) as oxygen is depleted proceeds in which order?",
+    "ta": "நீர்வாழ் வண்டல்களில் ஆக்ஸிஜன் குறையும்போது ரெடாக்ஸ் அடுக்கு (எலக்ட்ரான் ஏற்பி வரிசை) எந்த வரிசையில் நடைபெறுகிறது?",
+    "optionsEn": [
+      "O<sub>2</sub> → NO<sub>3</sub><sup>-</sup> → Mn<sup>IV</sup>/Fe<sup>III</sup> → SO<sub>4</sub><sup>2-</sup> → CO<sub>2</sub>",
+      "SO<sub>4</sub><sup>2-</sup> → NO<sub>3</sub><sup>-</sup> → O<sub>2</sub> → Fe<sup>III</sup> → CO<sub>2</sub>",
+      "CO<sub>2</sub> → SO<sub>4</sub><sup>2-</sup> → NO<sub>3</sub><sup>-</sup> → O<sub>2</sub>",
+      "NO<sub>3</sub><sup>-</sup> → O<sub>2</sub> → SO<sub>4</sub><sup>2-</sup> → Mn<sup>IV</sup>"
+    ],
+    "optionsTa": [
+      "O<sub>2</sub> → NO<sub>3</sub><sup>-</sup> → Mn<sup>IV</sup>/Fe<sup>III</sup> → SO<sub>4</sub><sup>2-</sup> → CO<sub>2</sub>",
+      "SO<sub>4</sub><sup>2-</sup> → NO<sub>3</sub><sup>-</sup> → O<sub>2</sub> → Fe<sup>III</sup> → CO<sub>2</sub>",
+      "CO<sub>2</sub> → SO<sub>4</sub><sup>2-</sup> → NO<sub>3</sub><sup>-</sup> → O<sub>2</sub>",
+      "NO<sub>3</sub><sup>-</sup> → O<sub>2</sub> → SO<sub>4</sub><sup>2-</sup> → Mn<sup>IV</sup>"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "In which type of biogeochemical cycle are the main reservoirs the atmosphere and ocean?",
+    "ta": "எந்த வகை உயிர்-புவி-வேதியியல் சுழற்சியில் வளிமண்டலம் மற்றும் பெருங்கடல் முக்கியத் தேக்கங்களாக உள்ளன?",
+    "optionsEn": [
+      "Sedimentary cycles",
+      "Gaseous cycles",
+      "Phosphorus cycle",
+      "Sulphur cycle"
+    ],
+    "optionsTa": [
+      "படிவு சுழற்சிகள்",
+      "வாயு சுழற்சிகள்",
+      "பாஸ்பரஸ் சுழற்சி",
+      "கந்தக சுழற்சி"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following is an example of a sedimentary cycle?",
+    "ta": "பின்வருவனவற்றுள் படிவு சுழற்சிக்கான உதாரணம் எது?",
+    "optionsEn": [
+      "Carbon cycle",
+      "Nitrogen cycle",
+      "Oxygen cycle",
+      "Phosphorus cycle"
+    ],
+    "optionsTa": [
+      "கார்பன் சுழற்சி",
+      "நைட்ரஜன் சுழற்சி",
+      "ஆக்ஸிஜன் சுழற்சி",
+      "பாஸ்பரஸ் சுழற்சி"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following pairs correctly matches a cycle with its type?",
+    "ta": "பின்வரும் இணைகளில் எது ஒரு சுழற்சியையும் அதன் வகையையும் சரியாகப் பொருத்துகிறது?",
+    "optionsEn": [
+      "Carbon cycle – Sedimentary",
+      "Phosphorus cycle – Gaseous",
+      "Nitrogen cycle – Gaseous",
+      "Sulphur cycle – Gaseous"
+    ],
+    "optionsTa": [
+      "கார்பன் சுழற்சி – படிவு",
+      "பாஸ்பரஸ் சுழற்சி – வாயு",
+      "நைட்ரஜன் சுழற்சி – வாயு",
+      "கந்தக சுழற்சி – வாயு"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which bacteria perform denitrification?",
+    "ta": "நைட்ரேட் நீக்கத்தைச் (denitrification) செய்யும் பாக்டீரியா எது?",
+    "optionsEn": [
+      "Rhizobium",
+      "Azotobacter",
+      "Pseudomonas",
+      "Nitrosomonas"
+    ],
+    "optionsTa": [
+      "ரைசோபியம்",
+      "அசோடோபாக்டர்",
+      "சூடோமோனாஸ்",
+      "நைட்ரோசோமோனாஸ்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Biological fixation refers to the conversion of free N<sub>2</sub> into soluble salts by:",
+    "ta": "உயிரியல் நிலைநிறுத்தம் என்பது தனி N<sub>2</sub>-ஐ கரையக்கூடிய உப்புகளாக மாற்றுவதைக் குறிக்கிறது, இது எதனால் நடைபெறுகிறது?",
+    "optionsEn": [
+      "Lightning",
+      "Certain organisms called N<sub>2</sub> fixing organisms",
+      "Only green plants",
+      "Only animals"
+    ],
+    "optionsTa": [
+      "மின்னல்",
+      "N<sub>2</sub> நிலைநிறுத்தும் உயிரினங்கள் எனப்படும் சில உயிரினங்கள்",
+      "பச்சைத் தாவரங்கள் மட்டும்",
+      "விலங்குகள் மட்டும்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The cycling of nitrogen between abiotic and biotic systems is called:",
+    "ta": "உயிரற்ற மற்றும் உயிருள்ள மண்டலங்களுக்கு இடையிலான நைட்ரஜனின் சுழற்சி எவ்வாறு அழைக்கப்படுகிறது?",
+    "optionsEn": [
+      "Carbon cycle",
+      "Nitrogen cycle",
+      "Oxygen cycle",
+      "Phosphorus cycle"
+    ],
+    "optionsTa": [
+      "கார்பன் சுழற்சி",
+      "நைட்ரஜன் சுழற்சி",
+      "ஆக்ஸிஜன் சுழற்சி",
+      "பாஸ்பரஸ் சுழற்சி"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "In marine animals, CO<sub>2</sub> is converted into which compound for shell construction?",
+    "ta": "கடல்வாழ் விலங்குகளில், ஓடு உருவாக்கத்திற்காக CO<sub>2</sub> எந்தச் சேர்மமாக மாற்றப்படுகிறது?",
+    "optionsEn": [
+      "Carbonic acid",
+      "Bicarbonate",
+      "Calcium carbonate",
+      "Calcium oxide"
+    ],
+    "optionsTa": [
+      "கார்போனிக் அமிலம்",
+      "பைகார்பனேட்",
+      "கால்சியம் கார்பனேட்",
+      "கால்சியம் ஆக்ஸைடு"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "What is the correct sequence of reactions for shell formation?",
+    "ta": "ஓடு உருவாவதற்கான வினைகளின் சரியான வரிசை எது?",
+    "optionsEn": [
+      "CO<sub>2</sub> + H<sub>2</sub>O → H<sub>2</sub>CO<sub>3</sub> → H<sup>+</sup> + HCO<sub>3</sub><sup>-</sup> → H<sup>+</sup> + CaCO<sub>3</sub>",
+      "CO<sub>2</sub> + H<sub>2</sub>O → CaCO<sub>3</sub> → H<sub>2</sub>CO<sub>3</sub>",
+      "H<sub>2</sub>CO<sub>3</sub> → CO<sub>2</sub> + H<sub>2</sub>O → CaCO<sub>3</sub>",
+      "CaCO<sub>3</sub> → HCO<sub>3</sub><sup>-</sup> → CO<sub>2</sub>"
+    ],
+    "optionsTa": [
+      "CO<sub>2</sub> + H<sub>2</sub>O → H<sub>2</sub>CO<sub>3</sub> → H<sup>+</sup> + HCO<sub>3</sub><sup>-</sup> → H<sup>+</sup> + CaCO<sub>3</sub>",
+      "CO<sub>2</sub> + H<sub>2</sub>O → CaCO<sub>3</sub> → H<sub>2</sub>CO<sub>3</sub>",
+      "H<sub>2</sub>CO<sub>3</sub> → CO<sub>2</sub> + H<sub>2</sub>O → CaCO<sub>3</sub>",
+      "CaCO<sub>3</sub> → HCO<sub>3</sub><sup>-</sup> → CO<sub>2</sub>"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "The chemicals in biogeochemical cycles enter organisms from the environment and:",
+    "ta": "உயிர்-புவி-வேதியியல் சுழற்சிகளில் உள்ள வேதிப்பொருட்கள் சுற்றுச்சூழலிலிருந்து உயிரினங்களுக்குள் நுழைந்து:",
+    "optionsEn": [
+      "Remain permanently in the organism",
+      "Come out after undergoing changes or without changes",
+      "Are destroyed completely",
+      "Are converted only into water"
+    ],
+    "optionsTa": [
+      "உயிரினத்திற்குள் நிரந்தரமாகத் தங்குகின்றன",
+      "மாற்றங்களுக்கு உட்பட்டோ அல்லது மாற்றங்கள் இன்றியோ வெளியே வருகின்றன",
+      "முற்றிலுமாக அழிக்கப்படுகின்றன",
+      "நீராக மட்டுமே மாற்றப்படுகின்றன"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Carbon flows into the biotic system in how many ways?",
+    "ta": "கார்பன் உயிருள்ள மண்டலத்திற்குள் எத்தனை வழிகளில் செல்கிறது?",
+    "optionsEn": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "optionsTa": [
+      "இரண்டு",
+      "மூன்று",
+      "நான்கு",
+      "ஐந்து"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which process incorporates carbon from CO<sub>2</sub> into glucose in green plants?",
+    "ta": "பச்சைத் தாவரங்களில் CO<sub>2</sub>-லிருந்து கார்பனை குளுக்கோஸில் இணைக்கும் செயல்முறை எது?",
+    "optionsEn": [
+      "Respiration",
+      "Decomposition",
+      "Photosynthesis",
+      "Combustion"
+    ],
+    "optionsTa": [
+      "சுவாசம்",
+      "சிதைவு",
+      "ஒளிச்சேர்க்கை",
+      "எரிதல்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "The equation C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → CO<sub>2</sub> + H<sub>2</sub>O + Energy represents:",
+    "ta": "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → CO<sub>2</sub> + H<sub>2</sub>O + Energy என்ற சமன்பாடு எதைக் குறிக்கிறது?",
+    "optionsEn": [
+      "Photosynthesis",
+      "Respiration",
+      "Decomposition",
+      "Combustion"
+    ],
+    "optionsTa": [
+      "ஒளிச்சேர்க்கை",
+      "சுவாசம்",
+      "சிதைவு",
+      "எரிதல்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which organisms decompose dead bodies into CO<sub>2</sub>?",
+    "ta": "இறந்த உடல்களை CO<sub>2</sub> ஆகச் சிதைக்கும் உயிரினங்கள் எவை?",
+    "optionsEn": [
+      "Green plants",
+      "Herbivores",
+      "Decomposers like bacteria and algae",
+      "Carnivores"
+    ],
+    "optionsTa": [
+      "பச்சைத் தாவரங்கள்",
+      "தாவர உண்ணிகள்",
+      "பாக்டீரியா மற்றும் ஆல்கா போன்ற சிதைப்பவை",
+      "ஊன் உண்ணிகள்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "What is the role of algae in the carbon cycle?",
+    "ta": "கார்பன் சுழற்சியில் ஆல்காவின் பங்கு என்ன?",
+    "optionsEn": [
+      "They only perform photosynthesis",
+      "They act as decomposers and also utilize CO<sub>2</sub> for shell construction",
+      "They only release CO<sub>2</sub> through respiration",
+      "They convert CaCO<sub>3</sub> into glucose"
+    ],
+    "optionsTa": [
+      "அவை ஒளிச்சேர்க்கையை மட்டுமே செய்கின்றன",
+      "அவை சிதைப்பவையாகச் செயல்படுகின்றன மற்றும் ஓடு உருவாக்கத்திற்கும் CO<sub>2</sub>-ஐப் பயன்படுத்துகின்றன",
+      "அவை சுவாசத்தின் மூலம் CO<sub>2</sub>-ஐ மட்டுமே வெளியிடுகின்றன",
+      "அவை CaCO<sub>3</sub>-ஐ குளுக்கோஸாக மாற்றுகின்றன"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Plants obtain nitrogen from which of the following?",
+    "ta": "தாவரங்கள் நைட்ரஜனை பின்வருவனவற்றுள் எதிலிருந்து பெறுகின்றன?",
+    "optionsEn": [
+      "Free N<sub>2</sub> from air",
+      "Ammonium salts, nitrites and nitrates",
+      "Only nitrates",
+      "Only ammonium salts"
+    ],
+    "optionsTa": [
+      "காற்றிலிருந்து தனி N<sub>2</sub>",
+      "அம்மோனியம் உப்புகள், நைட்ரைட்டுகள் மற்றும் நைட்ரேட்டுகள்",
+      "நைட்ரேட்டுகள் மட்டும்",
+      "அம்மோனியம் உப்புகள் மட்டும்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "What is nitrogen fixation?",
+    "ta": "நைட்ரஜன் நிலைநிறுத்தம் என்பது என்ன?",
+    "optionsEn": [
+      "Conversion of nitrates into free N<sub>2</sub>",
+      "Conversion of atmospheric free N<sub>2</sub> into soluble salts like nitrites and nitrates",
+      "Conversion of ammonia into proteins",
+      "Conversion of proteins into amino acids"
+    ],
+    "optionsTa": [
+      "நைட்ரேட்டுகளைத் தனி N<sub>2</sub> ஆக மாற்றுதல்",
+      "வளிமண்டலத் தனி N<sub>2</sub>-ஐ நைட்ரைட்டுகள் மற்றும் நைட்ரேட்டுகள் போன்ற கரையக்கூடிய உப்புகளாக மாற்றுதல்",
+      "அம்மோனியாவை புரதங்களாக மாற்றுதல்",
+      "புரதங்களை அமினோ அமிலங்களாக மாற்றுதல்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which zoological adaptation allows deep-diving marine mammals (like Weddell seals) to tolerate prolonged apnea?",
+    "ta": "ஆழ்கடல் மூழ்கும் பாலூட்டிகள் (வெடல் சீல்கள் போன்றவை) நீண்ட நேரம் மூச்சுத் தடையைத் தாங்க அனுமதிக்கும் விலங்கியல் தகவமைப்பு எது?",
+    "optionsEn": [
+      "High muscle myoglobin concentration and peripheral vasoconstriction (dive reflex)",
+      "Cutaneous respiration across dorsal skin",
+      "Absence of lactic acid production",
+      "Continuous gill ventilation underwater"
+    ],
+    "optionsTa": [
+      "அதிக தசை மையோகுளோபின் செறிவு மற்றும் புற இரத்தக்குழாய் சுருக்கம் (டைவ் ரிஃப்ளெக்ஸ்)",
+      "முதுகுத் தோல் வழியே தோல் சுவாசம்",
+      "லாக்டிக் அமில உற்பத்தி இல்லாமை",
+      "நீருக்கடியில் தொடர்ச்சியான செவுள் காற்றோட்டம்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which statement best links the oxygen cycle with the sulfur and iron cycles in anoxic marine sediments?",
+    "ta": "ஆக்ஸிஜனற்ற கடல் வண்டல்களில் ஆக்ஸிஜன் சுழற்சியை கந்தகம் மற்றும் இரும்பு சுழற்சிகளுடன் சிறப்பாக இணைக்கும் கூற்று எது?",
+    "optionsEn": [
+      "Sulfate-reducing bacteria produce H<sub>2</sub>S, which reacts with reactive iron to form pyrite (FeS<sub>2</sub>), permanently burying reducing power and affecting redox balance",
+      "Oxygen increases in anoxic mud by sulfate reduction",
+      "Pyrite formation releases free O<sub>2</sub> gas",
+      "Iron prevents all microbial respiration"
+    ],
+    "optionsTa": [
+      "சல்பேட்-ஒடுக்கும் பாக்டீரியா H<sub>2</sub>S-ஐ உருவாக்குகிறது, இது வினைத்திறன் கொண்ட இரும்புடன் வினைபுரிந்து பைரைட்டை (FeS<sub>2</sub>) உருவாக்குகிறது, ஒடுக்கும் திறனை நிரந்தரமாகப் புதைத்து ரெடாக்ஸ் சமநிலையைப் பாதிக்கிறது",
+      "சல்பேட் ஒடுக்கத்தால் ஆக்ஸிஜனற்ற சேற்றில் ஆக்ஸிஜன் அதிகரிக்கிறது",
+      "பைரைட் உருவாதல் தனி O<sub>2</sub> வாயுவை வெளியிடுகிறது",
+      "இரும்பு அனைத்து நுண்ணுயிர் சுவாசத்தையும் தடுக்கிறது"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which marine animals utilize dissolved CO<sub>2</sub> for shell construction?",
+    "ta": "கரைந்த CO<sub>2</sub>-ஐ ஓடு உருவாக்கத்திற்குப் பயன்படுத்தும் கடல்வாழ் விலங்குகள் எவை?",
+    "optionsEn": [
+      "Protozoans, corals, molluscs, algae",
+      "Fish, whales, dolphins",
+      "Bacteria, fungi",
+      "Earthworms, insects"
+    ],
+    "optionsTa": [
+      "புரோட்டோசோவான்கள், பவளங்கள், மெல்லுடலிகள், ஆல்கா",
+      "மீன்கள், திமிங்கலங்கள், டால்பின்கள்",
+      "பாக்டீரியா, பூஞ்சைகள்",
+      "மண்புழுக்கள், பூச்சிகள்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Carbon from coal returns to air in the form of CO<sub>2</sub> through:",
+    "ta": "நிலக்கரியிலிருந்து கார்பன் CO<sub>2</sub> வடிவில் காற்றுக்கு எதன் மூலம் திரும்புகிறது?",
+    "optionsEn": [
+      "Photosynthesis and respiration",
+      "Combustion and weathering",
+      "Decomposition and shell formation",
+      "Only respiration"
+    ],
+    "optionsTa": [
+      "ஒளிச்சேர்க்கை மற்றும் சுவாசம்",
+      "எரிதல் மற்றும் வானிலைச் சிதைவு",
+      "சிதைவு மற்றும் ஓடு உருவாதல்",
+      "சுவாசம் மட்டும்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following releases carbon from plants in the form of CO<sub>2</sub> through combustion of wood?",
+    "ta": "மரத்தை எரிப்பதன் மூலம் தாவரங்களிலிருந்து கார்பனை CO<sub>2</sub> வடிவில் வெளியிடுவது பின்வருவனவற்றுள் எது?",
+    "optionsEn": [
+      "Respiration",
+      "Decomposition",
+      "Forest fire",
+      "Shell formation"
+    ],
+    "optionsTa": [
+      "சுவாசம்",
+      "சிதைவு",
+      "காட்டுத் தீ",
+      "ஓடு உருவாதல்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "How does carbon flow from herbivores to carnivores?",
+    "ta": "தாவர உண்ணிகளிடமிருந்து ஊன் உண்ணிகளுக்கு கார்பன் எவ்வாறு செல்கிறது?",
+    "optionsEn": [
+      "Through photosynthesis",
+      "Through the food chain",
+      "Through decomposition",
+      "Through shell formation"
+    ],
+    "optionsTa": [
+      "ஒளிச்சேர்க்கையின் மூலம்",
+      "உணவுச் சங்கிலியின் மூலம்",
+      "சிதைவின் மூலம்",
+      "ஓடு உருவாதலின் மூலம்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following is a method of nitrogen fixation?",
+    "ta": "பின்வருவனவற்றுள் நைட்ரஜன் நிலைநிறுத்தத்திற்கான முறை எது?",
+    "optionsEn": [
+      "Electrochemical fixation",
+      "Biological fixation",
+      "Both A and B",
+      "Denitrification"
+    ],
+    "optionsTa": [
+      "மின்வேதியியல் நிலைநிறுத்தம்",
+      "உயிரியல் நிலைநிறுத்தம்",
+      "A மற்றும் B இரண்டும்",
+      "நைட்ரேட் நீக்கம்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Electrochemical fixation of nitrogen occurs by the action of:",
+    "ta": "நைட்ரஜனின் மின்வேதியியல் நிலைநிறுத்தம் எதன் செயலால் நடைபெறுகிறது?",
+    "optionsEn": [
+      "Bacteria",
+      "Lightning",
+      "Fungi",
+      "Algae"
+    ],
+    "optionsTa": [
+      "பாக்டீரியா",
+      "மின்னல்",
+      "பூஞ்சைகள்",
+      "ஆல்கா"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "What is the approximate amount of nitrate formed by electrochemical fixation?",
+    "ta": "மின்வேதியியல் நிலைநிறுத்தத்தால் உருவாகும் நைட்ரேட்டின் தோராயமான அளவு எவ்வளவு?",
+    "optionsEn": [
+      "35 mg/m<sup>2</sup>/year",
+      "140 mg/m<sup>2</sup>/year",
+      "700 mg/m<sup>2</sup>/year",
+      "20,000 mg/m<sup>2</sup>/year"
+    ],
+    "optionsTa": [
+      "35 mg/m<sup>2</sup>/ஆண்டு",
+      "140 mg/m<sup>2</sup>/ஆண்டு",
+      "700 mg/m<sup>2</sup>/ஆண்டு",
+      "20,000 mg/m<sup>2</sup>/ஆண்டு"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "The conversion of protein from dead bodies into ammonia by decomposition is called:",
+    "ta": "சிதைவின் மூலம் இறந்த உடல்களில் உள்ள புரதம் அம்மோனியாவாக மாற்றப்படுவது எவ்வாறு அழைக்கப்படுகிறது?",
+    "optionsEn": [
+      "Nitrogen fixation",
+      "Ammonification",
+      "Denitrification",
+      "Nitrification"
+    ],
+    "optionsTa": [
+      "நைட்ரஜன் நிலைநிறுத்தம்",
+      "அம்மோனியாக்குதல்",
+      "நைட்ரேட் நீக்கம்",
+      "நைட்ரேட்டாக்கம்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Animals excrete nitrogenous waste products in the form of:",
+    "ta": "விலங்குகள் நைட்ரஜன் கழிவுப் பொருட்களை எந்த வடிவில் வெளியேற்றுகின்றன?",
+    "optionsEn": [
+      "Ammonia, urea and uric acid",
+      "Nitrates only",
+      "Proteins",
+      "Glucose"
+    ],
+    "optionsTa": [
+      "அம்மோனியா, யூரியா மற்றும் யூரிக் அமிலம்",
+      "நைட்ரேட்டுகள் மட்டும்",
+      "புரதங்கள்",
+      "குளுக்கோஸ்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Denitrification is the conversion of:",
+    "ta": "நைட்ரேட் நீக்கம் என்பது எதை மாற்றுவதாகும்?",
+    "optionsEn": [
+      "Free N<sub>2</sub> into nitrates",
+      "Nitrate into ammonia or free nitrogen",
+      "Ammonia into proteins",
+      "Proteins into amino acids"
+    ],
+    "optionsTa": [
+      "தனி N<sub>2</sub>-ஐ நைட்ரேட்டுகளாக",
+      "நைட்ரேட்டை அம்மோனியா அல்லது தனி நைட்ரஜனாக",
+      "அம்மோனியாவை புரதங்களாக",
+      "புரதங்களை அமினோ அமிலங்களாக"
+    ],
+    "answer": 1
+  }
+];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
