@@ -45,7 +45,7 @@
         .question-container { padding: 0; }
         .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
         .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
-        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: normal; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
         mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
         .question-text::-webkit-scrollbar { display: none; }
         .question-text { -ms-overflow-style: none; scrollbar-width: none; }
@@ -77,7 +77,7 @@
         .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
         .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
         .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
-        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: normal !important; word-wrap: break-word !important; }
         .review-card strong { color: var(--text-primary); font-size: 16px; }
         .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
         .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
@@ -220,210 +220,320 @@ let QUESTIONS = [
   {
     "type": "mcq",
     "en": "The 'Two-Factor Theory' of intelligence was introduced by:",
+    "ta": "நுண்ணறிவின் 'இரு-காரணி கோட்பாட்டை' அறிமுகப்படுத்தியவர் யார்?",
     "optionsEn": ["Thorndike", "Vernon", "Spearman", "Guilford"],
+    "optionsTa": ["தார்ண்டைக்", "வெர்னான்", "ஸ்பியர்மேன்", "கில்ஃபோர்ட்"],
     "answer": 2
   },
   {
     "type": "mcq",
     "en": "A suitable profession for individuals with high linguistic intelligence is:",
+    "ta": "உயர் மொழியியல் நுண்ணறிவு கொண்டவர்களுக்கு ஏற்ற தொழில்:",
     "optionsEn": ["Mathematicians", "Engineers", "Athletes", "Writers"],
+    "optionsTa": ["கணிதவியலாளர்கள்", "பொறியாளர்கள்", "விளையாட்டு வீரர்கள்", "எழுத்தாளர்கள்"],
     "answer": 3
   },
   {
     "type": "mcq",
     "en": "Arrange the steps of information processes identified by Sternberg. (a) Inferring (b) Application (c) Encoding (d) Mapping",
+    "ta": "ஸ்டெர்ன்பெர்க் அடையாளம் கண்ட தகவல் செயலாக்கப் படிகளை வரிசைப்படுத்துக. (a) ஊகித்தல் (b) பயன்படுத்துதல் (c) குறியாக்கம் செய்தல் (d) பொருத்துதல்",
     "optionsEn": ["(a), (b), (c), (d)", "(c), (a), (d), (b)", "(b), (d), (a), (c)", "(a), (c), (b), (d)"],
+    "optionsTa": ["(a), (b), (c), (d)", "(c), (a), (d), (b)", "(b), (d), (a), (c)", "(a), (c), (b), (d)"],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "The book 'Origins of Intelligence in the Child' was written by",
+    "ta": "'Origins of Intelligence in the Child' என்ற நூலை எழுதியவர்:",
     "optionsEn": ["Alfred Binet", "Jean Piaget", "Binet-Simon", "Charles Darwin"],
+    "optionsTa": ["ஆல்ஃபிரட் பினே", "ஜீன் பியாஜே", "பினே-சைமன்", "சார்லஸ் டார்வின்"],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "I. Intelligence is not a memory. II. Intelligence is not a skill which is acquired through practice.",
+    "ta": "I. நுண்ணறிவு என்பது ஒரு நினைவாற்றல் அல்ல. II. நுண்ணறிவு என்பது பயிற்சியின் மூலம் பெறப்படும் ஒரு திறன் அல்ல.",
     "optionsEn": [
       "The statements I and II are incorrect",
       "The statements I and II are correct",
       "The statement I is correct and the II statement is wrong",
       "I statement is incorrect and II statement is correct"
     ],
+    "optionsTa": [
+      "I மற்றும் II ஆகிய கூற்றுகள் தவறானவை",
+      "I மற்றும் II ஆகிய கூற்றுகள் சரியானவை",
+      "I கூற்று சரி மற்றும் II கூற்று தவறு",
+      "I கூற்று தவறு மற்றும் II கூற்று சரி"
+    ],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "What are the determinants of Guilford's model of intellect?",
+    "ta": "கில்ஃபோர்டின் அறிவுத்திறன் மாதிரியின் தீர்மானிக்கும் காரணிகள் யாவை?",
     "optionsEn": [
       "Thinking, cognition and reasoning",
       "Content, operation and product",
       "Operation, process and systems",
       "Process, operation and product"
     ],
+    "optionsTa": [
+      "சிந்தனை, அறிதல் மற்றும் பகுத்தறிவு",
+      "உள்ளடக்கம், செயல்பாடு மற்றும் விளைவு",
+      "செயல்பாடு, நடைமுறை மற்றும் அமைப்புகள்",
+      "நடைமுறை, செயல்பாடு மற்றும் விளைவு"
+    ],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "A child who performs better in sports and games is dominant with",
+    "ta": "விளையாட்டு மற்றும் போட்டிகளில் சிறப்பாகச் செயல்படும் ஒரு குழந்தையிடம் மேலோங்கி நிற்கும் நுண்ணறிவு:",
     "optionsEn": [
       "Spatial intelligence",
       "Logical Mathematical intelligence",
       "Bodily Kinesthetic intelligence",
       "Interpersonal intelligence"
     ],
+    "optionsTa": [
+      "வெளிசார் நுண்ணறிவு",
+      "தர்க்கக் கணித நுண்ணறிவு",
+      "உடல் இயக்க நுண்ணறிவு",
+      "பிறர்நல நுண்ணறிவு"
+    ],
     "answer": 2
   },
   {
     "type": "mcq",
     "en": "The chief exponent of emotional intelligence is",
+    "ta": "மனவெழுச்சி நுண்ணறிவின் முதன்மைப் proponent (பரவலாக்குநர்):",
     "optionsEn": ["G.W. Allport", "Daniel Goleman", "Howard Gardner", "J.P. Guilford"],
+    "optionsTa": ["ஜி.டபிள்யூ. ஆல்போர்ட்", "டேனியல் கோல்மேன்", "ஹோவர்ட் கார்ட்னர்", "ஜே.பி. கில்ஃபோர்ட்"],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "The term emotional intelligence was first introduced by:",
+    "ta": "மனவெழுச்சி நுண்ணறிவு (emotional intelligence) என்ற சொல்லை முதன்முதலில் அறிமுகப்படுத்தியவர்கள்:",
     "optionsEn": [
       "Daniel Goleman",
       "David Caruso",
       "John Mayer and Peter Salovey",
       "Reuven Bar-On"
     ],
+    "optionsTa": [
+      "டேனியல் கோல்மேன்",
+      "டேவிட் கருசோ",
+      "ஜான் மேயர் மற்றும் பீட்டர் சலோவி",
+      "ரூவென் பார்-ஆன்"
+    ],
     "answer": 2
   },
   {
     "type": "mcq",
     "en": "The term emotional intelligence was introduced in _______ by two American university professors.",
+    "ta": "மனவெழுச்சி நுண்ணறிவு என்ற சொல் இரண்டு அமெரிக்கப் பல்கலைக்கழகப் பேராசிரியர்களால் _______ ஆம் ஆண்டில் அறிமுகப்படுத்தப்பட்டது.",
     "optionsEn": ["1990", "1980", "1996", "1986"],
+    "optionsTa": ["1990", "1980", "1996", "1986"],
     "answer": 0
   },
   {
     "type": "mcq",
     "en": "_______ found that many intellectual activities depend for their functioning on common elements and practical purposes.",
+    "ta": "பல அறிவுசார் செயல்பாடுகள் தங்களின் செயல்பாட்டிற்குப் பொதுவான கூறுகளையும் நடைமுறை நோக்கங்களையும் சார்ந்துள்ளன என்பதைக் கண்டறிந்தவர் _______.",
     "optionsEn": ["Spearman", "Binet", "Thurstone", "Thorndike"],
+    "optionsTa": ["ஸ்பியர்மேன்", "பினே", "தர்ஸ்டன்", "தார்ண்டைக்"],
     "answer": 0
   },
   {
     "type": "mcq",
     "en": "Intelligence flourishes to the core during _______ period.",
+    "ta": "_______ பருவத்தில் நுண்ணறிவு முழுமையாக வளர்ச்சி அடைகிறது.",
     "optionsEn": ["Later Adulthood", "Adulthood", "Adolescence", "Childhood"],
+    "optionsTa": ["பிற்கால முதிர்வயது", "முதிர்வயது", "குமரப்பருவம்", "குழந்தைப் பருவம்"],
     "answer": 2
   },
   {
     "type": "mcq",
     "en": "The intelligence that represents the verbal ability is called:",
+    "ta": "சொல் வன்மையைக் குறிக்கும் நுண்ணறிவு இவ்வாறு அழைக்கப்படுகிறது:",
     "optionsEn": [
       "Linguistic Intelligence",
       "Logical Intelligence",
       "Interpersonal Intelligence",
       "Naturalist Intelligence"
     ],
+    "optionsTa": [
+      "மொழியியல் நுண்ணறிவு",
+      "தர்க்க நுண்ணறிவு",
+      "பிறர்நல நுண்ணறிவு",
+      "இயற்கை நுண்ணறிவு"
+    ],
     "answer": 0
   },
   {
     "type": "mcq",
     "en": "\"Emotional intelligence may be defined as the capacity to reason with emotion in four areas, to perceive emotion, to integrate it in thoughts, to understand it and to manage it\" - given by:",
+    "ta": "\"மனவெழுச்சி நுண்ணறிவு என்பது நான்கு துறைகளில் உணர்வுடன் பகுத்தறியும் திறன், உணர்வை உணர்தல், எண்ணங்களில் அதை ஒருங்கிணைத்தல், புரிந்துகொள்ளுதல் மற்றும் நிர்வகித்தல் ஆகியவற்றின் திறனாக வரையறுக்கப்படலாம்\" - இதனைக் கூறியவர்:",
     "optionsEn": [
       "Hurlock",
       "Skinner",
       "John D. Mayer and Peter Salovey",
       "Ross J.S."
     ],
+    "optionsTa": [
+      "ஹர்லாக்",
+      "ஸ்கின்னர்",
+      "ஜான் டி. மேயர் மற்றும் பீட்டர் சலோவி",
+      "ராஸ் ஜே.எஸ்."
+    ],
     "answer": 2
   },
   {
     "type": "mcq",
     "en": "The relationship between intelligence and language development is:",
+    "ta": "நுண்ணறிவு மற்றும் மொழி வளர்ச்சிக்கு இடையிலான தொடர்பு:",
     "optionsEn": ["Positive", "Negative", "Zero", "Perfect positive"],
+    "optionsTa": ["நேர்மறையானது", "எதிர்மறையானது", "பூஜ்ஜியம்", "முழு நேர்மறையானது"],
     "answer": 0
   },
   {
     "type": "mcq",
     "en": "Two-Factor Theory of intelligence is advocated by:",
+    "ta": "நுண்ணறிவின் இரு-காரணி கோட்பாட்டை முன்வைத்தவர்:",
     "optionsEn": ["E.L. Thorndike", "Guilford", "Spearman", "Thurstone"],
+    "optionsTa": ["இ.எல். தார்ண்டைக்", "கில்ஃபோர்ட்", "ஸ்பியர்மேன்", "தர்ஸ்டன்"],
     "answer": 2
   },
   {
     "type": "mcq",
     "en": "The growth of a person's intelligence reaches its maximum between:",
+    "ta": "ஒரு நபரின் நுண்ணறிவு வளர்ச்சி அதிகபட்ச நிலையை அடையும் வயது:",
     "optionsEn": [
       "Age of 20-25 years",
       "Age of 30-40 years",
       "Age of 16-20 years",
       "Age of 50-60 years"
     ],
+    "optionsTa": [
+      "$20$–$25$ வயது",
+      "$30$–$40$ வயது",
+      "$16$–$20$ வயது",
+      "$50$–$60$ வயது"
+    ],
     "answer": 2
   },
   {
     "type": "mcq",
     "en": "Concrete intelligence is also called _______",
+    "ta": "புலனாகும் நுண்ணறிவு (Concrete intelligence) _______ என்றும் அழைக்கப்படுகிறது.",
     "optionsEn": [
       "Abstract intelligence",
       "Mechanical Intelligence",
       "Social Intelligence",
       "Emotional Intelligence"
     ],
+    "optionsTa": [
+      "கருத்தியல் நுண்ணறிவு",
+      "இயந்திர நுண்ணறிவு",
+      "சமூக நுண்ணறிவு",
+      "மனவெழுச்சி நுண்ணறிவு"
+    ],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "Intelligence is the product of _______ and _______",
+    "ta": "நுண்ணறிவு என்பது _______ மற்றும் _______ ஆகியவற்றின் விளைவாகும்.",
     "optionsEn": [
       "Heredity, Environment",
       "Growth, Development",
       "Creativity, Personality",
       "Perception, Sensation"
     ],
+    "optionsTa": [
+      "மரபு, சூழல்",
+      "வளர்ச்சி, மேம்பாடு",
+      "படைப்பாற்றல், ஆளுமை",
+      "புலக்காட்சி, உணர்வு"
+    ],
     "answer": 0
   },
   {
     "type": "mcq",
     "en": "In intelligence the ability for adjustment emphasises:",
+    "ta": "நுண்ணறிவில் தகவமைத்துக் கொள்ளும் திறன் எதை வலியுறுத்துகிறது?",
     "optionsEn": [
       "A matter of the extent to which he is educable",
       "General mental ability to solve new problems",
       "Laid on the effective use of concepts and symbols",
       "Problem solving through use of verbal"
     ],
+    "optionsTa": [
+      "அவர் எந்த அளவிற்குக் கற்பிக்கப்படக்கூடியவர் என்ற விஷயம்",
+      "புதிய சிக்கல்களைத் தீர்ப்பதற்கான பொது மனத் திறன்",
+      "கருத்துகள் மற்றும் குறியீடுகளின் பயனுள்ள பயன்பாடு",
+      "சொற்களைப் பயன்படுத்திச் சிக்கலைத் தீர்த்தல்"
+    ],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "The theory of multiple intelligence has evolved to focus on _______",
+    "ta": "பன்முக நுண்ணறிவுக் கோட்பாடு _______ மீது கவனம் செலுத்தும் வகையில் பரிணமித்துள்ளது.",
     "optionsEn": [
       "Pre-metacognition",
       "Metacognition",
       "Multiple Cognition",
       "Multi cognition"
     ],
+    "optionsTa": [
+      "முன்-மீஅறிதல்",
+      "மீஅறிதல் (Metacognition)",
+      "பன்முக அறிதல்",
+      "மல்டி காக்னிஷன்"
+    ],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "Vernon's hierarchical theory is referred to:",
+    "ta": "வெர்னானின் படிநிலைச் கோட்பாடு எதனுடன் தொடர்புடையது?",
     "optionsEn": ["Creativity", "Motivation", "Behaviour", "Intelligence"],
+    "optionsTa": ["படைப்பாற்றல்", "ஊக்கம்", "நடத்தை", "நுண்ணறிவு"],
     "answer": 3
   },
   {
     "type": "mcq",
     "en": "_______ theory postulates that intelligence is an aggregate of powers.",
+    "ta": "நுண்ணறிவு என்பது சக்திகளின் தொகுப்பு என்று _______ கோட்பாடு கூறுகிறது.",
     "optionsEn": ["Oligarchic", "Anarchic", "Monarchic", "Two factor"],
+    "optionsTa": ["பல ஆற்றல் கோட்பாடு (Oligarchic)", "அராஜகக் கோட்பாடு (Anarchic)", "ஒற்றை ஆற்றல் கோட்பாடு (Monarchic)", "இரு காரணி கோட்பாடு"],
     "answer": 0
   },
   {
     "type": "mcq",
     "en": "_______ developed a three-dimensional structure of intellect.",
+    "ta": "அறிவுத்திறனின் முப்பரிமாணக் கட்டமைப்பை உருவாக்கியவர் _______.",
     "optionsEn": ["L. Thorndike", "J.P. Guilford", "L.M. Terman", "T.G. Thurstone"],
+    "optionsTa": ["எல். தார்ண்டைக்", "ஜே.பி. கில்ஃபோர்ட்", "எல்.எம். டெர்மன்", "டி.ஜி. தர்ஸ்டன்"],
     "answer": 1
   },
   {
     "type": "mcq",
     "en": "The theory holds that _______ which affects all the activities of the individual:",
+    "ta": "தனிநபரின் அனைத்துச் செயல்பாடுகளையும் பாதிக்கும் _______ உள்ளது எனக் கூறும் கோட்பாடு:",
     "optionsEn": [
       "Monarchic Theory",
       "Oligarchic Theory",
       "Two factor Theory",
       "Multi factor Theory"
+    ],
+    "optionsTa": [
+      "ஒற்றை ஆற்றல் கோட்பாடு",
+      "பல ஆற்றல் கோட்பாடு",
+      "இரு காரணி கோட்பாடு",
+      "பன்முகக் காரணி கோட்பாடு"
     ],
     "answer": 2
   }
@@ -649,7 +759,7 @@ let QUESTIONS = [
             });
             const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
             html += `<div class="review-card" id="review-card-${i}" style="display: none;">
-                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${txt}</div>
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word;">Q${i+1}. ${txt}</div>
                         ${passageHtml}
                         ${imgHtml}
                         <div class="your-answer">Your Answer: ${userAns}</div>
