@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>TIN-5 - DIFFERENT MODES OF AGITATION (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+        .qb-match-prompt { font-weight: 700; margin-bottom: 8px; }
+        .qb-match-plain { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 8px 0 14px; font-size: 1rem; }
+        .qb-match-plain th, .qb-match-plain td { border: none; padding: 10px 16px 10px 0; vertical-align: top; text-align: left; background: transparent; }
+        .qb-match-plain td + td, .qb-match-plain th + th { padding-left: 16px; padding-right: 0; }
+        .qb-match-plain th { font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">15:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> TIN-5 - INM</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "INM",
+        testNo: "TIN-5",
+        date: "07/12/2026",
+        subject: "INM",
+        topic: "DIFFERENT MODES OF AGITATION",
+        duration: "15",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"Arrange the launching of the following events in chronological order:<br><br>(i) The Champaran Satyagraha<br>(ii) The Mahad Satyagraha<br>(iii) The Dandi Salt Satyagraha<br>(iv) The Kheda Satyagraha","ta":"பின்வரும் நிகழ்வுகளின் தொடக்கத்தை காலவரிசைப்படி வரிசைப்படுத்துக:<br><br>(i) சம்பாரண் சத்தியாகிரகம்<br>(ii) மஹத் சத்தியாகிரகம்<br>(iii) தண்டி உப்பு சத்தியாகிரகம்<br>(iv) கேடா சத்தியாகிரகம்","optionsEn":["(ii), (iii), (iv), (i)","(iii), (ii), (i), (iv)","(i), (iv), (ii), (iii)","(i), (ii), (iv), (iii)","Answer not known"],"optionsTa":["(ii), (iii), (iv), (i)","(iii), (ii), (i), (iv)","(i), (iv), (ii), (iii)","(i), (ii), (iv), (iii)","விடை தெரியவில்லை"],"answer":2},{"type":"mcq","en":"Vallabhbhai Patel was bestowed the title of Sardar by the peasants of?","ta":"வல்லபாய் படேலுக்கு 'சர்தார்' என்ற பட்டத்தை வழங்கிய விவசாயிகள் எந்தப் பகுதியைச் சேர்ந்தவர்கள்?","optionsEn":["Kheda","Bardoli","Dandi","Champaran","Answer not known"],"optionsTa":["கேடா","பர்தோலி","தண்டி","சம்பாரண்","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"Which of the following is the correct chronological sequence of the events?<br><br>I. Dandi March<br>II. Champaran Satyagraha<br>III. Ghadar Movement<br>IV. Khilafat Movement","ta":"பின்வரும் நிகழ்வுகளின் சரியான காலவரிசை எது?<br><br>I. தண்டி அணிவகுப்பு<br>II. சம்பாரண் சத்தியாகிரகம்<br>III. கதர் இயக்கம்<br>IV. கிலாபத் இயக்கம்","optionsEn":["I, II, III, IV","I, III, IV, II","III, I, IV, II","III, II, IV, I","Answer not known"],"optionsTa":["I, II, III, IV","I, III, IV, II","III, I, IV, II","III, II, IV, I","விடை தெரியவில்லை"],"answer":3},{"type":"match","en":"<div class=\"qb-match-prompt\">Match the following:</div><table class=\"qb-match-plain\"><tr><th>COLUMN 1</th><th>COLUMN 2</th></tr><tr><td>a. Champaran Satyagraha</td><td>1. 1922</td></tr><tr><td>b. Communal Award</td><td>2. 1932</td></tr><tr><td>c. Ahmedabad Mill Strike</td><td>3. 1918</td></tr><tr><td>d. Bardoli Resolution</td><td>4. 1917</td></tr></table>","ta":"<div class=\"qb-match-prompt\">பொருத்துக:</div><table class=\"qb-match-plain\"><tr><th>நெடுவரிசை 1</th><th>நெடுவரிசை 2</th></tr><tr><td>a. சம்பாரண் சத்தியாகிரகம்</td><td>1. 1922</td></tr><tr><td>b. வகுப்புவாத விருது</td><td>2. 1932</td></tr><tr><td>c. அகமதாபாத் ஆலை வேலைநிறுத்தம்</td><td>3. 1918</td></tr><tr><td>d. பர்தோலி தீர்மானம்</td><td>4. 1917</td></tr></table>","optionsEn":["$a-4, b-2, c-3, d-1$","$a-2, b-3, c-4, d-1$","$a-1, b-2, c-3, d-4$","$a-4, b-3, c-2, d-1$","Answer not known"],"optionsTa":["$a-4, b-2, c-3, d-1$","$a-2, b-3, c-4, d-1$","$a-1, b-2, c-3, d-4$","$a-4, b-3, c-2, d-1$","விடை தெரியவில்லை"],"answer":0},{"type":"match","en":"<div class=\"qb-match-prompt\">Match the following:</div><table class=\"qb-match-plain\"><tr><th>COLUMN 1</th><th>COLUMN 2</th></tr><tr><td>a. Champaran Satyagraha</td><td>1. 1919</td></tr><tr><td>b. Rowlatt Satyagraha</td><td>2. 1922</td></tr><tr><td>c. Chauri Chaura</td><td>3. 1930</td></tr><tr><td>d. Dandi Satyagraha</td><td>4. 1917</td></tr></table>","ta":"<div class=\"qb-match-prompt\">பொருத்துக:</div><table class=\"qb-match-plain\"><tr><th>நெடுவரிசை 1</th><th>நெடுவரிசை 2</th></tr><tr><td>a. சம்பாரண் சத்தியாகிரகம்</td><td>1. 1919</td></tr><tr><td>b. ரவுலத் சத்தியாகிரகம்</td><td>2. 1922</td></tr><tr><td>c. சௌரி சௌரா</td><td>3. 1930</td></tr><tr><td>d. தண்டி சத்தியாகிரகம்</td><td>4. 1917</td></tr></table>","optionsEn":["$a-4, b-1, c-2, d-3$","$a-1, b-2, c-4, d-3$","$a-4, b-2, c-3, d-1$","$a-1, b-4, c-2, d-3$","Answer not known"],"optionsTa":["$a-4, b-1, c-2, d-3$","$a-1, b-2, c-4, d-3$","$a-4, b-2, c-3, d-1$","$a-1, b-4, c-2, d-3$","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Choose the right matches among the following:<br><br>(i) Bhagat Singh – Reorganization of the Hindustan Socialist Republican Association (HSRA)<br>(ii) Subash Chandra Bose – Give me blood, I will give you freedom<br>(iii) Sisir Kumar – Founder of Indian National Army<br>(iv) Sucheta Kripalani – Advisor to Non-Cooperation Movement","ta":"பின்வரும் சரியான இணைகளைத் தேர்ந்தெடுக்கவும்:<br><br>(i) பகத் சிங் – இந்துஸ்தான் சோசலிச குடியரசு சங்கத்தை (HSRA) மறுசீரமைத்தல்<br>(ii) சுபாஷ் சந்திர போஸ் – எனக்கு இரத்தம் கொடுங்கள், நான் உங்களுக்கு சுதந்திரம் தருகிறேன்<br>(iii) சிசிர் குமார் – இந்திய தேசிய இராணுவத்தின் நிறுவனர்<br>(iv) சுசேதா கிருபளானி – ஒத்துழையாமை இயக்கத்திற்கு ஆலோசகர்","optionsEn":["and (iii) are correct","and (ii) are correct","(iii) and (iv) are correct","(ii) and (iv) are correct","Answer not known"],"optionsTa":["மற்றும் (iii) சரி","மற்றும் (ii) சரி","(iii) மற்றும் (iv) சரி","(ii) மற்றும் (iv) சரி","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"What mode of movement contributed much to the birth of Gandhian Nationalism?","ta":"காந்திய தேசியவாதத்தின் பிறப்புக்கு எந்த வகை இயக்கம் அதிகம் பங்களித்தது?","optionsEn":["Militant Movement","Left-leaning Movement","Peasant Movement","Tribal Movement","Answer not known"],"optionsTa":["போராளி இயக்கம்","இடதுசாரி இயக்கம்","விவசாயிகள் இயக்கம்","பழங்குடியினர் இயக்கம்","விடை தெரியவில்லை"],"answer":2},{"type":"mcq","en":"\"Acharya Vinobha Bhave was selected as the first Satyagrahi by Mahatma Gandhi\" after he completed the speech on:","ta":"\"மகாத்மா காந்தியால் முதல் சத்தியாகிரகியாக ஆச்சார்யா வினோபா பாவே தேர்ந்தெடுக்கப்பட்டார்\" அவர் எப்போது உரையை முடித்த பிறகு?","optionsEn":["17th October 1939, when he was delivering a speech in a village near Lucknow","17th October 1940, when he was delivering a speech in a village near Wardha","17th October 1941, when he was delivering a speech in a village near Gandhinagar","17th September 1942, when he was delivering a speech in a village near Kolkata","Answer not known"],"optionsTa":["அக்டோபர் 17, 1939, லக்னோ அருகே ஒரு கிராமத்தில் உரையாற்றியபோது","அக்டோபர் 17, 1940, வார்தா அருகே ஒரு கிராமத்தில் உரையாற்றியபோது","அக்டோபர் 17, 1941, காந்திநகர் அருகே ஒரு கிராமத்தில் உரையாற்றியபோது","செப்டம்பர் 17, 1942, கொல்கத்தா அருகே ஒரு கிராமத்தில் உரையாற்றியபோது","விடை தெரியவில்லை"],"answer":1},{"type":"match","en":"<div class=\"qb-match-prompt\">Match the following events</div><table class=\"qb-match-plain\"><tr><th>COLUMN 1</th><th>COLUMN 2</th></tr><tr><td>a. Vizah Revolution</td><td>1. 1929-1930</td></tr><tr><td>b. Chauri Chaura</td><td>2. 1918</td></tr><tr><td>c. Bardoli Satyagraha</td><td>3. 1923</td></tr><tr><td>d. Satyagraha of Kaira</td><td>4. 1922</td></tr></table>","ta":"<div class=\"qb-match-prompt\">பின்வரும் நிகழ்வுகளைப் பொருத்துக</div><table class=\"qb-match-plain\"><tr><th>நெடுவரிசை 1</th><th>நெடுவரிசை 2</th></tr><tr><td>a. விஜயா புரட்சி</td><td>1. 1929-1930</td></tr><tr><td>b. சௌரி சௌரா</td><td>2. 1918</td></tr><tr><td>c. பர்தோலி சத்தியாகிரகம்</td><td>3. 1923</td></tr><tr><td>d. கைரா சத்தியாகிரகம்</td><td>4. 1922</td></tr></table>","optionsEn":["$a-4, b-3, c-2, d-1$","$a-3, b-4, c-1, d-2$","$a-2, b-4, c-3, d-1$","$a-4, b-2, c-3, d-1$","Answer not known"],"optionsTa":["$a-4, b-3, c-2, d-1$","$a-3, b-4, c-1, d-2$","$a-2, b-4, c-3, d-1$","$a-4, b-2, c-3, d-1$","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"Which one of the following was India's first Satyagraha Movement?","ta":"பின்வருவனவற்றுள் எது இந்தியாவின் முதல் சத்தியாகிரக இயக்கம்?","optionsEn":["Champaran Satyagraha","Dandi March","Vedaranyam Salt Satyagraha","Kheda Satyagraha","Answer not known"],"optionsTa":["சம்பாரண் சத்தியாகிரகம்","தண்டி அணிவகுப்பு","வேதாரண்யம் உப்பு சத்தியாகிரகம்","கேடா சத்தியாகிரகம்","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Who appeared in the court in defence of revolutionary nationalists in the Alipur blast case?","ta":"ஆலிப்பூர் குண்டுவெடிப்பு வழக்கில் புரட்சிகர தேசியவாதிகளுக்கு ஆதரவாக நீதிமன்றத்தில் ஆஜரானவர் யார்?","optionsEn":["Chittaranjan Dass","Bala Gangadhar Tilak","V.O. Chidambaram","Subramaniyam","Answer not known"],"optionsTa":["சித்தரஞ்சன் தாஸ்","பால கங்காதர திலகர்","வி.ஓ. சிதம்பரம்","ஜி. சுப்பிரமணியம்","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Ram Prasad Bismil and Ashfaqulla Khan were arrested and tried in the _________ case.","ta":"ராம் பிரசாத் பிஸ்மில் மற்றும் அஷ்பாகுல்லா கான் ஆகியோர் _________ வழக்கில் கைது செய்யப்பட்டு விசாரிக்கப்பட்டனர்.","optionsEn":["Chittagong Armoury Raid","Kakori Conspiracy","Lahore Conspiracy","Bomb Throwing in the Central Legislative Assembly","Answer not known"],"optionsTa":["சிட்டகொங் ஆயுதக் கிடங்குத் தாக்குதல்","காகோரி சதித்திட்டம்","லாகூர் சதித்திட்டம்","மத்திய சட்டமன்றத்தில் குண்டு வீச்சு","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"Choose the right matches:<br><br>(Organisation) || (Founder)<br>I. Anushilan Samiti || Promotha Mitter<br>II. Dacca Anushilan Samiti || Ajit Singh<br>III. Anjuman-i-Mohibban-i-Watan || Ashfaqulla Khan<br>IV. Hindustan Republican Army || Pulin Das","ta":"சரியான இணைகளைத் தேர்ந்தெடுக்கவும்:<br><br>(அமைப்பு) || (நிறுவனர்)<br>I. அனுசீலன் சமிதி || பிரமோதா மித்ரா<br>II. டாக்கா அனுசீலன் சமிதி || அஜித் சிங்<br>III. அஞ்சுமான்-இ-மொஹிப்பான்-இ-வதன் || அஷ்பாகுல்லா கான்<br>IV. இந்துஸ்தான் குடியரசு இராணுவம் || புலின் தாஸ்","optionsEn":["I only is correct","I and III are correct","II and IV are correct","II and III are correct","Answer not known"],"optionsTa":["I மட்டும் சரி","I மற்றும் III சரி","II மற்றும் IV சரி","II மற்றும் III சரி","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Who exploded bombs on the Central Legislative Assembly in 1929?","ta":"1929 இல் மத்திய சட்டமன்றத்தில் குண்டுகளை வெடிக்கச் செய்தவர்கள் யார்?","optionsEn":["Rajguru and Jai Gopal","Bhagat Singh and Batukesvar Datta","Udham Singh and Bhagat Singh","Sukhdeva and Yatindranath","Answer not known"],"optionsTa":["ராஜ்குரு மற்றும் ஜெய் கோபால்","பகத் சிங் மற்றும் படுகேஷ்வர் தத்தா","உதம் சிங் மற்றும் பகத் சிங்","சுக்தேவ் மற்றும் யதீந்திரநாத்","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"Choose the correct answer: Vanchinathan was one of the members of a radical group called","ta":"சரியான பதிலைத் தேர்ந்தெடுக்கவும்: வாஞ்சிநாதன் என்பவர் _________ என்ற தீவிரவாதக் குழுவின் உறுப்பினர்களில் ஒருவர்","optionsEn":["Anandmath","Dawn Society","Bharata Mata Association","Pacific Coast Hindustan","Answer not known"],"optionsTa":["ஆனந்தமத்","டான் சொசைட்டி","பாரத மாதா அசோசியேஷன்","பசிபிக் கோஸ்ட் ஹிந்துஸ்தான்","விடை தெரியவில்லை"],"answer":2},{"type":"mcq","en":"Which of the following statements is true about Bhagat Singh?<br><br>(I) Michael O'Dwyer was murdered by him.<br>(II) He shot dead John Saunders, the police official responsible for the lathi charge in Lahore.","ta":"பகத் சிங் பற்றிய பின்வரும் கூற்றுகளில் எது சரியானது?<br><br>(I) மைக்கேல் ஓ'ட்வயர் அவரால் கொல்லப்பட்டார்.<br>(II) லாகூரில் லத்தி சார்ஜுக்குப் பொறுப்பான காவல்துறை அதிகாரி ஜான் சாண்டர்ஸை அவர் சுட்டுக் கொன்றார்.","optionsEn":["Only (I) is correct","Only (II) is correct","Both (I) and (II) are correct","None of the above","Answer not known"],"optionsTa":["மட்டும் சரி","(II) மட்டும் சரி","மற்றும் (II) இரண்டும் சரி","மேலே உள்ள எதுவுமில்லை","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"Where was the Hindustan Republican Association reorganized into the Hindustan Socialist Republican Association?","ta":"இந்துஸ்தான் குடியரசு சங்கம் எங்கு இந்துஸ்தான் சோசலிச குடியரசு சங்கமாக மறுசீரமைக்கப்பட்டது?","optionsEn":["Delhi","Bombay","Lahore","Bhopal","Answer not known"],"optionsTa":["டெல்லி","பம்பாய்","லாகூர்","போபால்","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"According to the view of B.C. Pal, ____________ was the Prophet of Indian Cultural Renaissance.","ta":"பி.சி. பாலின் கருத்துப்படி, ____________ இந்திய கலாச்சார மறுமலர்ச்சியின் இறைவாக்கினர் ஆவார்.","optionsEn":["Bankim Chandra","Aurobindo Ghose","Hem Chandra Banerjee","Navin Chandra Sen","Answer not known"],"optionsTa":["பங்கிம் சந்திரா","அரவிந்த கோஷ்","ஹேம் சந்திரா பானர்ஜி","நவின் சந்திரா சென்","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Revolutionary movement mainly focuses on","ta":"புரட்சிகர இயக்கம் முக்கியமாக எதில் கவனம் செலுத்துகிறது?","optionsEn":["Adoption of new models","Adoption of existing model","Reverse the current trends","Adoption of cultural model","Answer not known"],"optionsTa":["புதிய மாதிரிகளைப் பின்பற்றுதல்","தற்போதுள்ள மாதிரியைப் பின்பற்றுதல்","தற்போதைய போக்குகளை மாற்றியமைத்தல்","கலாச்சார மாதிரியைப் பின்பற்றுதல்","விடை தெரியவில்லை"],"answer":0},{"type":"match","en":"<div class=\"qb-match-prompt\">Match the following:</div><table class=\"qb-match-plain\"><tr><th>COLUMN 1</th><th>COLUMN 2</th></tr><tr><td>a. Chittagong Armed Raid</td><td>1. M.N. Roy</td></tr><tr><td>b. Kanpur Conspiracy case</td><td>2. Benjamin Bradley</td></tr><tr><td>c. Lahore Conspiracy case</td><td>3. Kalpana Datta</td></tr><tr><td>d. Meerut Conspiracy case</td><td>4. Bhagat Singh</td></tr></table>","ta":"<div class=\"qb-match-prompt\">பொருத்துக:</div><table class=\"qb-match-plain\"><tr><th>நெடுவரிசை 1</th><th>நெடுவரிசை 2</th></tr><tr><td>a. சிட்டகொங் ஆயுதக் கிடங்குத் தாக்குதல்</td><td>1. எம்.என். ராய்</td></tr><tr><td>b. கான்பூர் சதித்திட்ட வழக்கு</td><td>2. பெஞ்சமின் பிராட்லி</td></tr><tr><td>c. லாகூர் சதித்திட்ட வழக்கு</td><td>3. கல்பனா தத்தா</td></tr><tr><td>d. மீரட் சதித்திட்ட வழக்கு</td><td>4. பகத் சிங்</td></tr></table>","optionsEn":["$a-4, b-3, c-2, d-1$","$a-3, b-1, c-4, d-2$","$a-2, b-4, c-3, d-1$","$a-1, b-2, c-4, d-3$","Answer not known"],"optionsTa":["$a-4, b-3, c-2, d-1$","$a-3, b-1, c-4, d-2$","$a-2, b-4, c-3, d-1$","$a-1, b-2, c-4, d-3$","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"British journalists ridiculed ______________ as the \"Kindergarten stage of Revolution\".","ta":"பிரிட்டிஷ் பத்திரிகையாளர்கள் ______________ ஐ \"புரட்சியின் மழலையர் பள்ளி நிலை\" என்று கேலி செய்தனர்.","optionsEn":["Dandi March","Non-Cooperation Movement","Quit India Movement","Bardoli Satyagraha","Answer not known"],"optionsTa":["தண்டி அணிவகுப்பு","ஒத்துழையாமை இயக்கம்","வெள்ளையனே வெளியேறு இயக்கம்","பர்தோலி சத்தியாகிரகம்","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Who led the Civil Disobedience Movement after Mahatma Gandhi's arrest in 1930?","ta":"1930 இல் மகாத்மா காந்தி கைது செய்யப்பட்ட பிறகு சிவில் ஒத்துழையாமை இயக்கத்தை வழிநடத்தியவர் யார்?","optionsEn":["Jawaharlal Nehru","Abbas Tyabji","Sarojini Naidu","Subash Chandra Bose","Answer not known"],"optionsTa":["ஜவஹர்லால் நேரு","அப்பாஸ் தியாப்ஜி","சரோஜினி நாயுடு","சுபாஷ் சந்திர போஸ்","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"The Dandi March of Gandhi from Sabarmathi Ashram started on","ta":"சபர்மதி ஆசிரமத்திலிருந்து காந்தியின் தண்டி அணிவகுப்பு எப்போது தொடங்கியது?","optionsEn":["12th March 1930","12th March 1931","12th February 1932","12th February 1933","Answer not known"],"optionsTa":["மார்ச் 12, 1930","மார்ச் 12, 1931","பிப்ரவரி 12, 1932","பிப்ரவரி 12, 1933","விடை தெரியவில்லை"],"answer":0},{"type":"assertion","en":"Assertion (A): Gandhiji opposed the 'Communal Award' of Ramsay MacDonald.<br><br>Reason (R): To get Dominion status from the British.","ta":"Assertion (A): காந்திஜி ராம்சே மெக்டொனால்டின் 'வகுப்புவாத விருதை' எதிர்த்தார்.<br><br>Reason (R): பிரிட்டிஷாரிடமிருந்து டொமினியன் அந்தஸ்தைப் பெறுவதற்காக.","optionsEn":["Both (A) and (R) are correct","is wrong but (R) is correct","is correct but (R) is wrong","Both (A) and (R) are correct and (R) is the correct explanation","Answer not known"],"optionsTa":["மற்றும் (R) இரண்டும் சரி","தவறு ஆனால் (R) சரி","சரி ஆனால் (R) தவறு","மற்றும் (R) இரண்டும் சரி மேலும் (R) என்பது சரியான விளக்கம்","விடை தெரியவில்லை"],"answer":2},{"type":"mcq","en":"The Quit India Movement resolution was drafted by","ta":"வெள்ளையனே வெளியேறு இயக்கத் தீர்மானம் யாரால் வரையப்பட்டது?","optionsEn":["Gandhiji","Subash Chandra Bose","C.R. Das","Jawaharlal Nehru","Answer not known"],"optionsTa":["காந்திஜி","சுபாஷ் சந்திர போஸ்","சி.ஆர். தாஸ்","ஜவஹர்லால் நேரு","விடை தெரியவில்லை"],"answer":0}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(txt);
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
