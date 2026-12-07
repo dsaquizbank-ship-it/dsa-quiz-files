@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>UGZ-13 - POND ECOSYSTEM TO FOOD WEB (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+        .qb-match-prompt { font-weight: 700; margin-bottom: 8px; }
+        .qb-match-plain { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 8px 0 14px; font-size: 1rem; }
+        .qb-match-plain th, .qb-match-plain td { border: none; padding: 10px 16px 10px 0; vertical-align: top; text-align: left; background: transparent; }
+        .qb-match-plain td + td, .qb-match-plain th + th { padding-left: 16px; padding-right: 0; }
+        .qb-match-plain th { font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> UGZ-13 - UGTRB ZOOLOGY</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "UGTRB ZOOLOGY",
+        testNo: "UGZ-13",
+        date: "07/12/2026",
+        subject: "UGTRB ZOOLOGY",
+        topic: "POND ECOSYSTEM TO FOOD WEB",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"The solar constant (solar flux) is:","ta":"சூரிய மாறிலி (சூரியப் பாயம்) என்பது:","optionsEn":["2 cals/sq.cm/min","20 cals/sq.cm/min","0.02 cals/sq.cm/min","95 cals/sq.cm/min"],"optionsTa":["2 கலோரி/ச.செ.மீ/நிமிடம்","20 கலோரி/ச.செ.மீ/நிமிடம்","0.02 கலோரி/ச.செ.மீ/நிமிடம்","95 கலோரி/ச.செ.மீ/நிமிடம்"],"answer":0},{"type":"mcq","en":"What percentage of energy is lost by reflection before reaching plants?","ta":"தாவரங்களைச் சென்றடைவதற்கு முன்பு எதிரொளிப்பால் இழக்கப்படும் ஆற்றலின் சதவீதம் என்ன?","optionsEn":["0.02%","2%","95–99%","50%"],"optionsTa":["0.02%","2%","95–99%","50%"],"answer":2},{"type":"mcq","en":"Plants utilize only what percentage of the energy reaching Earth?","ta":"பூமியைச் சென்றடையும் ஆற்றலில் எத்தனை சதவீதத்தைத் தாவரங்கள் பயன்படுத்துகின்றன?","optionsEn":["95%","2%","0.02%","20%"],"optionsTa":["95%","2%","0.02%","20%"],"answer":2},{"type":"mcq","en":"The sugar synthesized in photosynthesis can be converted into:","ta":"ஒளிச்சேர்க்கையில் உருவாக்கப்படும் சர்க்கரை எவ்வாறு மாற்றப்படலாம்?","optionsEn":["Only oxygen","Starch for storage and cellulose with other sugars","Only proteins","Only lipids"],"optionsTa":["ஆக்சிஜன் மட்டுமே","சேமிப்பிற்காகத் தரசமாகவும், பிற சர்க்கரைகளுடன் இணைந்து செல்லுலோஸாகவும்","புரதங்கள் மட்டுமே","கொழுப்புகள் மட்டுமே"],"answer":1},{"type":"mcq","en":"Which sequence correctly represents the pond food chain?","ta":"குளத்தின் உணவுச் சங்கிலியைச் சரியாகக் குறிக்கும் வரிசை எது?","optionsEn":["Large fish $\\rightarrow Small fish \\rightarrow Zooplankton \\rightarrow Phytoplankton$","Bacteria $\\rightarrow Phytoplankton \\rightarrow Small fish \\rightarrow Frog$","Phytoplankton $\\rightarrow Zooplankton \\rightarrow Small fish \\rightarrow Large fish$","Frog $\\rightarrow Small fish \\rightarrow Zooplankton \\rightarrow Phytoplankton$"],"optionsTa":["பெரிய மீன் $\\rightarrow$சிறிய மீன் $\\rightarrow$விலங்கு மிதவை உயிரி $\\rightarrow$தாவர மிதவை உயிரி","பாக்டீரியா $\\rightarrow$தாவர மிதவை உயிரி $\\rightarrow$சிறிய மீன் $\\rightarrow$தவளை","தாவர மிதவை உயிரி $\\rightarrow$விலங்கு மிதவை உயிரி $\\rightarrow$சிறிய மீன் $\\rightarrow$பெரிய மீன்","தவளை $\\rightarrow$சிறிய மீன் $\\rightarrow$விலங்கு மிதவை உயிரி $\\rightarrow$தாவர மிதவை உயிரி"],"answer":2},{"type":"mcq","en":"Which statement about energy in the pond ecosystem is CORRECT?","ta":"குளச் சூழல் மண்டலத்தில் ஆற்றல் பற்றிய பின்வரும் கூற்றுகளில் எது சரியானது?","optionsEn":["Energy is recycled by decomposers","Solar energy is constant at 2 cals/sq.cm/min and is called solar flux","Plants use 95% of incident solar energy","Reflection accounts for only 0.02% of energy loss"],"optionsTa":["ஆற்றல் சிதைப்பாளர்களால் மறுசுழற்சி செய்யப்படுகிறது","சூரிய ஆற்றல் 2 கலோரி/ச.செ.மீ/நிமிடம் என்ற மாறாத அளவில் உள்ளது; இது சூரியப் பாயம் எனப்படுகிறது","படும் சூரிய ஆற்றலில் 95% தாவரங்களால் பயன்படுத்தப்படுகிறது","எதிரொளிப்பு 0.02% ஆற்றல் இழப்பிற்கு மட்டுமே காரணமாகிறது"],"answer":1},{"type":"mcq","en":"When Pg is lesser than R:","ta":"Pg மதிப்பு R-ஐ விடக் குறைவாக இருக்கும்போது:","optionsEn":["Productivity increases","No storage occurs","Productivity decreases","Photosynthesis stops"],"optionsTa":["உற்பத்தித்திறன் அதிகரிக்கிறது","எவ்விதச் சேமிப்பும் ஏற்படுவதில்லை","உற்பத்தித்திறன் குறைகிறது","ஒளிச்சேர்க்கை நின்றுவிடுகிறது"],"answer":2},{"type":"mcq","en":"When Pg is greater than R:","ta":"Pg மதிப்பு R-ஐ விட அதிகமாக இருக்கும்போது:","optionsEn":["Productivity increases","Productivity decreases","No storage occurs","Respiration stops"],"optionsTa":["உற்பத்தித்திறன் அதிகரிக்கிறது","உற்பத்தித்திறன் குறைகிறது","எவ்விதச் சேமிப்பும் ஏற்படுவதில்லை","சுவாசம் நின்றுவிடுகிறது"],"answer":0},{"type":"mcq","en":"Productivity is generally expressed in terms of:","ta":"உற்பத்தித்திறன் பொதுவாக எவ்வாறு குறிப்பிடப்படுகிறது?","optionsEn":["Litres per second","Grams or kilocalories per square metre per day or per year","Calories per minute only","Kilograms per cubic metre"],"optionsTa":["லிட்டர் / வினாடி","கிராம் அல்லது கிலோகலோரி / சதுர மீட்டர் / நாள் அல்லது ஆண்டு","கலோரி / நிமிடம் மட்டுமே","கிலோகிராம் / கன மீட்டர்"],"answer":1},{"type":"mcq","en":"Which of the following is TRUE about primary production?","ta":"முதன்மை உற்பத்தி (Primary production) பற்றிய பின்வரும் கூற்றுகளில் எது உண்மையானது?","optionsEn":["It is the energy stored by consumers","It is the amount of organic material produced per unit area in a given period of time","It equals secondary production","It is always greater than gross production"],"optionsTa":["இது நுகர்வோரால் சேமிக்கப்படும் ஆற்றலாகும்","இது ஒரு குறிப்பிட்ட காலத்தில் ஓரலகு பரப்பளவில் உற்பத்தி செய்யப்படும் கரிமப் பொருளின் அளவாகும்","இது இரண்டாம் நிலை உற்பத்திக்குச் சமமானது","இது எப்போதும் மொத்த உற்பத்தியை விட அதிகமாக இருக்கும்"],"answer":1},{"type":"mcq","en":"Some amount of sugar is oxidized during respiration and the energy released is used to:","ta":"சுவாசத்தின்போது சிறிதளவு சர்க்கரை ஆக்சிஜனேற்றம் அடைந்து வெளியிடப்படும் ஆற்றல் எதற்குப் பயன்படுகிறது?","optionsEn":["Produce light","Do various functions","Form faeces","Increase reflection"],"optionsTa":["ஒளியை உருவாக்க","பல்வேறு செயல்களைச் செய்ய","கழிவுகளை உருவாக்க","எதிரொளிப்பை அதிகரிக்க"],"answer":1},{"type":"mcq","en":"Which equation correctly shows the relationship $Pg = Pn + R?$","ta":"$Pg = Pn + R$என்ற தொடர்பைச் சரியாகக் காட்டும் சமன்பாடு எது?","optionsEn":["Gross primary production = Net primary production + Respiration","Net primary production = Gross primary production + Respiration","Respiration = Gross primary production + Net primary production","Gross primary production = Respiration − Net primary production"],"optionsTa":["மொத்த முதன்மை உற்பத்தி = நிகர முதன்மை உற்பத்தி + சுவாசம்","நிகர முதன்மை உற்பத்தி = மொத்த முதன்மை உற்பத்தி + சுவாசம்","சுவாசம் = மொத்த முதன்மை உற்பத்தி + நிகர முதன்மை உற்பத்தி","மொத்த முதன்மை உற்பத்தி = சுவாசம் − நிகர முதன்மை உற்பத்தி"],"answer":0},{"type":"mcq","en":"Herbivorous animals form which trophic level?","ta":"தாவர உண்ணி விலங்குகள் எந்த ஊட்ட நிலையை (Trophic level) உருவாக்குகின்றன?","optionsEn":["First","Second","Third","Fourth"],"optionsTa":["முதல்","இரண்டாம்","மூன்றாம்","நான்காம்"],"answer":1},{"type":"mcq","en":"Carnivores form which trophic level in a food chain?","ta":"ஒரு உணவுச் சங்கிலியில் ஊன் உண்ணிகள் எந்த ஊட்ட நிலையை உருவாக்குகின்றன?","optionsEn":["First","Second","Third","Fifth"],"optionsTa":["முதல்","இரண்டாம்","மூன்றாம்","ஐந்தாம்"],"answer":2},{"type":"mcq","en":"The number of trophic levels in a food chain is always restricted to:","ta":"ஒரு உணவுச் சங்கிலியில் உள்ள ஊட்ட நிலைகளின் எண்ணிக்கை எப்போதும் எதற்குள் கட்டுப்படுத்தப்பட்டுள்ளது?","optionsEn":["2 or 3","4 or 5","6 or 7","10 or more"],"optionsTa":["2 அல்லது 3","4 அல்லது 5","6 அல்லது 7","10 அல்லது அதற்கு மேல்"],"answer":1},{"type":"mcq","en":"The food chains are of how many types?","ta":"உணவுச் சங்கிலிகள் எத்தனை வகைப்படும்?","optionsEn":["One","Two","Three","Four"],"optionsTa":["ஒன்று","இரண்டு","மூன்று","நான்கு"],"answer":1},{"type":"mcq","en":"Which of the following is a forest food chain?","ta":"பின்வருவனவற்றுள் எது ஒரு காட்டு உணவுச் சங்கிலி?","optionsEn":["Plants $\\rightarrow Mouse \\rightarrow Snake \\rightarrow Hawk$","Phytoplankton $\\rightarrow Zooplankton \\rightarrow Fish \\rightarrow Snake$","Plants $\\rightarrow Goat \\rightarrow Man \\rightarrow Lion$","Algae $\\rightarrow Daphnia \\rightarrow Fish \\rightarrow Snake$"],"optionsTa":["தாவரங்கள் $\\rightarrow$எலி $\\rightarrow$பாம்பு $\\rightarrow$பருந்து","தாவர மிதவை உயிரி $\\rightarrow$விலங்கு மிதவை உயிரி $\\rightarrow$மீன் $\\rightarrow$பாம்பு","தாவரங்கள் $\\rightarrow$ஆடு $\\rightarrow$மனிதன் $\\rightarrow$சிங்கம்","ஆல்கா $\\rightarrow$டாப்னியா $\\rightarrow$மீன் $\\rightarrow$பாம்பு"],"answer":2},{"type":"mcq","en":"In the detritus food chain shown in the pond, dead bodies are broken down by:","ta":"குளத்தில் காட்டப்பட்டுள்ள சிதைப்பொருள் உணவுச் சங்கிலியில் (Detritus food chain), இறந்த உடல்கள் எவற்றால் சிதைக்கப்படுகின்றன?","optionsEn":["Phytoplankton","Decomposers","Fishes","Snakes"],"optionsTa":["தாவர மிதவை உயிரிகள்","சிதைப்பாளர்கள்","மீன்கள்","பாம்புகள்"],"answer":1},{"type":"mcq","en":"In the pond detritus pathway, decomposers release organic and inorganic salts which are used by:","ta":"குளத்தின் சிதைப்பொருள் பாதையில், சிதைப்பாளர்கள் வெளியிடும் கரிம மற்றும் கனிம உப்புகளைப் பயன்படுத்துபவை எவை?","optionsEn":["Snakes","Fishes","Phytoplankton","Zooplankton"],"optionsTa":["பாம்புகள்","மீன்கள்","தாவர மிதவை உயிரிகள்","விலங்கு மிதவை உயிரிகள்"],"answer":2},{"type":"mcq","en":"Which statement about trophic levels is CORRECT?","ta":"ஊட்ட நிலைகள் பற்றிய பின்வரும் கூற்றுகளில் எது சரியானது?","optionsEn":["Green plants form the third trophic level","Herbivores form the first trophic level","The number of trophic levels is always restricted to 4 or 5","Carnivores form the second trophic level"],"optionsTa":["பசுந்தாவரங்கள் மூன்றாம் ஊட்ட நிலையை உருவாக்குகின்றன","தாவர உண்ணிகள் முதல் ஊட்ட நிலையை உருவாக்குகின்றன","ஊட்ட நிலைகளின் எண்ணிக்கை எப்போதும் 4 அல்லது 5 ஆகக் கட்டுப்படுத்தப்பட்டுள்ளது","ஊன் உண்ணிகள் இரண்டாம் ஊட்ட நிலையை உருவாக்குகின்றன"],"answer":2},{"type":"mcq","en":"Because energy flow is unidirectional, energy in an ecosystem can be used:","ta":"ஆற்றல் ஓட்டம் ஒருதிசை நோக்கியதாக இருப்பதால், ஒரு சூழல் மண்டலத்தில் ஆற்றலை எத்தனை முறை பயன்படுத்த முடியும்?","optionsEn":["Repeatedly","Only once","Twice","Indefinitely"],"optionsTa":["மீண்டும் மீண்டும்","ஒரே ஒரு முறை மட்டுமே","இரு முறை","வரம்பின்றி"],"answer":1},{"type":"mcq","en":"An ecological pyramid is a graphical representation of:","ta":"சூழலியல் பிரமிடு என்பது எதன் வரைபட விளக்கமாகும்?","optionsEn":["Number, biomass and energy of organisms of successive trophic levels","Only the number of species","Only the energy lost by reflection","Only the water content of a pond"],"optionsTa":["தொடர்ச்சியான ஊட்ட நிலைகளில் உள்ள உயிரினங்களின் எண்ணிக்கை, உயிரித் திரள் மற்றும் ஆற்றல்","சிற்றினங்களின் எண்ணிக்கை மட்டுமே","எதிரொளிப்பால் இழக்கப்படும் ஆற்றல் மட்டுமே","குளத்தின் நீரின் அளவு மட்டுமே"],"answer":0},{"type":"mcq","en":"A trophic level in a food chain explains:","ta":"ஒரு உணவுச் சங்கிலியில் உள்ள ஊட்ட நிலை எதை விளக்குகிறது?","optionsEn":["The direction of water flow","The position of each organism in the food chain","The rate of decomposition","The solar constant"],"optionsTa":["நீர் ஓட்டத்தின் திசை","உணவுச் சங்கிலியில் ஒவ்வொரு உயிரினத்தின் நிலை","சிதைவடையும் வீதம்","சூரிய மாறிலி"],"answer":1},{"type":"mcq","en":"In an ecological pyramid, the number, biomass and energy of organisms gradually:","ta":"ஒரு சூழலியல் பிரமிடில், உயிரினங்களின் எண்ணிக்கை, உயிரித் திரள் மற்றும் ஆற்றல் படிப்படியாக எவ்வாறு மாறுகின்றன?","optionsEn":["Increase from producer to consumer level","Decrease from producer level to consumer level","Remain constant at all levels","Increase only at the tertiary level"],"optionsTa":["உற்பத்தியாளர் நிலையிலிருந்து நுகர்வோர் நிலைக்கு அதிகரிக்கின்றன","உற்பத்தியாளர் நிலையிலிருந்து நுகர்வோர் நிலைக்குக் குறைகின்றன","அனைத்து நிலைகளிலும் மாறாமல் இருக்கின்றன","மூன்றாம் நிலை நுகர்வோர் நிலையில் மட்டுமே அதிகரிக்கின்றன"],"answer":1},{"type":"mcq","en":"Identify the INCORRECT statement regarding primary productivity.","ta":"முதன்மை உற்பத்தித்திறன் தொடர்பான தவறான கூற்றைக் கண்டறிக.","optionsEn":["It depends on light, temperature, and nutrient availability","It is expressed in units of mass or energy per unit area per unit time","It is the rate of organic matter production by consumers","It is the base for all secondary productivity"],"optionsTa":["இது ஒளி, வெப்பநிலை மற்றும் ஊட்டச்சத்து கிடைக்கும் தன்மையைப் பொறுத்தது","இது ஓரலகு பரப்பளவு மற்றும் ஓரலகு நேரத்திற்கு நிறை அல்லது ஆற்றல் அலகுகளில் வெளிப்படுத்தப்படுகிறது","இது நுகர்வோரால் கரிமப் பொருள் உற்பத்தி செய்யப்படும் வீதமாகும்","இது அனைத்து இரண்டாம் நிலை உற்பத்தித்திறனுக்கும் அடிப்படையாகும்"],"answer":2},{"type":"mcq","en":"The unit for expressing primary productivity is typically:","ta":"முதன்மை உற்பத்தித்திறனைக் குறிக்கப் பொதுவாகப் பயன்படுத்தப்படும் அலகு:","optionsEn":["$g/m²$","$kcal/m²$","g·m⁻²·yr⁻¹ or kcal·m⁻²·yr⁻¹","Joules"],"optionsTa":["$g/m²$","$kcal/m²$","g·m⁻²·yr⁻¹ அல்லது kcal·m⁻²·yr⁻¹","ஜூல் (Joules)"],"answer":2},{"type":"mcq","en":"In an aquatic ecosystem, the greatest biomass of autotrophs is contributed by:","ta":"நீர்வாழ் சூழல் மண்டலத்தில், தற்சார்பு ஊட்ட உயிரிகளின் அதிகபட்ச உயிரித் திரளுக்குப் பங்களிப்பது எது?","optionsEn":["Macrophytes (large rooted plants)","Phytoplankton","Zooplankton","Benthic algae"],"optionsTa":["பெரிய வேரூன்றிய தாவரங்கள் (Macrophytes)","தாவர மிதவை உயிரிகள் (Phytoplankton)","விலங்கு மிதவை உயிரிகள் (Zooplankton)","அடிப்பகுதி பாசிகள் (Benthic algae)"],"answer":1},{"type":"mcq","en":"If the GPP of an ecosystem is 1000 $kcal/m²/yr$ and respiration loss is 400 $kcal/m²/yr,$ what is the NPP?","ta":"ஒரு சூழல் மண்டலத்தின் மொத்த முதன்மை உற்பத்தி (GPP) 1000 $kcal/m²/yr$மற்றும் சுவாச இழப்பு 400 $kcal/m²/yr$எனில், நிகர முதன்மை உற்பத்தி (NPP) என்ன?","optionsEn":["1400 $kcal/m²/yr$","400 $kcal/m²/yr$","600 $kcal/m²/yr$","1000 $kcal/m²/yr$"],"optionsTa":["1400 $kcal/m²/yr$","400 $kcal/m²/yr$","600 $kcal/m²/yr$","1000 $kcal/m²/yr$"],"answer":2},{"type":"mcq","en":"Net Primary Productivity (NPP) is available for utilization by:","ta":"நிகர முதன்மை உற்பத்தித்திறன் (NPP) எவற்றின் பயன்பாட்டிற்குக் கிடைக்கிறது?","optionsEn":["Only herbivores","Only decomposers","Herbivores and decomposers","Only carnivores"],"optionsTa":["தாவர உண்ணிகள் மட்டும்","சிதைப்பாளர்கள் மட்டும்","தாவர உண்ணிகள் மற்றும் சிதைப்பாளர்கள்","ஊன் உண்ணிகள் மட்டும்"],"answer":2},{"type":"mcq","en":"The most stable ecosystem is considered to be:","ta":"மிகவும் நிலையான சூழல் மண்டலமாகக் கருதப்படுவது எது?","optionsEn":["Grassland","Desert","Forest","Ocean"],"optionsTa":["புல்வெளி","பாலைவனம்","காடு","பெருங்கடல்"],"answer":3},{"type":"mcq","en":"If decomposers were to become extinct, which group would be most severely affected initially?","ta":"சிதைப்பாளர்கள் அழிந்துவிட்டால், தொடக்கத்தில் எந்தக் குழு கடுமையாகப் பாதிக்கப்படும்?","optionsEn":["Carnivores","Herbivores","Producers","Top consumers"],"optionsTa":["ஊன் உண்ணிகள்","தாவர உண்ணிகள்","உற்பத்தியாளர்கள்","உயர் நிலை நுகர்வோர்"],"answer":2},{"type":"mcq","en":"The flow of energy in an ecosystem is:","ta":"ஒரு சூழல் மண்டலத்தில் ஆற்றலின் ஓட்டம் எவ்வாறு இருக்கும்?","optionsEn":["Unidirectional","Bidirectional","Cyclic","Random"],"optionsTa":["ஒருதிசை நோக்கியது","இருதிசை நோக்கியது","சுழற்சியானது","ஒழுங்கற்றது"],"answer":0},{"type":"mcq","en":"The pioneers in establishing a new ecosystem on bare rock are:","ta":"வெறும் பாறையில் ஒரு புதிய சூழல் மண்டலத்தை உருவாக்குவதில் முன்னோடிகளாகத் திகழ்பவை எவை?","optionsEn":["Lichens","Phytoplankton","Mosses","Grasses"],"optionsTa":["லைக்கன்கள்","தாவர மிதவை உயிரிகள்","மாஸ்கள் (Mosses)","புற்கள்"],"answer":0},{"type":"mcq","en":"Which of the following statements about Gross Primary Productivity (GPP) is TRUE?","ta":"மொத்த முதன்மை உற்பத்தித்திறன் (GPP) பற்றிய பின்வரும் கூற்றுகளில் எது உண்மையானது?","optionsEn":["$GPP = NPP +$ Respiration","GPP = NPP – Respiration","GPP is the energy available to herbivores","GPP is always less than NPP"],"optionsTa":["$GPP = NPP +$சுவாசம்","GPP = NPP – சுவாசம்","GPP என்பது தாவர உண்ணிகளுக்குக் கிடைக்கும் ஆற்றலாகும்","GPP எப்போதும் NPP-ஐ விடக் குறைவாக இருக்கும்"],"answer":0},{"type":"mcq","en":"In a forest ecosystem, the pyramid of numbers is:","ta":"ஒரு காட்டுச் சூழல் மண்டலத்தில், எண்ணிக்கை பிரமிடு எவ்வாறு இருக்கும்?","optionsEn":["Always inverted","Always upright","Spindle-shaped (narrow at base, wider in middle)","Not applicable"],"optionsTa":["எப்போதும் தலைகீழானது","எப்போதும் நேருள்ளது","கதிர் வடிவம் கொண்டது (அடிப்பகுதியில் குறுகியும் நடுப்பகுதியில் அகன்றும் இருக்கும்)","பொருந்தாது"],"answer":2},{"type":"mcq","en":"The amount of energy transferred from one trophic level to the next is generally:","ta":"ஒரு ஊட்ட நிலையிலிருந்து அடுத்த ஊட்ட நிலைக்குக் கடத்தப்படும் ஆற்றலின் அளவு பொதுவாக எவ்வளவு?","optionsEn":["1.5%","10%","50%","90%"],"optionsTa":["1.5%","10%","50%","90%"],"answer":1},{"type":"mcq","en":"Which of the following ecosystems has the highest primary productivity per unit area?","ta":"பின்வரும் சூழல் மண்டலங்களில் ஓரலகு பரப்பளவில் மிக அதிக முதன்மை உற்பத்தித்திறனைக் கொண்டது எது?","optionsEn":["Open Ocean","Tropical Rainforest","Desert","Tundra"],"optionsTa":["திறந்த பெருங்கடல்","வெப்பமண்டல மழைக்காடு","பாலைவனம்","தூந்திரப் பிரதேசம்"],"answer":1},{"type":"mcq","en":"In a grazing food chain, if the primary producers have 100,000 kJ of energy, the tertiary consumers will approximately have:","ta":"மேய்ச்சல் உணவுச் சங்கிலியில், முதன்மை உற்பத்தியாளர்களிடம் 100,000 kJ ஆற்றல் இருந்தால், மூன்றாம் நிலை நுகர்வோரிடம் தோராயமாக எவ்வளவு ஆற்றல் இருக்கும்?","optionsEn":["10,000 kJ","1,000 kJ","100 kJ","10 kJ"],"optionsTa":["10,000 kJ","1,000 kJ","100 kJ","10 kJ"],"answer":2},{"type":"mcq","en":"The term \"Ecosystem\" was coined by:","ta":"\"சூழல் மண்டலம்\" (Ecosystem) என்ற சொல்லை உருவாக்கியவர் யார்?","optionsEn":["Odum","Tansley","Lindeman","Elton"],"optionsTa":["ஓடம் (Odum)","டான்ஸ்லி (Tansley)","லிண்டெமன் (Lindeman)","எல்டன் (Elton)"],"answer":1},{"type":"mcq","en":"Which statement about secondary productivity is FALSE?","ta":"இரண்டாம் நிலை உற்பத்தித்திறன் பற்றிய பின்வரும் கூற்றுகளில் எது தவறானது?","optionsEn":["It is the rate of new organic matter formation by consumers","It depends on the efficiency of assimilation and respiration of consumers","It is always higher than the primary productivity of the same area","It includes the biomass produced by herbivores and carnivores"],"optionsTa":["இது நுகர்வோரால் புதிய கரிமப் பொருள் உருவாகும் வீதமாகும்","இது நுகர்வோரின் ஒருங்கிணைப்பு மற்றும் சுவாசத் திறனைப் பொறுத்தது","இது அதே பகுதியின் முதன்மை உற்பத்தித்திறனை விட எப்போதும் அதிகமாக இருக்கும்","இது தாவர உண்ணிகள் மற்றும் ஊன் உண்ணிகளால் உருவாக்கப்படும் உயிரித் திரளை உள்ளடக்கியது"],"answer":2},{"type":"mcq","en":"Which of the following is an accurate representation of a grazing food chain in a grassland ecosystem as per the text?","ta":"பாடநூலின்படி, புல்வெளிச் சூழல் மண்டலத்தில் உள்ள மேய்ச்சல் உணவுச் சங்கிலியைத் துல்லியமாகக் குறிப்பது எது?","optionsEn":["Grass $\\rightarrow Grasshopper \\rightarrow Lizard \\rightarrow Hawk$","Grass $\\rightarrow Fungi \\rightarrow Bacteria \\rightarrow Hawk$","Phytoplankton $\\rightarrow Zooplankton \\rightarrow Fish \\rightarrow Snake$","Plants $\\rightarrow Goat \\rightarrow Man \\rightarrow Lion$"],"optionsTa":["புல் $\\rightarrow$வெட்டுக்கிளி $\\rightarrow$பல்லி $\\rightarrow$பருந்து","புல் $\\rightarrow$பூஞ்சை $\\rightarrow$பாக்டீரியா $\\rightarrow$பருந்து","தாவர மிதவை உயிரி $\\rightarrow$விலங்கு மிதவை உயிரி $\\rightarrow$மீன் $\\rightarrow$பாம்பு","தாவரங்கள் $\\rightarrow$ஆடு $\\rightarrow$மனிதன் $\\rightarrow$சிங்கம்"],"answer":0},{"type":"mcq","en":"The grazing food chain fundamentally depends on organisms that:","ta":"மேய்ச்சல் உணவுச் சங்கிலி அடிப்படையில் எந்த உயிரினங்களைச் சார்ந்துள்ளது?","optionsEn":["Decompose dead organic matter","Capture energy from solar radiation (autotrophs)","Consume primary carnivores","Act as parasites on herbivores"],"optionsTa":["இறந்த கரிமப் பொருள்களைச் சிதைப்பவை","சூரியக் கதிர்வீச்சிலிருந்து ஆற்றலைப் பெறும் உயிரினங்கள் (தற்சார்பு ஊட்ட உயிரிகள்)","முதன்மை ஊன் உண்ணிகளை உட்கொள்பவை","தாவர உண்ணிகளில் ஒட்டுண்ணிகளாகச் செயல்படுபவை"],"answer":1},{"type":"mcq","en":"The grazing food chain is further divided into which two specific types?","ta":"மேய்ச்சல் உணவுச் சங்கிலி மேலும் எந்த இரண்டு குறிப்பிட்ட வகைகளாகப் பிரிக்கப்பட்டுள்ளது?","optionsEn":["Aquatic and Terrestrial food chains","Predator and Parasitic food chains","Detritus and Grazing food chains","Primary and Secondary food chains"],"optionsTa":["நீர்வாழ் மற்றும் நிலவாழ் உணவுச் சங்கிலிகள்","கொன்றுண்ணி மற்றும் ஒட்டுண்ணி உணவுச் சங்கிலிகள்","சிதைப்பொருள் மற்றும் மேய்ச்சல் உணவுச் சங்கிலிகள்","முதன்மை மற்றும் இரண்டாம் நிலை உணவுச் சங்கிலிகள்"],"answer":1},{"type":"mcq","en":"In a predator food chain, the animal that is eaten is termed the ______, and the animal that eats it is termed the ______.","ta":"கொன்றுண்ணி உணவுச் சங்கிலியில், உண்ணப்படும் விலங்கு ______ எனவும், அதனை உண்ணும் விலங்கு ______ எனவும் அழைக்கப்படுகிறது.","optionsEn":["Predator; Prey","Prey; Predator","Host; Parasite","Consumer; Producer"],"optionsTa":["கொன்றுண்ணி; இரை","இரை; கொன்றுண்ணி","ஓம்புயிரி; ஒட்டுண்ணி","நுகர்வோர்; உற்பத்தியாளர்"],"answer":1},{"type":"mcq","en":"In the grassland food chain \"Grass $\\rightarrow Mouse \\rightarrow Snake \\rightarrow Hawk\",$ the Snake acts as a:","ta":"\"புல் $\\rightarrow$எலி $\\rightarrow$பாம்பு $\\rightarrow$பருந்து\" என்ற புல்வெளி உணவுச் சங்கிலியில், பாம்பு எவ்வாறு செயல்படுகிறது?","optionsEn":["Primary Producer","Primary Consumer","Primary Carnivore","Decomposer"],"optionsTa":["முதன்மை உற்பத்தியாளர்","முதன்மை நுகர்வோர்","முதன்மை ஊன் உண்ணி","சிதைப்பாளர்"],"answer":2},{"type":"mcq","en":"The text explicitly states that the biotic factors of the ecosystem are linked together by:","ta":"சூழல் மண்டலத்தின் உயிரியல் காரணிகள் எதன் மூலம் ஒன்றோடொன்று இணைக்கப்பட்டுள்ளன எனப் பாடநூல் தெளிவாகக் குறிப்பிடுகிறது?","optionsEn":["Space","Food","Water","Symbiosis"],"optionsTa":["இடம்","உணவு","நீர்","கூட்டுயிர் வாழ்க்கை"],"answer":1},{"type":"mcq","en":"If we consider the forest food chain (Plants $\\rightarrow Goat \\rightarrow Man \\rightarrow Lion)$, which organism occupies the highest trophic level?","ta":"காட்டு உணவுச் சங்கிலியைக் (தாவரங்கள் $\\rightarrow$ஆடு $\\rightarrow$மனிதன் $\\rightarrow$சிங்கம்) கருத்தில் கொண்டால், மிக உயர்ந்த ஊட்ட நிலையை வகிக்கும் உயிரினம் எது?","optionsEn":["Plants","Goat","Man","Lion"],"optionsTa":["தாவரங்கள்","ஆடு","மனிதன்","சிங்கம்"],"answer":3},{"type":"mcq","en":"Which of the following is NOT a grazing food chain?","ta":"பின்வருவனவற்றுள் எது ஒரு மேய்ச்சல் உணவுச் சங்கிலி அல்ல?","optionsEn":["Grass $\\rightarrow Grasshopper \\rightarrow Lizard \\rightarrow Hawk$","Grass $\\rightarrow Mouse \\rightarrow Snake \\rightarrow Hawk$","Phytoplankton $\\rightarrow Zooplankton \\rightarrow Fish \\rightarrow Snake$","Dead leaves $\\rightarrow Bacteria \\rightarrow Fungi$"],"optionsTa":["புல் $\\rightarrow$வெட்டுக்கிளி $\\rightarrow$பல்லி $\\rightarrow$பருந்து","புல் $\\rightarrow$எலி $\\rightarrow$பாம்பு $\\rightarrow$பருந்து","தாவர மிதவை உயிரி $\\rightarrow$விலங்கு மிதவை உயிரி $\\rightarrow$மீன் $\\rightarrow$பாம்பு","இறந்த இலைகள் $\\rightarrow$பாக்டீரியா $\\rightarrow$பூஞ்சை"],"answer":3},{"type":"mcq","en":"The approximate amount of nitrate formed by electrochemical fixation is:","ta":"மின்னிரசாயன நிலைநிறுத்தத்தால் உருவாக்கப்படும் நைட்ரேட்டின் தோராயமான அளவு:","optionsEn":["140 to 700 $mg/m²/year$","35 $mg/m²/year$","20,000 $mg/m²/year$","79 $mg/m²/year$"],"optionsTa":["140 முதல் 700 $mg/m²/$ஆண்டு","35 $mg/m²/$ஆண்டு","20,000 $mg/m²/$ஆண்டு","79 $mg/m²/$ஆண்டு"],"answer":1},{"type":"mcq","en":"Which of the following is NOT an example of an N₂-fixing organism mentioned in the text?","ta":"பாடநூலில் குறிப்பிடப்பட்டுள்ள N₂ நிலைநிறுத்த உயிரினங்களுக்கான எடுத்துக்காட்டுகளில் எது பொருந்தாது?","optionsEn":["Rhizobium","Azotobacter","Pseudomonas","Anabaena"],"optionsTa":["ரைசோபியம் (Rhizobium)","அசோடோபாக்டர் (Azotobacter)","சூடோமோனாஸ் (Pseudomonas)","அனபீனா (Anabaena)"],"answer":2}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(txt);
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
