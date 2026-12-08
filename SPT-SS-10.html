@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>SPT-SS-10 - 7TH TERM 3 HISTORY AND ECONOMICS (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: normal; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: normal !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> SPT-SS-10 - SOCIAL SCIENCE</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "SOCIAL SCIENCE",
+        testNo: "SPT-SS-10",
+        date: "08/12/2026",
+        subject: "SOCIAL SCIENCE",
+        topic: "7TH TERM 3 HISTORY AND ECONOMICS",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [
+  {
+    "type": "mcq",
+    "en": "Which Azhwar is said to have found Andal as a baby in the tulsi garden at Srivilliputhur temple and adopted her?",
+    "ta": "ஸ்ரீவில்லிபுத்தூர் கோயில் துளசித் தோட்டத்தில் ஆண்டாளைக் குழந்தையாகக் கண்டெடுத்துத் தத்தெடுத்து வளர்த்த ஆழ்வார் யார்?",
+    "optionsEn": [
+      "Nammazhwar",
+      "Periyazhwar",
+      "Thirumangai Azhwar",
+      "Kulasekara Azhwar"
+    ],
+    "optionsTa": [
+      "நம்மாழ்வார்",
+      "பெரியாழ்வார்",
+      "திருமங்கையாழ்வார்",
+      "குலசேகராழ்வார்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Who collected the 4,000 poems of Nammazhwar in the form of the Divya Prabandham?",
+    "ta": "நம்மாழ்வாரின் 4,000 பாடல்களைத் திவ்ய பிரபந்தமாகத் தொகுத்தவர் யார்?",
+    "optionsEn": [
+      "Nambi Andar Nambi",
+      "Sekkizhar",
+      "Nathamuni",
+      "Ramanuja"
+    ],
+    "optionsTa": [
+      "நம்பியாண்டார் நம்பி",
+      "சேக்கிழார்",
+      "நாதமுனி",
+      "இராமானுஜர்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "The 12th book of the Tirumurai, the basic Tamil Saivite sacred canon, is:",
+    "ta": "தமிழ்ச் சைவத்தின் அடிப்படைத் திருநூலான திருமுறையின் 12ஆம் திருமுறை எது?",
+    "optionsEn": [
+      "Periyapuranam",
+      "Tiruvaimozhi",
+      "Thiruppavai",
+      "Nachiyar Thirumozhi"
+    ],
+    "optionsTa": [
+      "பெரியபுராணம்",
+      "திருவாய்மொழி",
+      "திருப்பாவை",
+      "நாச்சியார் திருமொழி"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which one of the following is NOT among the five distinctive things of the Khalsa members?",
+    "ta": "கல்சா அமைப்பினரின் ஐந்து தனித்துவமான அடையாளங்களில் (Five Ks) இடம்பெறாதது எது?",
+    "optionsEn": [
+      "Kartal",
+      "Kesh",
+      "Kirpan",
+      "Kada"
+    ],
+    "optionsTa": [
+      "கர்தால் (Kartal)",
+      "கேஷ் (Kesh)",
+      "கிருபான் (Kirpan)",
+      "கடா (Kada)"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Moinuddin Chishti, who made the Chisti order popular in India, died in Ajmer in the year:",
+    "ta": "இந்தியாவில் சிஷ்டி பிரிவைப் பிரபலப்படுத்திய மொய்னுதீன் சிஷ்டி ஆஜ்மீரில் காலமான ஆண்டு:",
+    "optionsEn": [
+      "1206",
+      "1236",
+      "1325",
+      "1469"
+    ],
+    "optionsTa": [
+      "1206",
+      "1236",
+      "1325",
+      "1469"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The Shore Temple at Mahabalipuram was built by the Pallava king:",
+    "ta": "மாமல்லபுரக் கடற்கரைக் கோயிலைக் கட்டிய பல்லவ மன்னன்:",
+    "optionsEn": [
+      "Mahendravarman",
+      "Nandivarman II",
+      "Rajaraja II",
+      "Narasimhavarman II"
+    ],
+    "optionsTa": [
+      "மகேந்திரவர்மன்",
+      "இரண்டாம் நந்திவர்மன்",
+      "இரண்டாம் இராஜராஜன்",
+      "இரண்டாம் நரசிம்மவர்மன்"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "The epoch of temple architecture in Tamil Nadu from A.D. 1100 to 1350 is called the:",
+    "ta": "பொ.ஆ. 1100 முதல் 1350 வரையிலான தமிழ்நாட்டுக் கோயில் கட்டிடக் கலைக் காலம் எவ்வாறு அழைக்கப்படுகிறது?",
+    "optionsEn": [
+      "Pallava Epoch",
+      "Early Chola Epoch",
+      "Later Chola Epoch",
+      "Vijayanagara/Nayak Epoch"
+    ],
+    "optionsTa": [
+      "பல்லவர் காலம்",
+      "முற்காலச் சோழர் காலம்",
+      "பிற்காலச் சோழர் காலம்",
+      "விஜயநகர / நாயக்கர் காலம்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Sittanavasal, famous for its early Pandya paintings, is located at what distance from Pudukkottai?",
+    "ta": "முற்காலப் பாண்டியர் ஓவியங்களுக்குப் புகழ்பெற்ற சித்தன்னவாசல் புதுக்கோட்டையிலிருந்து எவ்வளவு தொலைவில் அமைந்துள்ளது?",
+    "optionsEn": [
+      "15 kilometres",
+      "5 kilometres",
+      "25 kilometres",
+      "50 kilometres"
+    ],
+    "optionsTa": [
+      "15 கிலோமீட்டர்",
+      "5 கிலோமீட்டர்",
+      "25 கிலோமீட்டர்",
+      "50 கிலோமீட்டர்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "The 216-feet-high vimana of the Thanjavur Big Temple, owing to its massive height, is called:",
+    "ta": "தஞ்சாவூர் பெரிய கோயிலின் 216 அடி உயர விமானம், அதன் பிரம்மாண்ட உயரத்தின் காரணமாக எவ்வாறு அழைக்கப்படுகிறது?",
+    "optionsEn": [
+      "Dakshina Kailasa",
+      "Dakshina Kashi",
+      "Dakshina Dwaraka",
+      "Dakshina Meru"
+    ],
+    "optionsTa": [
+      "தட்சிண கைலாசம்",
+      "தட்சிண காசி",
+      "தட்சிண துவாரகை",
+      "தட்சிண மேரு"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "The second Jain council, which was successful in resolving the differences over the canon, was held in the 5th century A.D. at:",
+    "ta": "சமண நூல்கள் குறித்த கருத்து வேறுபாடுகளை வெற்றிகரமாகத் தீர்த்த இரண்டாவது சமண மாநாடு பொ.ஆ. 5ஆம் நூற்றாண்டில் எங்கு நடைபெற்றது?",
+    "optionsEn": [
+      "Pataliputra",
+      "Mathura",
+      "Vallabhi",
+      "Kanchipuram"
+    ],
+    "optionsTa": [
+      "பாடலிபுத்திரம்",
+      "மதுரா",
+      "வல்லபி",
+      "காஞ்சிபுரம்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which Jain text is ascribed to Bhadrabahu, who migrated to Mysore along with Chandragupta Maurya?",
+    "ta": "சந்திரகுப்த மௌரியருடன் மைசூருக்குப் புலம்பெயர்ந்த பத்ரபாகுவுடன் தொடர்புடைய சமண நூல் எது?",
+    "optionsEn": [
+      "Kalpa Sutra",
+      "Jivaka Chintamani",
+      "Naladiyar",
+      "Milindapanha"
+    ],
+    "optionsTa": [
+      "கல்பசூத்திரம்",
+      "சீவக சிந்தாமணி",
+      "நாலடியார்",
+      "மிலிந்தபன்ஹா"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Jivaka Chintamani, a Tamil epic poem composed in the tradition of Sangam literature, was written by:",
+    "ta": "சங்க இலக்கிய மரபில் இயற்றப்பட்ட தமிழ் பெருங்காப்பியமான சீவக சிந்தாமணியை இயற்றியவர் யார்?",
+    "optionsEn": [
+      "Tiruvalluvar",
+      "Tiruthakkathevar",
+      "Sattanar",
+      "Sekkizhar"
+    ],
+    "optionsTa": [
+      "திருவள்ளுவர்",
+      "திருத்தக்கத்தேவர்",
+      "சாத்தனார்",
+      "சேக்கிழார்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The Chudamani Vihara of Nagapattinam was constructed by the Srivijaya king with the patronage of:",
+    "ta": "நாகப்பட்டினத்தின் சூடாமணி விகாரம் ஸ்ரீவிஜய மன்னரால் யாருடைய ஆதரவில் கட்டப்பட்டது?",
+    "optionsEn": [
+      "Rajendra Chola",
+      "Narasimhavarman II",
+      "Parantaka Nedunjadaiyan",
+      "Rajaraja Chola"
+    ],
+    "optionsTa": [
+      "இராஜேந்திர சோழன்",
+      "இரண்டாம் நரசிம்மவர்மன்",
+      "பராந்தக நெடுஞ்சடையன்",
+      "இராஜராஜ சோழன்"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "A 1.03-metre Buddha statue in the 'padmasana' pose was unearthed in Tirunattiyattankudi village in which district?",
+    "ta": "'பத்மாசன' நிலையில் உள்ள 1.03 மீட்டர் உயர புத்தர் சிலை திருநாட்டியத்தான்குடி கிராமத்தில் கண்டெடுக்கப்பட்டது; அது எந்த மாவட்டத்தில் உள்ளது?",
+    "optionsEn": [
+      "Salem",
+      "Nagapattinam",
+      "Tiruvarur",
+      "Pudukkottai"
+    ],
+    "optionsTa": [
+      "சேலம்",
+      "நாகப்பட்டினம்",
+      "திருவாரூர்",
+      "புதுக்கோட்டை"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "The fourteen Jain monk beds at Bhairavamalai in Vellore district date back to:",
+    "ta": "வேலூர் மாவட்டத்தில் உள்ள பைரவமலையில் காணப்படும் பதினான்கு சமணத் துறவிப் படுக்கைகள் எந்தக் காலத்தைச் சேர்ந்தவை?",
+    "optionsEn": [
+      "The 5th century A.D.",
+      "The 2nd century B.C.",
+      "The 8th century A.D.",
+      "The 12th century A.D."
+    ],
+    "optionsTa": [
+      "பொ.ஆ. 5ஆம் நூற்றாண்டு",
+      "பொ.ஆ.மு. 2ஆம் நூற்றாண்டு",
+      "பொ.ஆ. 8ஆம் நூற்றாண்டு",
+      "பொ.ஆ. 12ஆம் நூற்றாண்டு"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Who defined taxes as a compulsory contribution from a person to the government to defray the expenses incurred in the common interest of all, without reference to special benefits conferred?",
+    "ta": "அனைவரின் பொது நலனுக்காக ஏற்படும் செலவுகளை ஈடுகட்டுவதற்காக, வழங்கப்படும் சிறப்பு நன்மைகளைக் கருத்தில் கொள்ளாமல், ஒரு நபர் அரசுக்குச் செலுத்தும் கட்டாயப் பங்களிப்பு என வரியை வரையறுத்தவர் யார்?",
+    "optionsEn": [
+      "Adam Smith",
+      "Prof. Seligman",
+      "Kautilya",
+      "H.L. Bhatia"
+    ],
+    "optionsTa": [
+      "ஆடம் ஸ்மித் (Adam Smith)",
+      "பேராசிரியர் செலிக்மேன் (Prof. Seligman)",
+      "கௌடில்யர் (Kautilya)",
+      "எச்.எல். பாட்டியா (H.L. Bhatia)"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which of Adam Smith's canons creates confidence in the taxpayers and avoids all economic waste?",
+    "ta": "ஆடம் ஸ்மித்தின் வரி விதிப்பு விதிகளுள் எது வரி செலுத்துவோரிடையே நம்பிக்கையை உருவாக்கி அனைத்துப் பொருளாதார விரயத்தையும் தவிர்க்கிறது?",
+    "optionsEn": [
+      "Canon of Equality",
+      "Canon of Convenience",
+      "Canon of Certainty",
+      "Canon of Economy"
+    ],
+    "optionsTa": [
+      "சமத்துவ விதி (Canon of Equality)",
+      "வசதி விதி (Canon of Convenience)",
+      "உறுதி விதி (Canon of Certainty)",
+      "சிக்கன விதி (Canon of Economy)"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "In an inter-state sale of goods worth Rs.100 with IGST at 18%, the Central government collects Rs.18. How much of it does it send to the government of the buyer's state?",
+    "ta": "18% IGST உடன் ரூ.100 மதிப்புள்ள பொருள்களின் மாநிலங்களுக்கிடையேயான விற்பனையில், மத்திய அரசு ரூ.18 வசூலிக்கிறது. அதில் வாங்குபவரின் மாநில அரசுக்கு எவ்வளவு தொகையை அனுப்புகிறது?",
+    "optionsEn": [
+      "Rs.18",
+      "Rs.6",
+      "Rs.0",
+      "Rs.9"
+    ],
+    "optionsTa": [
+      "ரூ.18",
+      "ரூ.6",
+      "ரூ.0",
+      "ரூ.9"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair.",
+    "ta": "சரியான இணையைத் தேர்ந்தெடுக்க.",
+    "optionsEn": [
+      "Thenkalai – Centred on Kanchipuram",
+      "Vadakalai – Stressed the importance of the Divya Prabandhams",
+      "Thenkalai – Stressed the importance of the Divya Prabandhams written in Tamil",
+      "Vadakalai – Centred on Srirangam"
+    ],
+    "optionsTa": [
+      "தென்கலை – காஞ்சிபுரத்தை மையமாகக் கொண்டது",
+      "வடகலை – திவ்ய பிரபந்தங்களின் முக்கியத்துவத்தை வலியுறுத்தியது",
+      "தென்கலை – தமிழில் எழுதப்பட்ட திவ்ய பிரபந்தங்களின் முக்கியத்துவத்தை வலியுறுத்தியது",
+      "வடகலை – ஸ்ரீரங்கத்தை மையமாகக் கொண்டது"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair.",
+    "ta": "சரியான இணையைத் தேர்ந்தெடுக்க.",
+    "optionsEn": [
+      "Vettuvankoil – Tiruparankundram",
+      "Pillayarpatti cave temple – Later Pandyas, 13th century",
+      "Shore Temple – Early Pandyas",
+      "Pudumandapam – Srirangam"
+    ],
+    "optionsTa": [
+      "வெட்டுவான்கோயில் – திருப்பரங்குன்றம்",
+      "பிள்ளையார்பட்டி குடைவரைக் கோயில் – பிற்காலப் பாண்டியர்கள், 13ஆம் நூற்றாண்டு",
+      "கடற்கரைக் கோயில் – முற்காலப் பாண்டியர்கள்",
+      "புதுமண்டபம் – ஸ்ரீரங்கம்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair.",
+    "ta": "சரியான இணையைத் தேர்ந்தெடுக்க.",
+    "optionsEn": [
+      "Milindapanha – A dialogue between King Milinda and the monk Nagasena",
+      "Mahavamsa – Arrival of the Buddha's teachings in Sri Lanka",
+      "Buddhavamsa – Rules of the order of Buddhist monks",
+      "Abhidhamma Pitaka – Rules of conduct for monks"
+    ],
+    "optionsTa": [
+      "மிலிந்தபன்ஹா – மிலிந்த மன்னருக்கும் நாகசேனர் துறவிக்கும் இடையிலான உரையாடல்",
+      "மகாவம்சம் – இலங்கையில் புத்தரின் போதனைகள் பரவியது",
+      "புத்தவம்சம் – பௌத்தத் துறவிகளுக்கான சங்க விதிகள்",
+      "அபிதம்ம பிடகம் – துறவிகளுக்கான ஒழுக்க விதிகள்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pair.",
+    "ta": "சரியான இணையைத் தேர்ந்தெடுக்க.",
+    "optionsEn": [
+      "Entertainment tax – Levied by the Central Government",
+      "Wealth tax – Paid by the recipient of a gift",
+      "Corporation tax – Levied on the salaries of individuals",
+      "Service tax – Collected from service recipients and paid to the Central Government"
+    ],
+    "optionsTa": [
+      "கேளிக்கை வரி – மத்திய அரசால் விதிக்கப்படுகிறது",
+      "செல்வ வரி – பரிசைப் பெறுபவரால் செலுத்தப்படுகிறது",
+      "நிறுவன வரி – தனிநபர்களின் சம்பளத்தின் மீது விதிக்கப்படுகிறது",
+      "சேவை வரி – சேவை பெறுபவர்களிடமிருந்து வசூலிக்கப்பட்டு மத்திய அரசுக்குச் செலுத்தப்படுகிறது"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a) Ramananda</td><td style='padding:6px 0;'>1. Disciple of Ravidas</td></tr><tr><td style='padding:6px 0;'>b) Meera Bai</td><td style='padding:6px 0;'>2. Telugu philosopher who built a Krishna temple on the Govardhan Hills</td></tr><tr><td style='padding:6px 0;'>c) Vallabhacharya</td><td style='padding:6px 0;'>3. Spread the Bhakti ideology in northern India as a mass movement</td></tr><tr><td style='padding:6px 0;'>d) Tukaram</td><td style='padding:6px 0;'>4. Saint poet of Maharashtra devoted to Vitthoba</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2</b></td></tr><tr><td style='padding:6px 0;'>அ) இராமானந்தர்</td><td style='padding:6px 0;'>1. ரவிதாஸின் சீடர்</td></tr><tr><td style='padding:6px 0;'>ஆ) மீராபாய்</td><td style='padding:6px 0;'>2. கோவர்த்தன மலையில் கிருஷ்ணர் கோயில் கட்டிய தெலுங்குத் தத்துவஞானி</td></tr><tr><td style='padding:6px 0;'>இ) வல்லபாச்சாரியார்</td><td style='padding:6px 0;'>3. வட இந்தியாவில் பக்திக் கருத்தியலை மக்கள் இயக்கமாகப் பரப்பியவர்</td></tr><tr><td style='padding:6px 0;'>ஈ) துக்காராம்</td><td style='padding:6px 0;'>4. விட்டோபாவின் மீது பக்தி கொண்ட மகாராஷ்டிரத் துறவிப் பாடகர்</td></tr></table>",
+    "optionsEn": [
+      "a-1, b-3, c-2, d-4",
+      "a-3, b-1, c-4, d-2",
+      "a-3, b-1, c-2, d-4",
+      "a-2, b-1, c-3, d-4"
+    ],
+    "optionsTa": [
+      "அ-1, ஆ-3, இ-2, ஈ-4",
+      "அ-3, ஆ-1, இ-4, ஈ-2",
+      "அ-3, ஆ-1, இ-2, ஈ-4",
+      "அ-2, ஆ-1, இ-3, ஈ-4"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a) Kanchi Kailasanatha temple</td><td style='padding:6px 0;'>1. Rajendra Chola</td></tr><tr><td style='padding:6px 0;'>b) Kanchi Vaikuntha Perumal temple</td><td style='padding:6px 0;'>2. Nandivarman II</td></tr><tr><td style='padding:6px 0;'>c) Brihadeeshwara temple, Gangaikonda Cholapuram</td><td style='padding:6px 0;'>3. Rajaraja II</td></tr><tr><td style='padding:6px 0;'>d) Iravatheswara temple, Dharasuram</td><td style='padding:6px 0;'>4. Narasimhavarman II (Rajasimha)</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2</b></td></tr><tr><td style='padding:6px 0;'>அ) காஞ்சி கைலாசநாதர் கோயில்</td><td style='padding:6px 0;'>1. இராஜேந்திர சோழன்</td></tr><tr><td style='padding:6px 0;'>ஆ) காஞ்சி வைகுண்டப் பெருமாள் கோயில்</td><td style='padding:6px 0;'>2. இரண்டாம் நந்திவர்மன்</td></tr><tr><td style='padding:6px 0;'>இ) கங்கைகொண்ட சோழபுரம் பிரகதீஸ்வரர் கோயில்</td><td style='padding:6px 0;'>3. இரண்டாம் இராஜராஜன்</td></tr><tr><td style='padding:6px 0;'>ஈ) தாராசுரம் ஐராவதீஸ்வரர் கோயில்</td><td style='padding:6px 0;'>4. இரண்டாம் நரசிம்மவர்மன் (இராஜசிம்மன்)</td></tr></table>",
+    "optionsEn": [
+      "a-4, b-2, c-1, d-3",
+      "a-2, b-4, c-1, d-3",
+      "a-4, b-1, c-2, d-3",
+      "a-4, b-2, c-3, d-1"
+    ],
+    "optionsTa": [
+      "அ-4, ஆ-2, இ-1, ஈ-3",
+      "அ-2, ஆ-4, இ-1, ஈ-3",
+      "அ-4, ஆ-1, இ-2, ஈ-3",
+      "அ-4, ஆ-2, இ-3, ஈ-1"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a) Sittanavasal</td><td style='padding:6px 0;'>1. Panchavar Padukkai</td></tr><tr><td style='padding:6px 0;'>b) Kazhugumalai</td><td style='padding:6px 0;'>2. Hillock 12 km west of Madurai on the Madurai–Theni Highway</td></tr><tr><td style='padding:6px 0;'>c) Tirumalai near Arni</td><td style='padding:6px 0;'>3. Arivar Koil</td></tr><tr><td style='padding:6px 0;'>d) Kizha Kuyil Kudi</td><td style='padding:6px 0;'>4. 16-metre-high sculpture of Neminatha</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2</b></td></tr><tr><td style='padding:6px 0;'>அ) சித்தன்னவாசல்</td><td style='padding:6px 0;'>1. பஞ்சவர் படுக்கை</td></tr><tr><td style='padding:6px 0;'>ஆ) கழுகுமலை</td><td style='padding:6px 0;'>2. மதுரை–தேனி நெடுஞ்சாலையில் மதுரைக்கு மேற்கே 12 கி.மீ தொலைவில் உள்ள குன்று</td></tr><tr><td style='padding:6px 0;'>இ) ஆரணி அருகே திருமலை</td><td style='padding:6px 0;'>3. அறிவர் கோயில்</td></tr><tr><td style='padding:6px 0;'>ஈ) கீழக்குயில்குடி</td><td style='padding:6px 0;'>4. 16 மீட்டர் உயர நேமிநாதர் சிற்பம்</td></tr></table>",
+    "optionsEn": [
+      "a-1, b-3, c-4, d-2",
+      "a-3, b-1, c-2, d-4",
+      "a-3, b-4, c-1, d-2",
+      "a-3, b-1, c-4, d-2"
+    ],
+    "optionsTa": [
+      "அ-1, ஆ-3, இ-4, ஈ-2",
+      "அ-3, ஆ-1, இ-2, ஈ-4",
+      "அ-3, ஆ-4, இ-1, ஈ-2",
+      "அ-3, ஆ-1, இ-4, ஈ-2"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a) Buddhacharita</td><td style='padding:6px 0;'>1. Mahendravarman</td></tr><tr><td style='padding:6px 0;'>b) Visuddhimagga</td><td style='padding:6px 0;'>2. Asvaghosa</td></tr><tr><td style='padding:6px 0;'>c) Manimekalai</td><td style='padding:6px 0;'>3. Buddhaghosha</td></tr><tr><td style='padding:6px 0;'>d) Mattavilasa Prahasana</td><td style='padding:6px 0;'>4. Kulavanigan Sithalai Sattanar</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2</b></td></tr><tr><td style='padding:6px 0;'>அ) புத்தசரிதம்</td><td style='padding:6px 0;'>1. மகேந்திரவர்மன்</td></tr><tr><td style='padding:6px 0;'>ஆ) விசுத்திமக்கா</td><td style='padding:6px 0;'>2. அஸ்வகோஷர்</td></tr><tr><td style='padding:6px 0;'>இ) மணிமேகலை</td><td style='padding:6px 0;'>3. புத்தகோஷர்</td></tr><tr><td style='padding:6px 0;'>ஈ) மத்தவிலாசப் பிரகசனம்</td><td style='padding:6px 0;'>4. கூலவாணிகன் சீத்தலைச் சாத்தனார்</td></tr></table>",
+    "optionsEn": [
+      "a-2, b-3, c-1, d-4",
+      "a-2, b-3, c-4, d-1",
+      "a-3, b-2, c-4, d-1",
+      "a-1, b-3, c-4, d-2"
+    ],
+    "optionsTa": [
+      "அ-2, ஆ-3, இ-1, ஈ-4",
+      "அ-2, ஆ-3, இ-4, ஈ-1",
+      "அ-3, ஆ-2, இ-4, ஈ-1",
+      "அ-1, ஆ-3, இ-4, ஈ-2"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a) Canon of Equality</td><td style='padding:6px 0;'>1. Taxpayers should suffer the least inconvenience in payment</td></tr><tr><td style='padding:6px 0;'>b) Canon of Certainty</td><td style='padding:6px 0;'>2. The burden must be fair and just, according to ability</td></tr><tr><td style='padding:6px 0;'>c) Canon of Convenience</td><td style='padding:6px 0;'>3. Minimum possible money should be spent in collection</td></tr><tr><td style='padding:6px 0;'>d) Canon of Economy</td><td style='padding:6px 0;'>4. Avoids economic waste and creates confidence in taxpayers</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2</b></td></tr><tr><td style='padding:6px 0;'>அ) சமத்துவ விதி</td><td style='padding:6px 0;'>1. வரி செலுத்துவதில் வரி செலுத்துவோர் குறைந்தபட்ச சிரமத்தை அனுபவிக்க வேண்டும்</td></tr><tr><td style='padding:6px 0;'>ஆ) உறுதி விதி</td><td style='padding:6px 0;'>2. திறனுக்கு ஏற்ப வரிச்சுமை நியாயமானதாகவும் நீதியானதாகவும் இருக்க வேண்டும்</td></tr><tr><td style='padding:6px 0;'>இ) வசதி விதி</td><td style='padding:6px 0;'>3. வரி வசூலில் சாத்தியமான குறைந்தபட்சப் பணமே செலவிடப்பட வேண்டும்</td></tr><tr><td style='padding:6px 0;'>ஈ) சிக்கன விதி</td><td style='padding:6px 0;'>4. பொருளாதார விரயத்தைத் தவிர்த்து வரி செலுத்துவோரிடையே நம்பிக்கையை உருவாக்குகிறது</td></tr></table>",
+    "optionsEn": [
+      "a-2, b-1, c-4, d-3",
+      "a-4, b-2, c-1, d-3",
+      "a-2, b-4, c-1, d-3",
+      "a-2, b-4, c-3, d-1"
+    ],
+    "optionsTa": [
+      "அ-2, ஆ-1, இ-4, ஈ-3",
+      "அ-4, ஆ-2, இ-1, ஈ-3",
+      "அ-2, ஆ-4, இ-1, ஈ-3",
+      "அ-2, ஆ-4, இ-3, ஈ-1"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>COLUMN 1</b></td><td style='width:50%; padding:6px 0;'><b>COLUMN 2</b></td></tr><tr><td style='padding:6px 0;'>a) Wealth tax</td><td style='padding:6px 0;'>1. Paid by the recipient depending on the value of the gift</td></tr><tr><td style='padding:6px 0;'>b) Gift tax</td><td style='padding:6px 0;'>2. Charged from the successor of inherited property</td></tr><tr><td style='padding:6px 0;'>c) Estate duty</td><td style='padding:6px 0;'>3. Paid by the producer, who recovers it from wholesalers and retailers</td></tr><tr><td style='padding:6px 0;'>d) Excise duty</td><td style='padding:6px 0;'>4. The same property is taxed every year on its current market value</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2</b></td></tr><tr><td style='padding:6px 0;'>அ) செல்வ வரி</td><td style='padding:6px 0;'>1. பரிசின் மதிப்பிற்கு ஏற்பப் பெறுபவரால் செலுத்தப்படுகிறது</td></tr><tr><td style='padding:6px 0;'>ஆ) பரிசு வரி</td><td style='padding:6px 0;'>2. பரம்பரைச் சொத்தின் வாரிசிடமிருந்து வசூலிக்கப்படுகிறது</td></tr><tr><td style='padding:6px 0;'>இ) சொத்துத் தீர்வை</td><td style='padding:6px 0;'>3. உற்பத்தியாளரால் செலுத்தப்பட்டு மொத்த மற்றும் சில்லறை விற்பனையாளர்களிடமிருந்து பெறப்படுகிறது</td></tr><tr><td style='padding:6px 0;'>ஈ) கலால் தீர்வை</td><td style='padding:6px 0;'>4. ஒரே சொத்துக்கு அதன் தற்போதைய சந்தை மதிப்பின் அடிப்படையில் ஆண்டுதோறும் வரி விதிக்கப்படுகிறது</td></tr></table>",
+    "optionsEn": [
+      "a-1, b-4, c-2, d-3",
+      "a-4, b-1, c-3, d-2",
+      "a-4, b-2, c-1, d-3",
+      "a-4, b-1, c-2, d-3"
+    ],
+    "optionsTa": [
+      "அ-1, ஆ-4, இ-2, ஈ-3",
+      "அ-4, ஆ-1, இ-3, ஈ-2",
+      "அ-4, ஆ-2, இ-1, ஈ-3",
+      "அ-4, ஆ-1, இ-2, ஈ-3"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Find the odd one out.",
+    "ta": "பொருந்தாததைக் கண்டறிக.",
+    "optionsEn": [
+      "Chisti",
+      "Vadakalai",
+      "Suhrawardi",
+      "Firdausi"
+    ],
+    "optionsTa": [
+      "சிஷ்டி",
+      "வடகலை",
+      "சுஹ்ரவர்தி",
+      "ஃபிர்தௌசி"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Find the odd one out, in terms of Pandya cave temple sites.",
+    "ta": "பாண்டியர் குடைவரைக் கோயில் தளங்கள் அடிப்படையில் பொருந்தாததைக் கண்டறிக.",
+    "optionsEn": [
+      "Malaiyadikurichi",
+      "Anaimalai",
+      "Tiruparankundram",
+      "Mandagapattu"
+    ],
+    "optionsTa": [
+      "மலையடிக்குறிச்சி",
+      "ஆனைமலை",
+      "திருப்பரங்குன்றம்",
+      "மண்டகப்பட்டு"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Find the odd one out, in terms of the Tripitaka.",
+    "ta": "திரிபிடகங்கள் அடிப்படையில் பொருந்தாததைக் கண்டறிக.",
+    "optionsEn": [
+      "Buddhavamsa",
+      "Vinaya Pitaka",
+      "Sutta Pitaka",
+      "Abhidhamma Pitaka"
+    ],
+    "optionsTa": [
+      "புத்தவம்சம்",
+      "வினய பிடகம்",
+      "சுத்த பிடகம்",
+      "அபிதம்ம பிடகம்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Find the odd one out, in terms of the Five Great Vows of Jainism.",
+    "ta": "சமணத்தின் ஐம்பெரும் விரதங்கள் (Five Great Vows) அடிப்படையில் பொருந்தாததைக் கண்டறிக.",
+    "optionsEn": [
+      "Brahmacharya",
+      "Aparigraha",
+      "Right livelihood",
+      "Achaurya"
+    ],
+    "optionsTa": [
+      "பிரம்மச்சரியம்",
+      "அபரிக்ரஹம்",
+      "நல்வாழ்வாதாரம் (Right livelihood)",
+      "அச்சௌரியம்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Find the odd one out.",
+    "ta": "பொருந்தாததைக் கண்டறிக.",
+    "optionsEn": [
+      "Customs Duty",
+      "Income Tax",
+      "Wealth Tax",
+      "Corporate Tax"
+    ],
+    "optionsTa": [
+      "சுங்கத் தீர்வை (Customs Duty)",
+      "வருமான வரி (Income Tax)",
+      "செல்வ வரி (Wealth Tax)",
+      "நிறுவன வரி (Corporate Tax)"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Find the odd one out, in terms of Adam Smith's canons of taxation.",
+    "ta": "ஆடம் ஸ்மித்தின் வரி விதிப்பு விதிகள் அடிப்படையில் பொருந்தாததைக் கண்டறிக.",
+    "optionsEn": [
+      "Equality",
+      "Elasticity",
+      "Convenience",
+      "Economy"
+    ],
+    "optionsTa": [
+      "சமத்துவம்",
+      "நெகிழ்ச்சித்தன்மை",
+      "வசதி",
+      "சிக்கனம்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Ramanuja's philosophy is known as vishistadvaita.<br><br>Reason (R): It proclaims that the soul retains its identity even after uniting with brahma.",
+    "ta": "கூற்று (A): இராமானுஜரின் தத்துவம் விசிஷ்டாத்வைதம் என அழைக்கப்படுகிறது.<br><br>காரணம் (R): பிரம்மத்துடன் இணைந்த பிறகும் ஆன்மா தனது தனித்துவத்தைத் தக்க வைத்துக் கொள்கிறது என அது கூறுகிறது.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 0
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Kabir tried to reconcile Hinduism and Islam.<br><br>Reason (R): Kabir came under the influence of Chaitanyadeva of Bengal.",
+    "ta": "கூற்று (A): கபீர் இந்து மதத்தையும் இஸ்லாத்தையும் இணைக்க முயன்றார்.<br><br>காரணம் (R): கபீர் வங்காளத்தின் சைதன்யதேவரின் செல்வாக்கிற்கு உட்பட்டார்.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 2
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): The Shore Temple at Mahabalipuram was built by the Pallava king Narasimhavarman II.<br><br>Reason (R): Mahabalipuram has two shrines, one dedicated to Siva and the other to Vishnu.",
+    "ta": "கூற்று (A): மாமல்லபுரக் கடற்கரைக் கோயில் பல்லவ மன்னன் இரண்டாம் நரசிம்மவர்மனால் கட்டப்பட்டது.<br><br>காரணம் (R): மாமல்லபுரத்தில் சிவன் மற்றும் விஷ்ணு ஆகியோருக்கு அர்ப்பணிக்கப்பட்ட இரண்டு சன்னதிகள் உள்ளன.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 1
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): The Brihadeeshwara temple at Thanjavur was built by Rajendra Chola.<br><br>Reason (R): The Thanjavur Big Temple was completed around A.D. 1009, the time of Rajaraja.",
+    "ta": "கூற்று (A): தஞ்சாவூர் பிரகதீஸ்வரர் கோயில் இராஜேந்திர சோழனால் கட்டப்பட்டது.<br><br>காரணம் (R): தஞ்சாவூர் பெரிய கோயில் இராஜராஜன் காலத்தில் சுமார் பொ.ஆ. 1009இல் கட்டி முடிக்கப்பட்டது.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Gautama Buddha preached his teachings in Prakrit.<br><br>Reason (R): Buddha's teachings were reduced to writing by 80 B.C. in the Pali language.",
+    "ta": "கூற்று (A): கௌதம புத்தர் தனது போதனைகளைப் பிராகிருத மொழியில் போதித்தார்.<br><br>காரணம் (R): புத்தரின் போதனைகள் பொ.ஆ.மு. 80 அளவில் பாலி மொழியில் எழுத்து வடிவில் தொகுக்கப்பட்டன.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 1
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): The first Jain council at Pataliputra succeeded in codifying the canon.<br><br>Reason (R): The council could not arrive at a unanimous decision in defining the canon.",
+    "ta": "கூற்று (A): பாடலிபுத்திரத்தில் நடைபெற்ற முதல் சமண மாநாடு சமண நூல்களைத் தொகுப்பதில் வெற்றி பெற்றது.<br><br>காரணம் (R): சமண நூல்களை வரையறுப்பதில் அம்மாநாட்டால் ஒருமனதான முடிவுக்கு வர முடியவில்லை.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): A regressive tax is the opposite of a progressive tax.<br><br>Reason (R): A regressive tax takes a larger percentage of income from low income earners than from high income earners.",
+    "ta": "கூற்று (A): தேய்வு வரி (Regressive tax) என்பது வளர்வீத வரிக்கு (Progressive tax) எதிரானது.<br><br>காரணம் (R): தேய்வு வரி அதிக வருமானம் ஈட்டுவோரை விடக் குறைந்த வருமானம் ஈட்டுவோரிடமிருந்து அதிக சதவீத வருமானத்தை எடுக்கிறது.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 0
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Direct tax has no inflation pressure.<br><br>Reason (R): In direct tax, the impact and incidence are different.",
+    "ta": "கூற்று (A): நேர்முக வரிக்குப் பணவீக்க அழுத்தம் இல்லை.<br><br>காரணம் (R): நேர்முக வரியில் வரித் தாக்கமும் வரி விளைவும் வெவ்வேறானவை.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statements about the Azhwars.<br>A. Nammazhwar's fame lies in his 1,102-stanza Tiruvaimozhi.<br>B. Andal is the only female Azhwar.<br>C. Periyazhwar composed songs on Krishna, putting himself in the place of Devaki.",
+    "ta": "ஆழ்வார்கள் பற்றிய சரியான கூற்றுகளைத் தேர்ந்தெடுக்க.<br>A. நம்மாழ்வாரின் புகழ் அவரது 1,102 பாசுரங்களைக் கொண்ட திருவாய்மொழியில் உள்ளது.<br>B. ஆண்டாள் மட்டுமே ஒரே பெண் ஆழ்வார் ஆவார்.<br>C. பெரியாழ்வார் தம்மை தேவகியின் இடத்தில் வைத்துக் கொண்டு கண்ணன் மீது பாடல்கள் இயற்றினார்.",
+    "optionsEn": [
+      "A and B only",
+      "A and C only",
+      "B and C only",
+      "A, B and C"
+    ],
+    "optionsTa": [
+      "A மற்றும் B மட்டும்",
+      "A மற்றும் C மட்டும்",
+      "B மற்றும் C மட்டும்",
+      "A, B மற்றும் C"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statements about the impact of the Bhakti movement.<br>A. It used Sanskrit, the language of the learned, for its devotional literature.<br>B. The caste system and social disparities came to be criticised.<br>C. The unity of God and universal brotherhood emphasised by the saints promoted harmony and peace.",
+    "ta": "பக்தி இயக்கத்தின் தாக்கம் பற்றிய சரியான கூற்றுகளைத் தேர்ந்தெடுக்க.<br>A. இது தனது பக்தி இலக்கியங்களுக்குக் கற்றறிந்தோரின் மொழியான சமஸ்கிருதத்தைப் பயன்படுத்தியது.<br>B. சாதி முறையும் சமூக ஏற்றத்தாழ்வுகளும் விமர்சிக்கப்பட்டன.<br>C. துறவிகள் வலியுறுத்திய கடவுளின் ஒருமை மற்றும் உலகளாவிய சகோதரத்துவம் நல்லிணக்கத்தையும் அமைதியையும் வளர்த்தன.",
+    "optionsEn": [
+      "A and B only",
+      "B and C only",
+      "A and C only",
+      "A, B and C"
+    ],
+    "optionsTa": [
+      "A மற்றும் B மட்டும்",
+      "B மற்றும் C மட்டும்",
+      "A மற்றும் C மட்டும்",
+      "A, B மற்றும் C"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statements about the Vijayanagara and Nayak epoch.<br>A. The Pudumandapam is the most celebrated mandapam in the temple of Madurai.<br>B. Musical pillars were a peculiar feature of this time.<br>C. A sitting lion at the top of the pillars is a common feature in the mandapams.",
+    "ta": "விஜயநகர மற்றும் நாயக்கர் காலம் பற்றிய சரியான கூற்றுகளைத் தேர்ந்தெடுக்க.<br>A. மதுரைக் கோயிலில் உள்ள மண்டபங்களில் புதுமண்டபம் மிகவும் புகழ்பெற்றதாகும்.<br>B. இசைத் தூண்கள் இக்காலத்தின் தனிச்சிறப்பாகும்.<br>C. மண்டபத் தூண்களின் உச்சியில் அமர்ந்திருக்கும் சிங்கம் ஒரு பொதுவான அம்சமாகும்.",
+    "optionsEn": [
+      "A and B only",
+      "A and C only",
+      "B and C only",
+      "A, B and C"
+    ],
+    "optionsTa": [
+      "A மற்றும் B மட்டும்",
+      "A மற்றும் C மட்டும்",
+      "B மற்றும் C மட்டும்",
+      "A, B மற்றும் C"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statements about the Rameswaram temple.<br>A. The outer corridor is supported by over 1200 pillars.<br>B. The innermost set of corridors is the oldest of the three.<br>C. The corridors to the north and south are about 120 metres in length.",
+    "ta": "இராமேஸ்வரம் கோயில் பற்றிய சரியான கூற்றுகளைத் தேர்ந்தெடுக்க.<br>A. வெளிப்புறப் பிரகாரம் 1200-க்கும் மேற்பட்ட தூண்களால் தாங்கப்பட்டுள்ளது.<br>B. மூன்றில் மிகவும் உட்புறமாக உள்ள பிரகாரம் பழமையானதாகும்.<br>C. வடக்கு மற்றும் தெற்குப் பிரகாரங்கள் சுமார் 120 மீட்டர் நீளம் கொண்டவை.",
+    "optionsEn": [
+      "A only",
+      "B and C only",
+      "A and B only",
+      "A, B and C"
+    ],
+    "optionsTa": [
+      "A மட்டும்",
+      "B மற்றும் C மட்டும்",
+      "A மற்றும் B மட்டும்",
+      "A, B மற்றும் C"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statements about the Jains in Tamil Nadu.<br>A. Tamils broadly come under the Digambara sect.<br>B. The Sittanavasal cave temple, Arivar Koil, was constructed in the Chola period.<br>C. The Kalabhras are believed to have been patrons of Jainism.",
+    "ta": "தமிழ்நாட்டில் சமணர்கள் பற்றிய சரியான கூற்றுகளைத் தேர்ந்தெடுக்க.<br>A. தமிழர்கள் பரவலாகத் திகம்பரப் பிரிவின் கீழ் வருகின்றனர்.<br>B. சித்தன்னவாசல் குடைவரைக் கோயிலான அறிவர் கோயில் சோழர் காலத்தில் கட்டப்பட்டது.<br>C. களப்பிரர்கள் சமணத்தை ஆதரித்தவர்களாக நம்பப்படுகிறது.",
+    "optionsEn": [
+      "A and C only",
+      "A and B only",
+      "B and C only",
+      "A, B and C"
+    ],
+    "optionsTa": [
+      "A மற்றும் C மட்டும்",
+      "A மற்றும் B மட்டும்",
+      "B மற்றும் C மட்டும்",
+      "A, B மற்றும் C"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statements about the Ajivikas.<br>A. They believed in free will rather than determinism.<br>B. Gosala was closely associated with Mahavira for six years.<br>C. They continued to have influence along the Palar river till about the 14th century.",
+    "ta": "ஆசீவகர்கள் பற்றிய சரியான கூற்றுகளைத் தேர்ந்தெடுக்க.<br>A. அவர்கள் விதிக்கொள்கையை விடத் தன்னிச்சையான விருப்பத்தில் (free will) நம்பிக்கை கொண்டிருந்தனர்.<br>B. கோசலர் ஆறு ஆண்டுகள் மகாவீரருடன் நெருக்கமாகத் தொடர்பு கொண்டிருந்தார்.<br>C. பாலாற்றின் கரையோரப் பகுதிகளில் சுமார் 14ஆம் நூற்றாண்டு வரை அவர்களின் செல்வாக்கு நீடித்தது.",
+    "optionsEn": [
+      "A only",
+      "A and C only",
+      "A and B only",
+      "B and C only"
+    ],
+    "optionsTa": [
+      "A மட்டும்",
+      "A மற்றும் C மட்டும்",
+      "A மற்றும் B மட்டும்",
+      "B மற்றும் C மட்டும்"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statements about GST.<br>A. VAT was first introduced in Tamil Nadu in 2003.<br>B. The GST regime was implemented from 1st July 2017.<br>C. The tax is divided into five slabs.",
+    "ta": "சரக்கு மற்றும் சேவை வரி (GST) பற்றிய சரியான கூற்றுகளைத் தேர்ந்தெடுக்க.<br>A. மதிப்புக் கூட்டு வரி (VAT) தமிழ்நாட்டில் முதன்முதலில் 2003இல் அறிமுகப்படுத்தப்பட்டது.<br>B. GST முறை 2017 ஜூலை 1 முதல் நடைமுறைப்படுத்தப்பட்டது.<br>C. இவ்வரி ஐந்து அடுக்குகளாகப் பிரிக்கப்பட்டுள்ளது.",
+    "optionsEn": [
+      "A and C only",
+      "A and B only",
+      "B and C only",
+      "A, B and C"
+    ],
+    "optionsTa": [
+      "A மற்றும் C மட்டும்",
+      "A மற்றும் B மட்டும்",
+      "B மற்றும் C மட்டும்",
+      "A, B மற்றும் C"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statements about direct and indirect taxes.<br>A. Direct tax is less elastic than indirect tax.<br>B. In direct tax, the impact and incidence are different.<br>C. The burden of a direct tax cannot be shifted by the taxpayers.",
+    "ta": "நேர்முக மற்றும் மறைமுக வரிகள் பற்றிய சரியான கூற்றுகளைத் தேர்ந்தெடுக்க.<br>A. நேர்முக வரி மறைமுக வரியை விடக் குறைவான நெகிழ்ச்சித்தன்மை கொண்டது.<br>B. நேர்முக வரியில் வரித் தாக்கமும் வரி விளைவும் வெவ்வேறானவை.<br>C. நேர்முக வரியின் சுமையை வரி செலுத்துவோரால் மற்றவர்களுக்கு மாற்ற முடியாது.",
+    "optionsEn": [
+      "A and B only",
+      "A and C only",
+      "B and C only",
+      "A, B and C"
+    ],
+    "optionsTa": [
+      "A மற்றும் B மட்டும்",
+      "A மற்றும் C மட்டும்",
+      "B மற்றும் C மட்டும்",
+      "A, B மற்றும் C"
+    ],
+    "answer": 1
+  }
+];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
