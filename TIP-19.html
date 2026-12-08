@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>TIP-19 - EMPOWERMENT OF WOMEN (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: normal; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: normal !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">15:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> TIP-19 - POLITY</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "POLITY",
+        testNo: "TIP-19",
+        date: "08/12/2026",
+        subject: "POLITY",
+        topic: "EMPOWERMENT OF WOMEN",
+        duration: "15",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [
+  {
+    "type": "mcq",
+    "en": "The National Commission for Women was set up in",
+    "ta": "தேசிய மகளிர் ஆணையம் அமைக்கப்பட்ட ஆண்டு",
+    "optionsEn": [
+      "1989",
+      "1990",
+      "1992",
+      "1994",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "1989",
+      "1990",
+      "1992",
+      "1994",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match List I with List II and choose the correct answer:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>List I</b></td><td style='width:50%; padding:6px 0;'><b>List II</b></td></tr><tr><td style='padding:6px 0;'>a) State Commission for Women</td><td style='padding:6px 0;'>1. Emergency response to women</td></tr><tr><td style='padding:6px 0;'>b) State Resource Centre for Women</td><td style='padding:6px 0;'>2. Shelter to affected women</td></tr><tr><td style='padding:6px 0;'>c) One Stop Crisis Centre</td><td style='padding:6px 0;'>3. Holistic empowerment of women</td></tr><tr><td style='padding:6px 0;'>d) Women Helpline Scheme</td><td style='padding:6px 0;'>4. To address gender issues</td></tr></table>",
+    "ta": "பட்டியல் I-ஐ பட்டியல் II-உடன் பொருத்திச் சரியான விடையைத் தேர்ந்தெடுக்கவும்:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>பட்டியல் I</b></td><td style='width:50%; padding:6px 0;'><b>பட்டியல் II</b></td></tr><tr><td style='padding:6px 0;'>அ) மாநில மகளிர் ஆணையம்</td><td style='padding:6px 0;'>1. பெண்களுக்கான அவசர உதவி</td></tr><tr><td style='padding:6px 0;'>ஆ) மாநில மகளிர் வள மையம்</td><td style='padding:6px 0;'>2. பாதிக்கப்பட்ட பெண்களுக்கான தங்குமிடம்</td></tr><tr><td style='padding:6px 0;'>இ) ஒருங்கிணைந்த நெருக்கடி மையம்</td><td style='padding:6px 0;'>3. பெண்களின் முழுமையான அதிகாரமளித்தல்</td></tr><tr><td style='padding:6px 0;'>ஈ) மகளிர் உதவித் தொலைபேசித் திட்டம்</td><td style='padding:6px 0;'>4. பாலினப் பிரச்சனைகளைத் தீர்ப்பது</td></tr></table>",
+    "optionsEn": [
+      "a-4, b-2, c-1, d-3",
+      "a-4, b-3, c-2, d-1",
+      "a-1, b-4, c-2, d-3",
+      "a-2, b-4, c-1, d-3",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "அ-4, ஆ-2, இ-1, ஈ-3",
+      "அ-4, ஆ-3, இ-2, ஈ-1",
+      "அ-1, ஆ-4, இ-2, ஈ-3",
+      "அ-2, ஆ-4, இ-1, ஈ-3",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The National Commission for Women was constituted in",
+    "ta": "தேசிய மகளிர் ஆணையம் உருவாக்கப்பட்ட மாதம் மற்றும் ஆண்டு",
+    "optionsEn": [
+      "April, 1993",
+      "January, 1994",
+      "January, 1992",
+      "April, 1994",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "ஏப்ரல், 1993",
+      "ஜனவரி, 1994",
+      "ஜனவரி, 1992",
+      "ஏப்ரல், 1994",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Who was the first Chairperson of the National Commission for Women?",
+    "ta": "தேசிய மகளிர் ஆணையத்தின் முதல் தலைவர் யார்?",
+    "optionsEn": [
+      "Jayanti Patnaik",
+      "Mohini Giri",
+      "Poornima Advani",
+      "Girija Vyas",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "ஜெயந்தி பட்நாயக்",
+      "மோகினி கிரி",
+      "பூர்ணிமா அத்வானி",
+      "கிரிஜா வியாஸ்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "The Protection of Women from Domestic Violence Act, 2005 provides protection to women to live in a violence-free home. Though this Act has civil and criminal provisions, it also enables a woman to get immediate civil remedies within ____________ days.",
+    "ta": "குடும்ப வன்முறையிலிருந்து பெண்களைப் பாதுகாக்கும் சட்டம், 2005 பெண்கள் வன்முறையற்ற இல்லத்தில் வாழப் பாதுகாப்பளிக்கிறது. இச்சட்டத்தில் குடிமையியல் மற்றும் குற்றவியல் விதிகள் இருந்தாலும், ஒரு பெண் ____________ நாட்களுக்குள் உடனடி குடிமையியல் நிவாரணங்களைப் பெறவும் வழிவகை செய்கிறது.",
+    "optionsEn": [
+      "40 days",
+      "50 days",
+      "60 days",
+      "65 days",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "40 நாட்கள்",
+      "50 நாட்கள்",
+      "60 நாட்கள்",
+      "65 நாட்கள்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "The Tamil Nadu State Commission for Women, a statutory body, was constituted to deal with cases related to crime against women. Which of the following statements is/are true?<br>I. It was adopted in the year 1993.<br>II. It consists of a chairperson and 8 members.",
+    "ta": "பெண்களுக்கு எதிரான குற்றங்கள் தொடர்பான வழக்குகளைக் கையாள்வதற்காகச் சட்டபூர்வ அமைப்பான தமிழ்நாடு மாநில மகளிர் ஆணையம் அமைக்கப்பட்டது. பின்வரும் கூற்றுகளில் எது/எவை சரியானவை?<br>I. இது 1993ஆம் ஆண்டில் ஏற்றுக்கொள்ளப்பட்டது.<br>II. இதில் ஒரு தலைவரும் 8 உறுப்பினர்களும் இடம்பெற்றுள்ளனர்.",
+    "optionsEn": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "I மட்டும்",
+      "II மட்டும்",
+      "I மற்றும் II ஆகிய இரண்டும்",
+      "I மற்றும் II ஆகிய எதுவுமில்லை",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>International Conventions</b></td><td style='width:50%; padding:6px 0;'><b>Year</b></td></tr><tr><td style='padding:6px 0;'>a) Convention on the Rights of the Child</td><td style='padding:6px 0;'>1. 1984</td></tr><tr><td style='padding:6px 0;'>b) Declaration on the Right to Development</td><td style='padding:6px 0;'>2. 1979</td></tr><tr><td style='padding:6px 0;'>c) Convention on the Elimination of All Forms of Discrimination against Women</td><td style='padding:6px 0;'>3. 1986</td></tr><tr><td style='padding:6px 0;'>d) Convention against Torture, Cruel, Inhuman Treatment</td><td style='padding:6px 0;'>4. 1989</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>சர்வதேச மாநாடுகள் / பிரகடனங்கள்</b></td><td style='width:50%; padding:6px 0;'><b>ஆண்டு</b></td></tr><tr><td style='padding:6px 0;'>அ) குழந்தை உரிமைகள் சாசனம் (Convention on the Rights of the Child)</td><td style='padding:6px 0;'>1. 1984</td></tr><tr><td style='padding:6px 0;'>ஆ) வளர்ச்சிக்கான உரிமைப் பிரகடனம் (Declaration on the Right to Development)</td><td style='padding:6px 0;'>2. 1979</td></tr><tr><td style='padding:6px 0;'>இ) பெண்களுக்கு எதிரான அனைத்து வகையான பாகுபாடுகளையும் ஒழிப்பதற்கான சாசனம் (CEDAW)</td><td style='padding:6px 0;'>3. 1986</td></tr><tr><td style='padding:6px 0;'>ஈ) சித்திரவதை, கொடூரமான, மனிதாபிமானமற்ற நடத்தைக்கு எதிரான சாசனம்</td><td style='padding:6px 0;'>4. 1989</td></tr></table>",
+    "optionsEn": [
+      "a-1, b-2, c-3, d-4",
+      "a-4, b-3, c-2, d-1",
+      "a-4, b-2, c-3, d-1",
+      "a-3, b-2, c-1, d-4",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "அ-1, ஆ-2, இ-3, ஈ-4",
+      "அ-4, ஆ-3, இ-2, ஈ-1",
+      "அ-4, ஆ-2, இ-3, ஈ-1",
+      "அ-3, ஆ-2, இ-1, ஈ-4",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The Central Government Hindu Succession Act was amended in the year",
+    "ta": "மத்திய அரசின் இந்து வாரிசுரிமைச் சட்டம் திருத்தப்பட்ட ஆண்டு",
+    "optionsEn": [
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "match",
+    "en": "Match the following List I and List II. Choose the correct answer:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>List I</b></td><td style='width:50%; padding:6px 0;'><b>List II</b></td></tr><tr><td style='padding:6px 0;'>a) Indian Divorce Act</td><td style='padding:6px 0;'>1. 1869</td></tr><tr><td style='padding:6px 0;'>b) The Hindu Marriage Act</td><td style='padding:6px 0;'>2. 1955</td></tr><tr><td style='padding:6px 0;'>c) The Special Marriage Act</td><td style='padding:6px 0;'>3. 1954</td></tr><tr><td style='padding:6px 0;'>d) The Foreign Marriage Act</td><td style='padding:6px 0;'>4. 1969</td></tr></table>",
+    "ta": "பட்டியல் I மற்றும் பட்டியல் II-ஐப் பொருத்துக. சரியான விடையைத் தேர்ந்தெடுக்கவும்:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>பட்டியல் I</b></td><td style='width:50%; padding:6px 0;'><b>பட்டியல் II</b></td></tr><tr><td style='padding:6px 0;'>அ) இந்திய விவாகரத்துச் சட்டம்</td><td style='padding:6px 0;'>1. 1869</td></tr><tr><td style='padding:6px 0;'>ஆ) இந்து திருமணச் சட்டம்</td><td style='padding:6px 0;'>2. 1955</td></tr><tr><td style='padding:6px 0;'>இ) சிறப்புத் திருமணச் சட்டம்</td><td style='padding:6px 0;'>3. 1954</td></tr><tr><td style='padding:6px 0;'>ஈ) வெளிநாட்டுத் திருமணச் சட்டம்</td><td style='padding:6px 0;'>4. 1969</td></tr></table>",
+    "optionsEn": [
+      "a-4, b-3, c-2, d-1",
+      "a-3, b-4, c-1, d-2",
+      "a-2, b-1, c-4, d-3",
+      "a-1, b-2, c-3, d-4",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "அ-4, ஆ-3, இ-2, ஈ-1",
+      "அ-3, ஆ-4, இ-1, ஈ-2",
+      "அ-2, ஆ-1, இ-4, ஈ-3",
+      "அ-1, ஆ-2, இ-3, ஈ-4",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statement:<br>1. The National Commission for Women (NCW) is a statutory body.<br>2. NCW was established in 1992.<br>3. This Commission publishes the monthly newsletter 'Rashtra Mahila'.",
+    "ta": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:<br>1. தேசிய மகளிர் ஆணையம் (NCW) ஒரு சட்டபூர்வ அமைப்பாகும்.<br>2. NCW 1992ஆம் ஆண்டில் நிறுவப்பட்டது.<br>3. இந்த ஆணையம் 'ராஷ்டிர மகிளா' என்ற மாத இதழை வெளியிடுகிறது.",
+    "optionsEn": [
+      "Only 1 and 2 correct",
+      "1, 2 and 3 are correct",
+      "Only 3",
+      "Only 2 and 3 correct",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "1 மற்றும் 2 மட்டும் சரி",
+      "1, 2 மற்றும் 3 ஆகியவை சரி",
+      "3 மட்டும்",
+      "2 மற்றும் 3 மட்டும் சரி",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Identify the correct expansion/meaning of \"CEDAW\".",
+    "ta": "\"CEDAW\" என்பதன் சரியான விரிவாக்கம்/பொருளைக் கண்டறிக.",
+    "optionsEn": [
+      "Convention of the Expansion and Development of Adolescent Women",
+      "Convention of the Execution of Different Ideas for Women",
+      "Convention on the Elimination of All Forms of Discrimination against Women",
+      "Congregation of the Eradication of All Forms of Discrimination against Women",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "Convention of the Expansion and Development of Adolescent Women",
+      "Convention of the Execution of Different Ideas for Women",
+      "Convention on the Elimination of All Forms of Discrimination against Women",
+      "Congregation of the Eradication of All Forms of Discrimination against Women",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following are true about self-help groups?<br>(1) Most SHGs are women's groups with 10 to 20 members.<br>(2) The SHG promotes small savings.<br>(3) SHGs are not self-managed.",
+    "ta": "சுய உதவிக் குழுக்கள் (SHGs) குறித்துப் பின்வருவனவற்றுள் எவை உண்மையானவை?<br>(1) பெரும்பாலான சுய உதவிக் குழுக்கள் 10 முதல் 20 உறுப்பினர்களைக் கொண்ட மகளிர் குழுக்களாகும்.<br>(2) சுய உதவிக் குழு சிறிய சேமிப்புகளை ஊக்குவிக்கிறது.<br>(3) சுய உதவிக் குழுக்கள் சுயமாக நிர்வகிக்கப்படுவதில்லை.",
+    "optionsEn": [
+      "(1) only",
+      "(1) and (2) only",
+      "(1) and (3) only",
+      "(2) and (3) only",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "(1) மட்டும்",
+      "(1) மற்றும் (2) மட்டும்",
+      "(1) மற்றும் (3) மட்டும்",
+      "(2) மற்றும் (3) மட்டும்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct pairs listed below:<br>(1) POCSO Act – 2012<br>(2) Child Line – 1098<br>(3) Central Government Hindu Succession Amendment Act – 1989<br>(4) Right to Education Act – 2009",
+    "ta": "கீழே பட்டியலிடப்பட்டுள்ள சரியான இணைகளைத் தேர்ந்தெடுக்கவும்:<br>(1) போக்சோ (POCSO) சட்டம் – 2012<br>(2) சைல்டு லைன் (Child Line) – 1098<br>(3) மத்திய அரசு இந்து வாரிசுரிமைத் திருத்தச் சட்டம் – 1989<br>(4) கட்டாயக் கல்வி உரிமைச் சட்டம் – 2009",
+    "optionsEn": [
+      "(1), (2) and (3) are correct",
+      "(2), (3) and (4) are correct",
+      "(1), (3) and (4) are correct",
+      "(1), (2) and (4) are correct",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "(1), (2) மற்றும் (3) ஆகியவை சரி",
+      "(2), (3) மற்றும் (4) ஆகியவை சரி",
+      "(1), (3) மற்றும் (4) ஆகியவை சரி",
+      "(1), (2) மற்றும் (4) ஆகியவை சரி",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Which is/are the key feature/s of the Women's Reservation Bill passed by the Lok Sabha on 20th Sept. 2023?<br>(i) The Bill reserves 33% of all seats for women in the Lok Sabha and State Legislative Assemblies.<br>(ii) It will not apply to the seats reserved for SC/ST in the Lok Sabha and State Legislatures.<br>(iii) Reservation to be provided for 25 years.<br>(iv) To be effective after the delimitation exercise.",
+    "ta": "செப்டம்பர் 20, 2023 அன்று மக்களவையில் நிறைவேற்றப்பட்ட மகளிர் இடஒதுக்கீடு மசோதாவின் முக்கிய அம்சம்/அம்சங்கள் எது/எவை?<br>(i) மக்களவை மற்றும் மாநிலச் சட்டமன்றங்களில் பெண்களுக்கு அனைத்து இடங்களிலும் 33% இடஒதுக்கீடு வழங்க இம்மசோதா வழிவகை செய்கிறது.<br>(ii) மக்களவை மற்றும் மாநிலச் சட்டமன்றங்களில் SC/ST பிரிவினருக்கு ஒதுக்கப்பட்ட இடங்களுக்கு இது பொருந்தாது.<br>(iii) 25 ஆண்டுகளுக்கு இடஒதுக்கீடு வழங்கப்படும்.<br>(iv) தொகுதி மறுவரையறை நடவடிக்கைக்குப் பிறகு நடைமுறைக்கு வரும்.",
+    "optionsEn": [
+      "(i) and (ii) only",
+      "(i) and (iv) only",
+      "(ii) and (iii) only",
+      "(i) and (iii) only",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "(i) மற்றும் (ii) மட்டும்",
+      "(i) மற்றும் (iv) மட்டும்",
+      "(ii) மற்றும் (iii) மட்டும்",
+      "(i) மற்றும் (iii) மட்டும்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Consider the following statements about the Women Helpline. Which among the following statements is incorrect?",
+    "ta": "மகளிர் உதவித் தொலைபேசி (Women Helpline) பற்றிய பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க. பின்வரும் கூற்றுகளில் எது தவறானது?",
+    "optionsEn": [
+      "Provide toll-free 24-hour telecom service to women affected by conflicts seeking support and information",
+      "Facilitate crisis and non-crisis intervention through referral to the appropriate agencies",
+      "Provide information about appropriate support services and government schemes available to women affected by violence",
+      "Provide integrated support and assistance to women affected by violence in public spaces only",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "பாதிப்புகளுக்கு உள்ளான பெண்கள் உதவி மற்றும் தகவல்களைப் பெறுவதற்கு 24 மணி நேரக் கட்டணமில்லா தொலைத்தொடர்பு சேவையை வழங்குதல்",
+      "பொருத்தமான முகமைகளுக்குப் பரிந்துரைப்பதன் மூலம் நெருக்கடி மற்றும் நெருக்கடியற்ற தலையீடுகளை எளிதாக்குதல்",
+      "வன்முறையால் பாதிக்கப்பட்ட பெண்களுக்குக் கிடைக்கும் தகுந்த ஆதரவுச் சேவைகள் மற்றும் அரசுத் திட்டங்கள் குறித்த தகவல்களை வழங்குதல்",
+      "பொது இடங்களில் வன்முறையால் பாதிக்கப்பட்ட பெண்களுக்கு மட்டும் ஒருங்கிணைந்த ஆதரவு மற்றும் உதவியை வழங்குதல்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct answer: POCSO Act",
+    "ta": "சரியான விடையைத் தேர்ந்தெடுக்கவும்: POCSO சட்டம்",
+    "optionsEn": [
+      "Children Economic Exploitation",
+      "Children Sexual Exploitation",
+      "Children Sexual Abuse",
+      "Protection of Children from Sexual Offences Act",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "Children Economic Exploitation",
+      "Children Sexual Exploitation",
+      "Children Sexual Abuse",
+      "Protection of Children from Sexual Offences Act",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Consider the following statements about the Protection of Children from Sexual Offences Act, 2012. Which among the following statements is correct?",
+    "ta": "பாலியல் குற்றங்களிலிருந்து குழந்தைகளைப் பாதுகாக்கும் சட்டம், 2012 பற்றிய பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க. பின்வரும் கூற்றுகளில் எது சரியானது?",
+    "optionsEn": [
+      "Punishment for pornographic offences shall not be less than 3 years",
+      "Punishment for failure to report an offence is imprisonment up to 6 months, with fine or both",
+      "Punishment for abetment of an offence is 5 years",
+      "Punishment for penetrative assault is 7 years",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "ஆபாசப் படக் குற்றங்களுக்கான தண்டனை 3 ஆண்டுகளுக்குக் குறையாமல் இருக்க வேண்டும்",
+      "குற்றத்தைப் புகாரளிக்கத் தவறுவதற்கான தண்டனை 6 மாதங்கள் வரை சிறைத்தண்டனை, அபராதம் அல்லது இரண்டும் ஆகும்",
+      "குற்றத்திற்கு உடந்தையாக இருப்பதற்கான தண்டனை 5 ஆண்டுகள்",
+      "ஊடுருவும் தாக்குதலுக்கான தண்டனை 7 ஆண்டுகள்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "In which year was the National Mission for Empowerment of Women (NMEW) launched?",
+    "ta": "பெண்களுக்கு அதிகாரமளிப்பதற்கான தேசிய இயக்கம் (NMEW) எந்த ஆண்டில் தொடங்கப்பட்டது?",
+    "optionsEn": [
+      "2007",
+      "2008",
+      "2009",
+      "2010"
+    ],
+    "optionsTa": [
+      "2007",
+      "2008",
+      "2009",
+      "2010"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "The term \"Missing Women\" phenomenon occurs due to",
+    "ta": "\"காணாமல் போகும் பெண்கள்\" (Missing Women) என்ற நிகழ்வு எதனால் ஏற்படுகிறது?",
+    "optionsEn": [
+      "Preference for a son/male child",
+      "Inadequate data",
+      "Women trafficking",
+      "Early marriage of girl child",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "ஆண் குழந்தைக்கான விருப்பம்",
+      "போதுமான தரவுகள் இல்லாமை",
+      "பெண்கள் கடத்தல்",
+      "பெண் குழந்தைகளின் குழந்தைத் திருமணம்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "match",
+    "en": "Match the following:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Act</b></td><td style='width:50%; padding:6px 0;'><b>Year</b></td></tr><tr><td style='padding:6px 0;'>a) Child Marriage Prohibition Act</td><td style='padding:6px 0;'>1. 1961</td></tr><tr><td style='padding:6px 0;'>b) Dowry Prohibition Act</td><td style='padding:6px 0;'>2. 2005</td></tr><tr><td style='padding:6px 0;'>c) Domestic Violence Act</td><td style='padding:6px 0;'>3. 2013</td></tr><tr><td style='padding:6px 0;'>d) Sexual Harassment of Women at Workplace Act</td><td style='padding:6px 0;'>4. 2006</td></tr></table>",
+    "ta": "பின்வருவனவற்றைப் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>சட்டம்</b></td><td style='width:50%; padding:6px 0;'><b>ஆண்டு</b></td></tr><tr><td style='padding:6px 0;'>அ) குழந்தைத் திருமணத் தடைச் சட்டம்</td><td style='padding:6px 0;'>1. 1961</td></tr><tr><td style='padding:6px 0;'>ஆ) வரதட்சணைத் தடைச் சட்டம்</td><td style='padding:6px 0;'>2. 2005</td></tr><tr><td style='padding:6px 0;'>இ) குடும்ப வன்முறைத் தடுப்புச் சட்டம்</td><td style='padding:6px 0;'>3. 2013</td></tr><tr><td style='padding:6px 0;'>ஈ) பணியிடத்தில் பெண்களுக்கு எதிரான பாலியல் துன்புறுத்தல் சட்டம்</td><td style='padding:6px 0;'>4. 2006</td></tr></table>",
+    "optionsEn": [
+      "a-2, b-4, c-1, d-3",
+      "a-3, b-1, c-4, d-2",
+      "a-4, b-1, c-2, d-3",
+      "a-2, b-3, c-4, d-1"
+    ],
+    "optionsTa": [
+      "அ-2, ஆ-4, இ-1, ஈ-3",
+      "அ-3, ஆ-1, இ-4, ஈ-2",
+      "அ-4, ஆ-1, இ-2, ஈ-3",
+      "அ-2, ஆ-3, இ-4, ஈ-1"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following with regard to women development is/are correct?<br>I. Increasing the involvement of women in decision making<br>II. Encouraging women as entrepreneurs<br>III. Initiating measures to improve the working conditions of women in unorganised sectors",
+    "ta": "மகளிர் மேம்பாடு தொடர்பாகப் பின்வருவனவற்றுள் எது/எவை சரியானவை?<br>I. முடிவெடுக்கும் செயல்பாடுகளில் பெண்களின் பங்கேற்பை அதிகரித்தல்<br>II. பெண்களைத் தொழில்முனைவோர்களாக ஊக்குவித்தல்<br>III. அமைப்புசாராத் துறைகளில் பணிபுரியும் பெண்களின் பணிச்சூழலை மேம்படுத்த நடவடிக்கை எடுத்தல்",
+    "optionsEn": [
+      "(I) only",
+      "(I) and (III) only",
+      "(I) and (II) only",
+      "All (I), (II) and (III)",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "(I) மட்டும்",
+      "(I) மற்றும் (III) மட்டும்",
+      "(I) மற்றும் (II) மட்டும்",
+      "(I), (II) மற்றும் (III) ஆகிய அனைத்தும்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "The Bill for 33% reservation for women in Parliament and State Legislatures was first introduced during the tenure of which of the following Prime Ministers?",
+    "ta": "நாடாளுமன்றம் மற்றும் மாநிலச் சட்டமன்றங்களில் பெண்களுக்கு 33% இடஒதுக்கீடு வழங்குவதற்கான மசோதா முதன்முதலில் எந்தப் பிரதமரின் ஆட்சிக்காலத்தில் அறிமுகப்படுத்தப்பட்டது?",
+    "optionsEn": [
+      "Deve Gowda",
+      "Rajiv Gandhi",
+      "Manmohan Singh",
+      "P.V. Narasimha Rao",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "தேவே கவுடா",
+      "ராஜீவ் காந்தி",
+      "மன்மோகன் சிங்",
+      "பி.வி. நரசிம்ம ராவ்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Who said that \"To call Woman the weaker sex is a libel; it is man's injustice to Woman\"?",
+    "ta": "\"பெண்ணை பலவீனமான பாலினம் என்று கூறுவது அவதூறு; அது ஆண் பெண்ணுக்கு இழைக்கும் அநீதியாகும்\" என்று கூறியவர் யார்?",
+    "optionsEn": [
+      "Jawaharlal Nehru",
+      "Mahatma Gandhi",
+      "Swami Vivekananda",
+      "Savitribai Phule",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "ஜவகர்லால் நேரு",
+      "மகாத்மா காந்தி",
+      "சுவாமி விவேகானந்தர்",
+      "சாவித்ரிபாய் பூலே",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): The first All Women Police Station was set up in 1992.<br><br>Reason (R): To specifically cater to the complaints and grievances of women.",
+    "ta": "கூற்று (A): முதல் அனைத்து மகளிர் காவல் நிலையம் 1992ஆம் ஆண்டில் அமைக்கப்பட்டது.<br><br>காரணம் (R): பெண்களின் புகார்கள் மற்றும் குறைகளைக் குறிப்பாகக் கையாள்வதற்காக அமைக்கப்பட்டது.",
+    "optionsEn": [
+      "A is false, R is true",
+      "A is true, R is false",
+      "Both A and R are true but R is not the correct explanation of A",
+      "Both A and R are true and R is the correct explanation of A",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "கூற்று (A) தவறு, காரணம் (R) சரி",
+      "கூற்று (A) சரி, காரணம் (R) தவறு",
+      "கூற்று (A) மற்றும் காரணம் (R) இரண்டும் சரி, ஆனால் காரணம் (R) கூற்று (A)-க்கான சரியான விளக்கமல்ல",
+      "கூற்று (A) மற்றும் காரணம் (R) இரண்டும் சரி, மற்றும் காரணம் (R) கூற்று (A)-க்கான சரியான விளக்கமாகும்",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "The 'Empowerment of Women' policy focuses on<br>(i) Poverty Eradication<br>(ii) Micro Credit<br>(iii) Women and Economic Development",
+    "ta": "'மகளிர் அதிகாரமளித்தல்' (Empowerment of Women) கொள்கை எவற்றில் கவனம் செலுத்துகிறது?<br>(i) வறுமை ஒழிப்பு<br>(ii) குறுங்கடன் (Micro Credit)<br>(iii) பெண்கள் மற்றும் பொருளாதார மேம்பாடு",
+    "optionsEn": [
+      "(i) only",
+      "(ii) only",
+      "(iii) only",
+      "(i), (ii) and (iii)",
+      "Answer not known"
+    ],
+    "optionsTa": [
+      "(i) மட்டும்",
+      "(ii) மட்டும்",
+      "(iii) மட்டும்",
+      "(i), (ii) மற்றும் (iii)",
+      "விடை தெரியவில்லை"
+    ],
+    "answer": 3
+  }
+];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
