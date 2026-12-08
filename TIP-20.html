@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>TIP-20 - CONSUMER PROTECTION FORUMS (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: normal; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: normal !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">15:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> TIP-20 - POLITY</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "POLITY",
+        testNo: "TIP-20",
+        date: "08/12/2026",
+        subject: "POLITY",
+        topic: "CONSUMER PROTECTION FORUMS",
+        duration: "15",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [
+  {
+    "type": "mcq",
+    "en": "Consumer Protection Act is regarded as:",
+    "ta": "நுகர்வோர் பாதுகாப்புச் சட்டம் எவ்வாறு கருதப்படுகிறது?",
+    "optionsEn": [
+      "Consumer Protection Charter",
+      "Magna Carta of Consumer Protection",
+      "Indian Trade Charter",
+      "National Market Charter"
+    ],
+    "optionsTa": [
+      "நுகர்வோர் பாதுகாப்பு சாசனம் (Consumer Protection Charter)",
+      "நுகர்வோர் பாதுகாப்பின் மகா சாசனம் (Magna Carta of Consumer Protection)",
+      "இந்திய வர்த்தக சாசனம் (Indian Trade Charter)",
+      "தேசிய சந்தை சாசனம் (National Market Charter)"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "match",
+    "en": "Match the following Acts with their respective years.<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Act</b></td><td style='width:50%; padding:6px 0;'><b>Year</b></td></tr><tr><td style='padding:6px 0;'>1. Consumer Protection Act</td><td style='padding:6px 0;'>a. 1955</td></tr><tr><td style='padding:6px 0;'>2. Legal Metrology Act</td><td style='padding:6px 0;'>b. 1980</td></tr><tr><td style='padding:6px 0;'>3. Essential Commodities Act</td><td style='padding:6px 0;'>c. 2009</td></tr><tr><td style='padding:6px 0;'>4. Prevention of Black Marketing Act</td><td style='padding:6px 0;'>d. 1986</td></tr></table>",
+    "ta": "கீழ்க்காணும் சட்டங்களை அவற்றின் தொடர்புடைய ஆண்டுகளுடன் பொருத்துக.<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>சட்டம்</b></td><td style='width:50%; padding:6px 0;'><b>ஆண்டு</b></td></tr><tr><td style='padding:6px 0;'>1. நுகர்வோர் பாதுகாப்புச் சட்டம்</td><td style='padding:6px 0;'>a. 1955</td></tr><tr><td style='padding:6px 0;'>2. சட்ட அளவியல் சட்டம்</td><td style='padding:6px 0;'>b. 1980</td></tr><tr><td style='padding:6px 0;'>3. அத்தியாவசியப் பொருள்கள் சட்டம்</td><td style='padding:6px 0;'>c. 2009</td></tr><tr><td style='padding:6px 0;'>4. கள்ளச் சந்தை தடுப்புச் சட்டம்</td><td style='padding:6px 0;'>d. 1986</td></tr></table>",
+    "optionsEn": [
+      "1-d, 2-c, 3-a, 4-b",
+      "1-a, 2-b, 3-c, 4-d",
+      "1-c, 2-d, 3-b, 4-a",
+      "1-d, 2-b, 3-c, 4-a"
+    ],
+    "optionsTa": [
+      "1-d, 2-c, 3-a, 4-b",
+      "1-a, 2-b, 3-c, 4-d",
+      "1-c, 2-d, 3-b, 4-a",
+      "1-d, 2-b, 3-c, 4-a"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which of the following Acts was enacted in 1986?",
+    "ta": "பின்வரும் சட்டங்களில் 1986ஆம் ஆண்டில் இயற்றப்பட்ட சட்டம் எது?",
+    "optionsEn": [
+      "Legal Metrology Act",
+      "Essential Commodities Act",
+      "Consumer Protection Act",
+      "Prevention of Black Marketing Act"
+    ],
+    "optionsTa": [
+      "சட்ட அளவியல் சட்டம்",
+      "அத்தியாவசியப் பொருள்கள் சட்டம்",
+      "நுகர்வோர் பாதுகாப்புச் சட்டம்",
+      "கள்ளச் சந்தை தடுப்புச் சட்டம்"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Consumer Disputes Redressal Agencies in India follow which system?",
+    "ta": "இந்தியாவில் நுகர்வோர் குறைதீர் அமைப்புகள் எந்த முறையைப் பின்பற்றுகின்றன?",
+    "optionsEn": [
+      "Two-tier system",
+      "Three-tier system",
+      "Four-tier system",
+      "Five-tier system"
+    ],
+    "optionsTa": [
+      "இரண்டு அடுக்கு முறை",
+      "மூன்று அடுக்கு முறை",
+      "நான்கு அடுக்கு முறை",
+      "ஐந்து அடுக்கு முறை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "The Consumer Protection Act, 1986, is regarded as the Magna Carta of consumer protection because it:",
+    "ta": "நுகர்வோர் பாதுகாப்புச் சட்டம், 1986 நுகர்வோர் பாதுகாப்பின் 'மகா சாசனம்' எனக் கருதப்படக் காரணம், அது:",
+    "optionsEn": [
+      "Abolished all private businesses",
+      "Established consumer councils and grievance-redressal authorities",
+      "Introduced international trade regulations",
+      "Established a single national market"
+    ],
+    "optionsTa": [
+      "அனைத்துத் தனியார் வணிகங்களையும் ஒழித்தது",
+      "நுகர்வோர் மன்றங்கள் மற்றும் குறைதீர் அதிகார அமைப்புகளை நிறுவியது",
+      "சர்வதேச வர்த்தக விதிமுறைகளை அறிமுகப்படுத்தியது",
+      "ஒரே ஒரு தேசியச் சந்தையை நிறுவியது"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which description best captures the economic meaning of a market?",
+    "ta": "சந்தையின் பொருளாதாரப் பொருளை மிகச் சிறப்பாகக் குறிக்கும் விளக்கம் எது?",
+    "optionsEn": [
+      "An arrangement in which buyers and sellers come into direct or indirect contact to exchange goods or services",
+      "A designated physical place where all buyers and sellers meet face to face",
+      "A collection of retail shops located within one city",
+      "A government institution that sets prices for all commodities"
+    ],
+    "optionsTa": [
+      "பொருள்கள் அல்லது சேவைகளைப் பரிமாறிக்கொள்ள வாங்குபவர்களும் விற்பவர்களும் நேரடியாகவோ மறைமுகமாகவோ தொடர்பு கொள்ளும் ஒரு ஏற்பாடு",
+      "அனைத்து வாங்குபவர்களும் விற்பவர்களும் நேருக்கு நேர் சந்திக்கும் ஒரு குறிப்பிட்ட இயற்பியல் இடம்",
+      "ஒரு நகரத்திற்குள் அமைந்துள்ள சில்லறைக் கடைகளின் தொகுப்பு",
+      "அனைத்துப் பொருள்களுக்கும் விலை நிர்ணயிக்கும் ஓர் அரசு நிறுவனம்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Choose the correct statement about the conditions and features of a market.",
+    "ta": "சந்தையின் நிபந்தனைகள் மற்றும் பண்புகள் பற்றிய சரியான கூற்றைத் தேர்ந்தெடுக்க.",
+    "optionsEn": [
+      "A market requires business relations among buyers and sellers, and both sides should have access to market knowledge.",
+      "Buyers and sellers need not know anything about demand or consumer preferences.",
+      "A market must be confined to one geographic area and have only one seller.",
+      "A market exists only when goods are sold on credit."
+    ],
+    "optionsTa": [
+      "சந்தைக்கு வாங்குபவர்கள் மற்றும் விற்பவர்களிடையே வணிக உறவுகள் தேவை; இரு தரப்பினரும் சந்தை அறிவைப் பெற்றிருக்க வேண்டும்.",
+      "தேவை அல்லது நுகர்வோர் விருப்பங்களைப் பற்றி வாங்குபவர்களும் விற்பவர்களும் எதுவும் தெரிந்திருக்க வேண்டியதில்லை.",
+      "ஒரு சந்தை ஒரு புவியியல் பகுதிக்குள் மட்டுமே இருக்க வேண்டும் மற்றும் ஒரே ஒரு விற்பனையாளர் மட்டுமே இருக்க வேண்டும்.",
+      "பொருள்கள் கடனுக்கு விற்கப்படும்போது மட்டுமே சந்தை உருவாகிறது."
+    ],
+    "answer": 0
+  },
+  {
+    "type": "match",
+    "en": "Match each geographic market type with the description that best fits it:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Geographic Market Type</b></td><td style='width:50%; padding:6px 0;'><b>Description</b></td></tr><tr><td style='padding:6px 0;'>1. Local</td><td style='padding:6px 0;'>a. Countrywide demand</td></tr><tr><td style='padding:6px 0;'>2. Regional</td><td style='padding:6px 0;'>b. Foreign bulk trade</td></tr><tr><td style='padding:6px 0;'>3. National</td><td style='padding:6px 0;'>c. One locality, often for perishable goods</td></tr><tr><td style='padding:6px 0;'>4. International</td><td style='padding:6px 0;'>d. District or group of smaller states</td></tr></table>",
+    "ta": "ஒவ்வொரு புவியியல் சந்தை வகையையும் அதற்கு மிகவும் பொருத்தமான விளக்கத்துடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>புவியியல் சந்தை வகை</b></td><td style='width:50%; padding:6px 0;'><b>விளக்கம்</b></td></tr><tr><td style='padding:6px 0;'>1. உள்ளூர்ச் சந்தை (Local)</td><td style='padding:6px 0;'>a. நாடு தழுவிய தேவை</td></tr><tr><td style='padding:6px 0;'>2. வட்டாரச் சந்தை (Regional)</td><td style='padding:6px 0;'>b. வெளிநாட்டுப் பெருமளவு வணிகம்</td></tr><tr><td style='padding:6px 0;'>3. தேசியச் சந்தை (National)</td><td style='padding:6px 0;'>c. ஓர் ஊர்/இடம், பெரும்பாலும் எளிதில் கெடும் பொருள்களுக்கு</td></tr><tr><td style='padding:6px 0;'>4. சர்வதேசச் சந்தை (International)</td><td style='padding:6px 0;'>d. மாவட்டம் அல்லது சிறிய மாநிலங்களின் தொகுப்பு</td></tr></table>",
+    "optionsEn": [
+      "1-a, 2-b, 3-c, 4-d",
+      "1-b, 2-c, 3-d, 4-a",
+      "1-c, 2-d, 3-a, 4-b",
+      "1-d, 2-a, 3-b, 4-c"
+    ],
+    "optionsTa": [
+      "1-a, 2-b, 3-c, 4-d",
+      "1-b, 2-c, 3-d, 4-a",
+      "1-c, 2-d, 3-a, 4-b",
+      "1-d, 2-a, 3-b, 4-c"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): In a very short-period market, the supply of goods is fixed and cannot be changed immediately.<br><br>Reason (R): The price in such a market depends on demand.",
+    "ta": "கூற்று (A): மிகக் குறுகிய காலச் சந்தையில் பொருள்களின் அளிப்பு நிலையானது; அதை உடனடியாக மாற்ற முடியாது.<br><br>காரணம் (R): இத்தகைய சந்தையில் விலை தேவையைப் பொறுத்தது.",
+    "optionsEn": [
+      "Both A and R are true, and R is the correct explanation of A.",
+      "A is false, but R is true.",
+      "A is true, but R is false.",
+      "Both A and R are true, but R is not the correct explanation of A."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல."
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Which comparison between spot and future markets is accurate according to the text?",
+    "ta": "பாடப்பகுதியின்படி, ரொக்கச் சந்தை (Spot market) மற்றும் எதிர்காலச் சந்தை (Future market) ஆகியவற்றுக்கு இடையிலான எந்த ஒப்பீடு துல்லியமானது?",
+    "optionsEn": [
+      "Spot markets trade only goods, whereas future markets trade only services.",
+      "Spot transactions are always regulated, whereas future transactions are never regulated.",
+      "Spot transactions involve immediate payment, whereas future transactions involve a promise to pay later.",
+      "Spot transactions require credit, whereas future transactions require immediate payment."
+    ],
+    "optionsTa": [
+      "ரொக்கச் சந்தைகளில் பொருள்கள் மட்டுமே வர்த்தகம் செய்யப்படுகின்றன; ஆனால் எதிர்காலச் சந்தைகளில் சேவைகள் மட்டுமே வர்த்தகம் செய்யப்படுகின்றன.",
+      "ரொக்கப் பரிவர்த்தனைகள் எப்போதும் ஒழுங்குபடுத்தப்படுகின்றன; ஆனால் எதிர்காலப் பரிவர்த்தனைகள் ஒருபோதும் ஒழுங்குபடுத்தப்படுவதில்லை.",
+      "ரொக்கப் பரிவர்த்தனைகளில் உடனடிப் பணம் செலுத்துதல் அடங்கும்; ஆனால் எதிர்காலப் பரிவர்த்தனைகளில் பின்னர் பணம் செலுத்துவதற்கான உறுதிமொழி அடங்கும்.",
+      "ரொக்கப் பரிவர்த்தனைகளுக்குக் கடன் தேவை; ஆனால் எதிர்காலப் பரிவர்த்தனைகளுக்கு உடனடிப் பணம் செலுத்துதல் தேவை."
+    ],
+    "answer": 2
+  },
+  {
+    "type": "match",
+    "en": "Match the market structure to its defining feature:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Market Structure</b></td><td style='width:50%; padding:6px 0;'><b>Defining Feature</b></td></tr><tr><td style='padding:6px 0;'>1. Monopoly</td><td style='padding:6px 0;'>a. Few sellers</td></tr><tr><td style='padding:6px 0;'>2. Monopolistic competition</td><td style='padding:6px 0;'>b. Many buyers and sellers with differentiated products</td></tr><tr><td style='padding:6px 0;'>3. Oligopoly</td><td style='padding:6px 0;'>c. Single seller with control and no close substitutes</td></tr></table>",
+    "ta": "சந்தை அமைப்பை அதன் சிறப்பியல்புடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>சந்தை அமைப்பு</b></td><td style='width:50%; padding:6px 0;'><b>சிறப்பியல்பு</b></td></tr><tr><td style='padding:6px 0;'>1. முற்றுரிமை (Monopoly)</td><td style='padding:6px 0;'>a. சில விற்பனையாளர்கள்</td></tr><tr><td style='padding:6px 0;'>2. முற்றுரிமைப் போட்டி (Monopolistic competition)</td><td style='padding:6px 0;'>b. வேறுபட்ட பொருள்களைக் கொண்ட பல வாங்குபவர்களும் விற்பவர்களும்</td></tr><tr><td style='padding:6px 0;'>3. சில்லோர் முற்றுரிமை (Oligopoly)</td><td style='padding:6px 0;'>c. கட்டுப்பாடு கொண்ட ஒரே விற்பனையாளர் மற்றும் நெருங்கிய மாற்றுப் பொருள்கள் இல்லாமை</td></tr></table>",
+    "optionsEn": [
+      "1-a, 2-b, 3-c",
+      "1-b, 2-a, 3-c",
+      "1-c, 2-b, 3-a",
+      "1-c, 2-a, 3-b"
+    ],
+    "optionsTa": [
+      "1-a, 2-b, 3-c",
+      "1-b, 2-a, 3-c",
+      "1-c, 2-b, 3-a",
+      "1-c, 2-a, 3-b"
+    ],
+    "answer": 2
+  },
+  {
+    "type": "mcq",
+    "en": "Which statement about the terms used for market structures is correct?",
+    "ta": "சந்தை அமைப்புகளுக்குப் பயன்படுத்தப்படும் சொற்கள் பற்றிய பின்வரும் கூற்றுகளில் எது சரியானது?",
+    "optionsEn": [
+      "The term monopolistic competition combines features associated with monopoly and perfect competition.",
+      "Oligopoly means that many sellers control the market, while monopoly means few sellers.",
+      "Monopolistic competition requires every seller to offer an identical product.",
+      "A monopoly is defined by a large number of sellers offering differentiated products."
+    ],
+    "optionsTa": [
+      "'முற்றுரிமைப் போட்டி' என்ற சொல் முற்றுரிமை மற்றும் நிறைவுப் போட்டி ஆகியவற்றுடன் தொடர்புடைய பண்புகளை ஒருங்கிணைக்கிறது.",
+      "'சில்லோர் முற்றுரிமை' என்பது பல விற்பனையாளர்கள் சந்தையைக் கட்டுப்படுத்துவதையும், 'முற்றுரிமை' என்பது சில விற்பனையாளர்களையும் குறிக்கும்.",
+      "முற்றுரிமைப் போட்டியில் ஒவ்வொரு விற்பனையாளரும் ஒரே மாதிரியான பொருளை வழங்க வேண்டும்.",
+      "வேறுபட்ட பொருள்களை வழங்கும் அதிக எண்ணிக்கையிலான விற்பனையாளர்களைக் கொண்டது முற்றுரிமை என வரையறுக்கப்படுகிறது."
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Who qualifies as a consumer under the definition given in the text?",
+    "ta": "பாடப்பகுதியில் கொடுக்கப்பட்டுள்ள வரையறையின்படி, யார் ஒரு நுகர்வோராகத் தகுதி பெறுகிறார்?",
+    "optionsEn": [
+      "A person who obtains a product free of charge for personal use",
+      "A person who purchases a product for consideration for personal use, or to earn a livelihood through self-employment",
+      "A person who receives a service under a contract of service",
+      "A person who buys goods solely for resale as part of a commercial business"
+    ],
+    "optionsTa": [
+      "தனிப்பட்ட பயன்பாட்டிற்காகப் பொருளை இலவசமாகப் பெறும் நபர்",
+      "தனிப்பட்ட பயன்பாட்டிற்காகவோ அல்லது சுயதொழில் மூலம் வாழ்வாதாரம் ஈட்டவோ பிரதிபலனுக்குப் பதிலாகப் பொருளை வாங்கும் நபர்",
+      "சேவை ஒப்பந்தத்தின் கீழ் சேவையைப் பெறும் நபர்",
+      "வணிக நோக்கத்திற்காக மறுவிற்பனை செய்வதற்காக மட்டுமே பொருள்களை வாங்கும் நபர்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which person is explicitly excluded from the definition of a consumer in the text?",
+    "ta": "பாடப்பகுதியில் நுகர்வோர் என்பதற்கான வரையறையிலிருந்து வெளிப்படையாக விலக்கப்பட்டுள்ள நபர் யார்?",
+    "optionsEn": [
+      "A beneficiary who uses purchased goods with the purchaser's approval",
+      "A person who hires a service for a commercial purpose",
+      "A buyer who has partly paid and partly promised to pay",
+      "A self-employed person who buys equipment to earn a livelihood"
+    ],
+    "optionsTa": [
+      "வாங்குபவரின் ஒப்புதலுடன் வாங்கப்பட்ட பொருள்களைப் பயன்படுத்தும் பயனாளி",
+      "வணிக நோக்கத்திற்காக ஒரு சேவையை அமர்த்தும் நபர்",
+      "பகுதித் தொகையைச் செலுத்தி மீதித் தொகையைச் செலுத்த உறுதியளித்த வாங்குபவர்",
+      "வாழ்வாதாரம் ஈட்ட உபகரணங்களை வாங்கும் சுயதொழில் செய்பவர்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which example is identified as an unfair trade practice?",
+    "ta": "நியாயமற்ற வணிக நடைமுறையாக அடையாளம் காணப்பட்டுள்ள உதாரணம் எது?",
+    "optionsEn": [
+      "Displaying accurate information about a product's quality",
+      "Selling renovated or second-hand goods while representing them as new",
+      "Offering a product at a clearly stated and genuine price",
+      "Providing a promised warranty that matches the product's actual terms"
+    ],
+    "optionsTa": [
+      "ஒரு பொருளின் தரம் குறித்த துல்லியமான தகவல்களைக் காட்சிப்படுத்துதல்",
+      "புதுப்பிக்கப்பட்ட அல்லது இரண்டாம் நிலைப் பொருள்களைப் புதியவை எனக் கூறி விற்பனை செய்தல்",
+      "தெளிவாகக் குறிப்பிடப்பட்ட மற்றும் உண்மையான விலையில் ஒரு பொருளை வழங்குதல்",
+      "பொருளின் உண்மையான விதிமுறைகளுக்கு ஏற்ற வாக்குறுதியளிக்கப்பட்ட உத்தரவாதத்தை வழங்குதல்"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): A seller's notice stating \"No refund under any circumstances\" has legal weight and overrides consumer protections.<br><br>Reason (R): The text says such notices as \"No exchange\" or \"No refund\" amount to unfair trade practice and carry no legal weight.",
+    "ta": "கூற்று (A): \"எந்தச் சூழ்நிலையிலும் பணம் திரும்பப் பெறப்பட மாட்டாது\" எனக் கூறும் விற்பனையாளரின் அறிவிப்பு சட்டப்பூர்வ வலிமை கொண்டது; நுகர்வோர் பாதுகாப்புகளை மீறும் தன்மை கொண்டது.<br><br>காரணம் (R): \"மாற்றுதல் இல்லை\" அல்லது \"பணம் திரும்பத் தரப்படாது\" போன்ற அறிவிப்புகள் நியாயமற்ற வணிக நடைமுறைக்குச் சமமானவை என்றும், அவற்றிற்குச் சட்டப்பூர்வ வலிமை இல்லை என்றும் பாடப்பகுதி கூறுகிறது.",
+    "optionsEn": [
+      "A is false, but R is true.",
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "A is true, but R is false.",
+      "Both A and R are true, and R is the correct explanation of A."
+    ],
+    "optionsTa": [
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்."
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which sequence correctly states all eight basic consumer rights listed in the text?",
+    "ta": "பாடப்பகுதியில் பட்டியலிடப்பட்டுள்ள எட்டு அடிப்படை நுகர்வோர் உரிமைகளையும் சரியாகக் கூறும் வரிசை எது?",
+    "optionsEn": [
+      "Basic needs, safety, advertising, choice, representation, compensation, legal advice, and clean streets",
+      "Basic needs, low prices, information, credit, representation, refund, employment, and a healthy environment",
+      "Safety, profit, information, choice, free goods, redress, consumer education, and privacy",
+      "Basic needs, safety, information, choice, representation, redress, consumer education, and a healthy environment"
+    ],
+    "optionsTa": [
+      "அடிப்படைத் தேவைகள், பாதுகாப்பு, விளம்பரம், தேர்வு, பிரதிநிதித்துவம், இழப்பீடு, சட்ட ஆலோசனை, தூய்மையான தெருக்கள்",
+      "அடிப்படைத் தேவைகள், குறைந்த விலைகள், தகவல், கடன், பிரதிநிதித்துவம், பணத் திருப்பி அளிப்பு, வேலைவாய்ப்பு, ஆரோக்கியமான சூழல்",
+      "பாதுகாப்பு, லாபம், தகவல், தேர்வு, இலவசப் பொருள்கள், குறைதீர்ப்பு, நுகர்வோர் கல்வி, தனியுரிமை",
+      "அடிப்படைத் தேவைகள், பாதுகாப்பு, தகவல், தேர்வு, பிரதிநிதித்துவம், குறைதீர்ப்பு, நுகர்வோர் கல்வி, ஆரோக்கியமான சூழல்"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "match",
+    "en": "Match the consumer right to the most directly related purpose:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Consumer Right</b></td><td style='width:50%; padding:6px 0;'><b>Related Purpose</b></td></tr><tr><td style='padding:6px 0;'>1. Right to Information</td><td style='padding:6px 0;'>a. Obtain product details</td></tr><tr><td style='padding:6px 0;'>2. Right to Choose</td><td style='padding:6px 0;'>b. Select among alternatives</td></tr><tr><td style='padding:6px 0;'>3. Right to Redress</td><td style='padding:6px 0;'>c. Seek a remedy for a grievance</td></tr><tr><td style='padding:6px 0;'>4. Right to Consumer Education</td><td style='padding:6px 0;'>d. Gain knowledge to make informed consumer decisions</td></tr></table>",
+    "ta": "நுகர்வோர் உரிமையை அதனுடன் நேரடியாகத் தொடர்புடைய நோக்கத்துடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நுகர்வோர் உரிமை</b></td><td style='width:50%; padding:6px 0;'><b>தொடர்புடைய நோக்கம்</b></td></tr><tr><td style='padding:6px 0;'>1. தகவல் அறியும் உரிமை</td><td style='padding:6px 0;'>a. பொருள் விவரங்களைப் பெறுதல்</td></tr><tr><td style='padding:6px 0;'>2. தேர்ந்தெடுக்கும் உரிமை</td><td style='padding:6px 0;'>b. மாற்றுகளுக்கு இடையே தேர்ந்தெடுத்தல்</td></tr><tr><td style='padding:6px 0;'>3. குறைதீர் உரிமை</td><td style='padding:6px 0;'>c. குறைக்கான பரிகாரம் தேடுதல்</td></tr><tr><td style='padding:6px 0;'>4. நுகர்வோர் கல்வி உரிமை</td><td style='padding:6px 0;'>d. தகவலறிந்த நுகர்வோர் முடிவுகளை எடுக்க அறிவு பெறுதல்</td></tr></table>",
+    "optionsEn": [
+      "1-c, 2-b, 3-d, 4-a",
+      "1-b, 2-a, 3-d, 4-c",
+      "1-b, 2-a, 3-c, 4-d",
+      "1-a, 2-b, 3-c, 4-d"
+    ],
+    "optionsTa": [
+      "1-c, 2-b, 3-d, 4-a",
+      "1-b, 2-a, 3-d, 4-c",
+      "1-b, 2-a, 3-c, 4-d",
+      "1-a, 2-b, 3-c, 4-d"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Which statement best explains the purpose of consumer protection?",
+    "ta": "நுகர்வோர் பாதுகாப்பின் நோக்கத்தை மிகச் சிறப்பாக விளக்கும் கூற்று எது?",
+    "optionsEn": [
+      "To protect consumer rights, promote fair trade and accurate information, and prevent businesses from gaining advantage through unfair practices",
+      "To remove all competition from markets",
+      "To guarantee that every business earns the same profit",
+      "To ensure that consumers buy only goods manufactured by the government"
+    ],
+    "optionsTa": [
+      "நுகர்வோர் உரிமைகளைப் பாதுகாத்தல், நியாயமான வணிகம் மற்றும் துல்லியமான தகவல்களை ஊக்குவித்தல், நியாயமற்ற நடைமுறைகளால் வணிகங்கள் ஆதாயம் அடைவதைத் தடுத்தல்",
+      "சந்தைகளிலிருந்து அனைத்துப் போட்டிகளையும் நீக்குதல்",
+      "ஒவ்வொரு வணிகமும் ஒரே லாபத்தை ஈட்டுவதை உறுதி செய்தல்",
+      "அரசால் தயாரிக்கப்பட்ட பொருள்களை மட்டுமே நுகர்வோர் வாங்குவதை உறுதி செய்தல்"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which pairing correctly matches a regulatory organisation with its full name?",
+    "ta": "ஒழுங்குமுறை அமைப்பை அதன் முழுப் பெயருடன் சரியாகப் பொருத்தும் இணை எது?",
+    "optionsEn": [
+      "TRAI — Telecom Regulatory Authority of India",
+      "IRDAI — Indian Retail Development Authority of India",
+      "TRAI — Trade Regulation Authority of India",
+      "IRDAI — Indian Rights and Distribution Authority of India"
+    ],
+    "optionsTa": [
+      "TRAI — Telecom Regulatory Authority of India",
+      "IRDAI — Indian Retail Development Authority of India",
+      "TRAI — Trade Regulation Authority of India",
+      "IRDAI — Indian Rights and Distribution Authority of India"
+    ],
+    "answer": 0
+  },
+  {
+    "type": "mcq",
+    "en": "Which statement about the Consumer Protection Act, 1986 (COPRA) is correct according to the text?",
+    "ta": "பாடப்பகுதியின்படி, நுகர்வோர் பாதுகாப்புச் சட்டம், 1986 (COPRA) பற்றிய பின்வரும் கூற்றுகளில் எது சரியானது?",
+    "optionsEn": [
+      "It was enacted in 2019 primarily to regulate online shopping.",
+      "It dealt exclusively with price controls and did not address unfair trade practices.",
+      "It established only a national commission and prohibited state and district forums.",
+      "It provided for consumer councils and authorities to address grievances and is described as a 'Magna Carta' of consumer protection in India."
+    ],
+    "optionsTa": [
+      "இது இணையவழி வணிகத்தை ஒழுங்குபடுத்துவதற்காக முதன்மையாக 2019இல் இயற்றப்பட்டது.",
+      "இது விலைக் கட்டுப்பாடுகளை மட்டுமே கையாண்டது; நியாயமற்ற வணிக நடைமுறைகளைக் கையாளவில்லை.",
+      "இது ஒரு தேசிய ஆணையத்தை மட்டுமே நிறுவியது; மாநில மற்றும் மாவட்ட மன்றங்களைத் தடை செய்தது.",
+      "இது குறைகளைத் தீர்க்க நுகர்வோர் மன்றங்கள் மற்றும் அதிகார அமைப்புகளுக்கு வழிவகை செய்தது; இந்தியாவின் நுகர்வோர் பாதுகாப்பின் 'மகா சாசனம்' என வர்ணிக்கப்படுகிறது."
+    ],
+    "answer": 3
+  },
+  {
+    "type": "mcq",
+    "en": "Under the Consumer Protection Act, 2019 provisions described in the text, which value-based jurisdictional arrangement is correct?",
+    "ta": "பாடப்பகுதியில் விவரிக்கப்பட்டுள்ள நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 விதிகளின் கீழ், மதிப்பு அடிப்படையிலான அதிகார வரம்பு ஏற்பாடுகளில் எது சரியானது?",
+    "optionsEn": [
+      "District: above INR 100 million; State: up to INR 10 million; National: above INR 10 million",
+      "District: up to INR 10 million; State: above INR 10 million and up to INR 100 million; National: above INR 100 million",
+      "District: up to INR 2 million; State: above INR 2 million and up to INR 10 million; National: above INR 10 million",
+      "District: up to INR 100 million; State: above INR 100 million; National: up to INR 10 million"
+    ],
+    "optionsTa": [
+      "மாவட்டம்: ₹100 மில்லியனுக்கு மேல்; மாநிலம்: ₹10 மில்லியன் வரை; தேசியம்: ₹10 மில்லியனுக்கு மேல்",
+      "மாவட்டம்: ₹10 மில்லியன் வரை; மாநிலம்: ₹10 மில்லியனுக்கு மேல் மற்றும் ₹100 மில்லியன் வரை; தேசியம்: ₹100 மில்லியனுக்கு மேல்",
+      "மாவட்டம்: ₹2 மில்லியன் வரை; மாநிலம்: ₹2 மில்லியனுக்கு மேல் மற்றும் ₹10 மில்லியன் வரை; தேசியம்: ₹10 மில்லியனுக்கு மேல்",
+      "மாவட்டம்: ₹100 மில்லியன் வரை; மாநிலம்: ₹100 மில்லியனுக்கு மேல்; தேசியம்: ₹10 மில்லியன் வரை"
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which combination consists entirely of features attributed to the Consumer Protection Act, 2019 in the text?",
+    "ta": "பாடப்பகுதியில் நுகர்வோர் பாதுகாப்புச் சட்டம், 2019-க்கு உரிய அம்சங்களாகக் கூறப்பட்டுள்ளவற்றில் எது முழுமையாகச் சரியானது?",
+    "optionsEn": [
+      "A ban on e-commerce complaints, removal of consumer councils, and mandatory in-person hearings",
+      "Transfer of all consumer disputes to the district level and removal of investigation powers",
+      "Abolition of penalties for misleading advertisements and exclusion of online buyers",
+      "Electronic complaint filing, hearings through video-conferencing, and creation of the Central Consumer Protection Authority"
+    ],
+    "optionsTa": [
+      "இணையவழி வணிகப் புகார்களுக்குத் தடை, நுகர்வோர் மன்றங்களை நீக்குதல், நேரில் விசாரணை கட்டாயம்",
+      "அனைத்து நுகர்வோர் வழக்குகளையும் மாவட்ட அளவிற்கு மாற்றுதல் மற்றும் விசாரணை அதிகாரங்களை நீக்குதல்",
+      "தவறான விளம்பரங்களுக்கான அபராதங்களை நீக்குதல் மற்றும் இணையவழி வாங்குபவர்களை விலக்குதல்",
+      "மின்னணு முறையில் புகார் பதிவு செய்தல், காணொலிக் காட்சி மூலம் விசாரணைகள், மத்திய நுகர்வோர் பாதுகாப்பு ஆணையம் உருவாக்கம்"
+    ],
+    "answer": 3
+  },
+  {
+    "type": "assertion",
+    "en": "Assertion (A): Under the 2019 Act features described in the text, an online purchaser can fall within the definition of a consumer.<br><br>Reason (R): The definition covers purchases through offline or online transactions, electronic means, teleshopping, direct selling, or multi-level marketing.",
+    "ta": "கூற்று (A): பாடப்பகுதியில் விவரிக்கப்பட்டுள்ள 2019 சட்ட அம்சங்களின் கீழ், இணையவழியில் பொருள் வாங்குபவரும் நுகர்வோர் என்ற வரையறைக்குள் வர முடியும்.<br><br>காரணம் (R): நேரடி அல்லது இணையவழிப் பரிவர்த்தனைகள், மின்னணு வழிகள், தொலைக்காட்சி வணிகம், நேரடி விற்பனை அல்லது பல நிலைச் சந்தைப்படுத்தல் மூலம் மேற்கொள்ளப்படும் கொள்முதல்களையும் இவ்வுரை உள்ளடக்குகிறது.",
+    "optionsEn": [
+      "Both A and R are true, but R is not the correct explanation of A.",
+      "Both A and R are true, and R is the correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    "optionsTa": [
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; ஆனால் காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் அல்ல.",
+      "கூற்று (A), காரணம் (R) இரண்டும் சரி; காரணம் (R) என்பது கூற்று (A)க்குச் சரியான விளக்கம் ஆகும்.",
+      "கூற்று (A) சரி, ஆனால் காரணம் (R) தவறு.",
+      "கூற்று (A) தவறு, ஆனால் காரணம் (R) சரி."
+    ],
+    "answer": 1
+  },
+  {
+    "type": "mcq",
+    "en": "Which pairing accurately describes the CCPA's powers regarding misleading advertisements as stated in the text?",
+    "ta": "பாடப்பகுதியில் குறிப்பிடப்பட்டுள்ளபடி, தவறான விளம்பரங்கள் தொடர்பான மத்திய நுகர்வோர் பாதுகாப்பு ஆணையத்தின் (CCPA) அதிகாரங்களைத் துல்லியமாக விவரிக்கும் இணை எது?",
+    "optionsEn": [
+      "It may impose no monetary penalty but can permanently close any manufacturer.",
+      "It may prohibit every advertisement in an industry for a maximum of three months.",
+      "It may imprison an endorser for up to five years for a first offence, with no penalty for subsequent offences.",
+      "It may impose a penalty of up to INR 1 million for a first offence and prohibit an endorser from endorsing the product for up to one year."
+    ],
+    "optionsTa": [
+      "எவ்விதப் பண அபராதமும் விதிக்காது; ஆனால் எந்த உற்பத்தியாளரையும் நிரந்தரமாக மூடலாம்.",
+      "ஒரு துறையில் உள்ள ஒவ்வொரு விளம்பரத்தையும் அதிகபட்சம் மூன்று மாதங்களுக்குத் தடை செய்யலாம்.",
+      "முதல் குற்றத்திற்கு ஐந்து ஆண்டுகள் வரை சிறைத்தண்டனை விதிக்கலாம்; அடுத்தடுத்த குற்றங்களுக்கு அபராதம் இல்லை.",
+      "முதல் குற்றத்திற்கு ₹1 மில்லியன் வரை அபராதம் விதிக்கலாம் மற்றும் விளம்பரத் தூதர் அத்தயாரிப்பை விளம்பரப்படுத்துவதை ஓராண்டு வரை தடை செய்யலாம்."
+    ],
+    "answer": 3
+  }
+];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = txt;
+        let extraClass = "question-text";
+        let passageHtml = "";
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word;">Q${i+1}. ${txt}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        let candidateName = window.actualStudentName;
+        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
+            candidateName = prompt("Please enter your name to start the exam:", "");
+            if (!candidateName) return;
+            window.actualStudentName = candidateName;
+        }
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        autoSaveState();
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
