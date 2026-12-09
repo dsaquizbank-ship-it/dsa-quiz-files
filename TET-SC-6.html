@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-    <title>TET-SC-6 - STATES OF MATTER (SET-1)</title>
+    <title>TET-SC-6 - 8TH UNIT 4: HEAT (SET-1)</title>
     <script>
         window.MathJax = {
             tex: {
@@ -44,6 +44,7 @@
         .language-toggle { background: var(--accent-dark); color: white; border: none; }
         .question-container { padding: 0; }
         .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
         .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
         .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
         mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
@@ -119,6 +120,11 @@
             @page { size: A4; margin: 1.5cm; } 
         }
         @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+        .qb-match-prompt { font-weight: 700; margin-bottom: 8px; }
+        .qb-match-plain { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 8px 0 14px; font-size: 1rem; }
+        .qb-match-plain th, .qb-match-plain td { border: none; padding: 10px 16px 10px 0; vertical-align: top; text-align: left; background: transparent; }
+        .qb-match-plain td + td, .qb-match-plain th + th { padding-left: 16px; padding-right: 0; }
+        .qb-match-plain th { font-weight: 700; }
     </style>
 </head>
 <body>
@@ -130,7 +136,7 @@
     <div id="quizContainer" style="display: none;">
         <div class="header-bar">
             <div class="candidate-badge" id="quizCandidateName">Candidate</div>
-            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="timer-box" id="timerDisplay">15:00</div>
             <div class="top-buttons">
                 <div id="topClearBtnContainer"></div>
                 <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
@@ -209,215 +215,14 @@
     let dashboard = {
         examTitle: "TET SCIENCE",
         testNo: "TET-SC-6",
-        date: "02/12/2026",
+        date: "09/12/2026",
         subject: "TET SCIENCE",
-        topic: "STATES OF MATTER",
-        duration: "30",
+        topic: "8TH UNIT 4: HEAT",
+        duration: "15",
         totalMarks: "0",
         negativeMark: 0,
     };
-let QUESTIONS = [
-  {
-    "type": "mcq",
-    "en": "Which of the following substances experiences the least change in shape when subjected to a change in pressure?",
-    "ta": "அழுத்த மாற்றத்திற்கு உட்படுத்தப்படும்போது வடிவத்தில் மிகக் குறைந்த மாற்றத்தை அனுபவிக்கும் பொருள் எது?",
-    "optionsEn": ["Liquid", "Plasma", "Gas", "Solid"],
-    "optionsTa": ["திரவம்", "பிளாஸ்மா", "வாயு", "திடப்பொருள்"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following does NOT correctly match a change in the state of matter with its corresponding process?",
-    "ta": "பருப்பொருளின் நிலை மாற்றத்தை அதற்குரிய செயல்முறையுடன் சரியாகப் பொருத்தாதது எது?",
-    "optionsEn": ["Gas to Liquid: Sublimation", "Gas to Solid: Deposition", "Solid to Gas: Sublimation", "Liquid to Gas: Evaporation"],
-    "optionsTa": ["வாயு முதல் திரவம்: பதங்கமாதல்", "வாயு முதல் திடம்: படிவு", "திடம் முதல் வாயு: பதங்கமாதல்", "திரவம் முதல் வாயு: ஆவியாதல்"],
-    "answer": 0
-  },
-  {
-    "type": "mcq",
-    "en": "At which of the following temperatures does a liquid change into a solid upon cooling?",
-    "ta": "குளிர்விக்கும்போது திரவம் திடமாக மாறும் வெப்பநிலை எது?",
-    "optionsEn": ["Melting point", "Condensation point", "Boiling point", "Freezing point"],
-    "optionsTa": ["உருகுநிலை", "ஒடுக்க நிலை", "கொதிநிலை", "உறைநிலை"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "Gas to liquid and liquid to solid conversion is:",
-    "ta": "வாயு முதல் திரவம் மற்றும் திரவம் முதல் திடம் மாற்றம் என்பது:",
-    "optionsEn": ["solidification and condensation respectively", "fusion and vaporisation respectively", "condensation and solidification respectively", "sublimation and fusion respectively"],
-    "optionsTa": ["திடமாதல் மற்றும் ஒடுக்கம் முறையே", "உருகுதல் மற்றும் ஆவியாதல் முறையே", "ஒடுக்கம் மற்றும் திடமாதல் முறையே", "பதங்கமாதல் மற்றும் உருகுதல் முறையே"],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following is the characteristic of a liquid?",
-    "ta": "பின்வருவனவற்றில் திரவத்தின் பண்பு எது?",
-    "optionsEn": ["It is highly compressible.", "It has fixed volume but not fixed shape.", "It has fixed shape and volume.", "It is hard."],
-    "optionsTa": ["இது மிகவும் அமுக்கக்கூடியது.", "இதற்கு நிலையான கனஅளவு உண்டு, ஆனால் நிலையான வடிவம் இல்லை.", "இதற்கு நிலையான வடிவமும் கனஅளவும் உண்டு.", "இது கடினமானது."],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following processes will take place the slowest for the same quantity of liquid?",
-    "ta": "ஒரே அளவு திரவத்திற்கு பின்வரும் செயல்முறைகளில் எது மிக மெதுவாக நடைபெறும்?",
-    "optionsEn": ["Boiling", "Freezing", "Condensation", "Evaporation"],
-    "optionsTa": ["கொதித்தல்", "உறைதல்", "ஒடுக்கம்", "ஆவியாதல்"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "A change of state directly from gas to solid without changing into liquid state is called:",
-    "ta": "திரவ நிலைக்கு மாறாமல் நேரடியாக வாயு நிலையிலிருந்து திட நிலைக்கு மாறும் நிலை மாற்றம் என அழைக்கப்படுவது:",
-    "optionsEn": ["fusion", "solidification", "vaporisation", "deposition"],
-    "optionsTa": ["உருகுதல்", "திடமாதல்", "ஆவியாதல்", "படிவு"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "The temperature at which a liquid starts boiling at atmospheric pressure is known as:",
-    "ta": "வளிமண்டல அழுத்தத்தில் ஒரு திரவம் கொதிக்கத் தொடங்கும் வெப்பநிலை என அறியப்படுவது:",
-    "optionsEn": ["triple point", "fusion point", "melting point", "boiling point"],
-    "optionsTa": ["முப்புள்ளி", "உருகு புள்ளி", "உருகுநிலை", "கொதிநிலை"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following options best describes the Ideal Gas Law?",
-    "ta": "பின்வரும் விருப்பங்களில் நல்லியல்பு வாயு விதியைச் சிறப்பாக விவரிப்பது எது?",
-    "optionsEn": ["The pressure (P), volume (V) and temperature (T) of a fixed quantity of gas are related by the equation PV/T=constant.", "The pressure of a gas is directly proportional to its volume at constant volume.", "The total pressure of a mixture of gases is equal to the sum of the partial pressures of the individual gases.", "The volume of a gas is inversely proportional to its temperature at constant pressure."],
-    "optionsTa": ["ஒரு குறிப்பிட்ட அளவு வாயுவின் அழுத்தம் (P), கனஅளவு (V) மற்றும் வெப்பநிலை (T) ஆகியவை PV/T=மாறிலி என்ற சமன்பாட்டால் தொடர்புடையவை.", "ஒரு வாயுவின் அழுத்தம் மாறாத கனஅளவில் அதன் கனஅளவுக்கு நேர்விகிதத்தில் இருக்கும்.", "வாயுக்களின் கலவையின் மொத்த அழுத்தம் தனித்தனி வாயுக்களின் பகுதி அழுத்தங்களின் கூட்டுத்தொகைக்குச் சமம்.", "ஒரு வாயுவின் கனஅளவு மாறாத அழுத்தத்தில் அதன் வெப்பநிலைக்கு எதிர்விகிதத்தில் இருக்கும்."],
-    "answer": 0
-  },
-  {
-    "type": "mcq",
-    "en": "What will happen if you pour some acetone on your palm?",
-    "ta": "உங்கள் உள்ளங்கையில் சிறிது அசிட்டோன் ஊற்றினால் என்ன நடக்கும்?",
-    "optionsEn": ["It will cause the palm to feel cool.", "It will cause the palm to feel hot.", "It will cause no effect on the palm.", "It will cause the palm to feel itchy."],
-    "optionsTa": ["உள்ளங்கை குளிர்ச்சியாக உணரச் செய்யும்.", "உள்ளங்கை சூடாக உணரச் செய்யும்.", "உள்ளங்கையில் எந்த விளைவும் ஏற்படுத்தாது.", "உள்ளங்கை அரிப்பாக உணரச் செய்யும்."],
-    "answer": 0
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following phenomena is the reason behind wearing cotton clothes in summer?",
-    "ta": "கோடை காலத்தில் பருத்தி ஆடைகள் அணிவதற்குக் காரணமான நிகழ்வு எது?",
-    "optionsEn": ["Sublimation", "Condensation", "Fusion", "Evaporation"],
-    "optionsTa": ["பதங்கமாதல்", "ஒடுக்கம்", "உருகுதல்", "ஆவியாதல்"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "Which state of matter has the highest kinetic energy of particles?",
-    "ta": "துகள்களின் இயக்க ஆற்றல் மிக அதிகமாக உள்ள பருப்பொருளின் நிலை எது?",
-    "optionsEn": ["Liquid", "Solid", "Gas", "Plasma"],
-    "optionsTa": ["திரவம்", "திடப்பொருள்", "வாயு", "பிளாஸ்மா"],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "What is the primary difference between the particles of a solid and those of a gas?",
-    "ta": "ஒரு திடப்பொருளின் துகள்களுக்கும் வாயுவின் துகள்களுக்கும் இடையே உள்ள முதன்மை வேறுபாடு என்ன?",
-    "optionsEn": ["Solid particles move more freely than gas particles.", "Solid particles are more closely packed than gas particles.", "Solid particles have more energy than gas particles.", "Solid particles are made of different elements than gas particles."],
-    "optionsTa": ["திடத் துகள்கள் வாயுத் துகள்களை விடச் சுதந்திரமாக நகர்கின்றன.", "திடத் துகள்கள் வாயுத் துகள்களை விட நெருக்கமாக அடுக்கப்பட்டுள்ளன.", "திடத் துகள்கள் வாயுத் துகள்களை விட அதிக ஆற்றல் கொண்டவை.", "திடத் துகள்கள் வாயுத் துகள்களை விட வேறுபட்ட தனிமங்களால் ஆனவை."],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following options does NOT represent a characteristic of solids?",
-    "ta": "பின்வரும் விருப்பங்களில் திடப்பொருட்களின் பண்பைக் குறிக்காதது எது?",
-    "optionsEn": ["Solids have negligible compressibility.", "Solids have a definite shape.", "Solids have fixed volume.", "Solids have indistinct boundaries."],
-    "optionsTa": ["திடப்பொருட்கள் மிகக் குறைந்த அமுக்கத்தன்மை கொண்டவை.", "திடப்பொருட்கள் திட்டவட்டமான வடிவம் கொண்டவை.", "திடப்பொருட்கள் நிலையான கனஅளவு கொண்டவை.", "திடப்பொருட்கள் தெளிவற்ற எல்லைகள் கொண்டவை."],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "In which of the following phenomena is solid state directly transformed into gaseous state without changing into liquid state?",
-    "ta": "பின்வரும் நிகழ்வுகளில் திரவ நிலைக்கு மாறாமல் திட நிலை நேரடியாக வாயு நிலைக்கு மாறுவது எது?",
-    "optionsEn": ["Fusion", "Deposition", "Solidification", "Sublimation"],
-    "optionsTa": ["உருகுதல்", "படிவு", "திடமாதல்", "பதங்கமாதல்"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "A gas can be liquefied by ________.",
-    "ta": "ஒரு வாயுவை ________ மூலம் திரவமாக்க முடியும்.",
-    "optionsEn": ["low pressure and high temperature", "low pressure and low temperature", "high pressure and low temperature", "high pressure and high temperature"],
-    "optionsTa": ["குறைந்த அழுத்தம் மற்றும் அதிக வெப்பநிலை", "குறைந்த அழுத்தம் மற்றும் குறைந்த வெப்பநிலை", "அதிக அழுத்தம் மற்றும் குறைந்த வெப்பநிலை", "அதிக அழுத்தம் மற்றும் அதிக வெப்பநிலை"],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "Which statement is true for solid matter?",
-    "ta": "திடப் பருப்பொருளுக்கு உண்மையான கூற்று எது?",
-    "optionsEn": ["Solids have a definite shape, distinct boundary and fixed volume.", "Solids have only definite shape, but not fixed volume.", "Solids have only definite shape, but not distinct boundary.", "Solids do not have a definite shape, distinct boundary and fixed volume."],
-    "optionsTa": ["திடப்பொருட்கள் திட்டவட்டமான வடிவம், தெளிவான எல்லை மற்றும் நிலையான கனஅளவு கொண்டவை.", "திடப்பொருட்கள் திட்டவட்டமான வடிவம் மட்டுமே கொண்டவை, நிலையான கனஅளவு இல்லை.", "திடப்பொருட்கள் திட்டவட்டமான வடிவம் மட்டுமே கொண்டவை, தெளிவான எல்லை இல்லை.", "திடப்பொருட்கள் திட்டவட்டமான வடிவம், தெளிவான எல்லை மற்றும் நிலையான கனஅளவு கொண்டவை அல்ல."],
-    "answer": 0
-  },
-  {
-    "type": "mcq",
-    "en": "The rate of diffusion of liquids is higher than that of solids because:",
-    "ta": "திரவங்களின் பரவல் வீதம் திடப்பொருட்களை விட அதிகமாக உள்ளது, ஏனெனில்:",
-    "optionsEn": ["in the liquid state, particles only move freely and do not have greater space between each other", "in the liquid state, particles move freely and have greater space between each other", "in the liquid state, particles do not move freely, but have greater space between each other", "in the liquid state, particles do not move freely and do not have greater space between each other"],
-    "optionsTa": ["திரவ நிலையில், துகள்கள் சுதந்திரமாக மட்டுமே நகர்கின்றன, அவற்றுக்கிடையே அதிக இடைவெளி இல்லை", "திரவ நிலையில், துகள்கள் சுதந்திரமாக நகர்கின்றன, மேலும் அவற்றுக்கிடையே அதிக இடைவெளி உள்ளது", "திரவ நிலையில், துகள்கள் சுதந்திரமாக நகர்வதில்லை, ஆனால் அவற்றுக்கிடையே அதிக இடைவெளி உள்ளது", "திரவ நிலையில், துகள்கள் சுதந்திரமாக நகர்வதில்லை, மேலும் அவற்றுக்கிடையே அதிக இடைவெளி இல்லை"],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following is NOT a phase transition between the states of matter?",
-    "ta": "பின்வருவனவற்றில் பருப்பொருளின் நிலைகளுக்கு இடையேயான நிலை மாற்றம் அல்லாதது எது?",
-    "optionsEn": ["Sublimation", "Emission", "Condensation", "Vaporization"],
-    "optionsTa": ["பதங்கமாதல்", "உமிழ்வு", "ஒடுக்கம்", "ஆவியாதல்"],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "During the deposition procedure, which type of state conversion will take place?",
-    "ta": "படிவு செயல்முறையின் போது எந்த வகையான நிலை மாற்றம் நடைபெறும்?",
-    "optionsEn": ["Solid to gaseous state", "Liquid to solid state", "Gaseous to solid state", "Solid to liquid state"],
-    "optionsTa": ["திடம் முதல் வாயு நிலை", "திரவம் முதல் திட நிலை", "வாயு முதல் திட நிலை", "திடம் முதல் திரவ நிலை"],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following statements is/are correct regarding the effects of changes in pressure on the states of matter?<br><br>Statement I: Applying pressure and reducing temperature can liquefy gases.<br>Statement II: Solid carbon dioxide is stored under high pressure.<br><br>Choose the correct option:",
-    "ta": "பருப்பொருளின் நிலைகளில் அழுத்த மாற்றங்களின் விளைவுகள் குறித்து பின்வரும் கூற்றுகளில் எது/எவை சரியானவை?<br><br>Statement I: அழுத்தம் கொடுத்து வெப்பநிலையைக் குறைப்பதன் மூலம் வாயுக்களைத் திரவமாக்க முடியும்.<br>Statement II: திட கார்பன் டை ஆக்சைடு அதிக அழுத்தத்தில் சேமிக்கப்படுகிறது.<br><br>Choose the correct option:",
-    "optionsEn": ["Only statement I is correct.", "Both statements I and II are correct.", "Only statement II is correct.", "Neither statement I nor II is correct."],
-    "optionsTa": ["கூற்று I மட்டும் சரி.", "கூற்றுகள் I மற்றும் II இரண்டும் சரி.", "கூற்று II மட்டும் சரி.", "கூற்று I-ம் II-ம் சரி அல்ல."],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "Avogadro’s Law is correctly represented by which of the following statements?",
-    "ta": "அவகாட்ரோ விதியைச் சரியாகக் குறிக்கும் கூற்று எது?",
-    "optionsEn": ["The volume of a gas is directly proportional to its temperature at constant pressure.", "The pressure of a gas is directly proportional to its absolute temperature at constant volume.", "Equal volumes of gases at the same temperature and pressure contain an equal number of molecules.", "The total pressure of a mixture of gases is equal to the sum of the partial pressures of the individual gases."],
-    "optionsTa": ["ஒரு வாயுவின் கனஅளவு மாறாத அழுத்தத்தில் அதன் வெப்பநிலைக்கு நேர்விகிதத்தில் இருக்கும்.", "ஒரு வாயுவின் அழுத்தம் மாறாத கனஅளவில் அதன் தனி வெப்பநிலைக்கு நேர்விகிதத்தில் இருக்கும்.", "ஒரே வெப்பநிலை மற்றும் அழுத்தத்தில் சம கனஅளவு வாயுக்கள் சம எண்ணிக்கையிலான மூலக்கூறுகளைக் கொண்டிருக்கும்.", "வாயுக்களின் கலவையின் மொத்த அழுத்தம் தனித்தனி வாயுக்களின் பகுதி அழுத்தங்களின் கூட்டுத்தொகைக்குச் சமம்."],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "Which technique is useful for the separation of colloidal particles?",
-    "ta": "கூழ்மத் துகள்களைப் பிரிப்பதற்குப் பயனுள்ள நுட்பம் எது?",
-    "optionsEn": ["Sublimation technique", "Centrifugation technique", "Filtration technique", "Recrystallisation technique"],
-    "optionsTa": ["பதங்கமாதல் நுட்பம்", "மையவிலக்கு நுட்பம்", "வடிகட்டுதல் நுட்பம்", "மீள் படிகமாக்கல் நுட்பம்"],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following statements is correct about continuous movement of particles?",
-    "ta": "துகள்களின் தொடர்ச்சியான இயக்கம் குறித்து சரியான கூற்று எது?",
-    "optionsEn": ["Particles of matter are stationary.", "Particles of matter are continuously moving.", "Only gas particles are in continuous motion.", "Only liquid particles are in continuous motion."],
-    "optionsTa": ["பருப்பொருளின் துகள்கள் நிலையானவை.", "பருப்பொருளின் துகள்கள் தொடர்ச்சியாக இயங்கிக் கொண்டிருக்கின்றன.", "வாயுத் துகள்கள் மட்டுமே தொடர்ச்சியான இயக்கத்தில் உள்ளன.", "திரவத் துகள்கள் மட்டுமே தொடர்ச்சியான இயக்கத்தில் உள்ளன."],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following is true about the compressibility of gases?",
-    "ta": "வாயுக்களின் அமுக்கத்தன்மை குறித்து உண்மையானது எது?",
-    "optionsEn": ["Gases are least compressible.", "Gases are highly compressible.", "Gases cannot be compressed.", "Compressibility of gases is equal to that of solids."],
-    "optionsTa": ["வாயுக்கள் மிகக் குறைவாக அமுக்கக்கூடியவை.", "வாயுக்கள் மிகவும் அமுக்கக்கூடியவை.", "வாயுக்களை அமுக்க முடியாது.", "வாயுக்களின் அமுக்கத்தன்மை திடப்பொருட்களுக்குச் சமம்."],
-    "answer": 1
-  }
-];
+let QUESTIONS = [{"type":"mcq","en":"During the anomalous expansion of water, its volume is minimum and density is maximum at:","ta":"நீரின் முரண்பட்ட விரிவின் போது, அதன் பருமன் மிகக் குறைவாகவும் அடர்த்தி மிக அதிகமாகவும் இருக்கும் வெப்பநிலை:","optionsEn":["$0^\\circ\\text{C}$","$4^\\circ\\text{C}$","$100^\\circ\\text{C}$","$-4^\\circ\\text{C}$","Answer not known"],"optionsTa":["$0^\\circ\\text{C}$","$4^\\circ\\text{C}$","$100^\\circ\\text{C}$","$-4^\\circ\\text{C}$","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"The relation between the coefficient of linear expansion ($\\alpha$), superficial expansion ($\\beta$), and cubical expansion ($\\gamma$) for a solid is:","ta":"ஒரு திடப்பொருளின் நீள்விரிவுக் குணகம் ($\\alpha$), பரப்பு விரிவுக் குணகம் ($\\beta$) மற்றும் பரும விரிவுக் குணகம் ($\\gamma$) ஆகியவற்றுக்கிடையேயான தொடர்பு:","optionsEn":["$\\alpha : \\beta : \\gamma = 1 : 2 : 3$","$\\alpha : \\beta : \\gamma = 3 : 2 : 1$","$\\alpha : \\beta : \\gamma = 1 : 3 : 2$","$\\alpha : \\beta : \\gamma = 2 : 1 : 3$","Answer not known"],"optionsTa":["$\\alpha : \\beta : \\gamma = 1 : 2 : 3$","$\\alpha : \\beta : \\gamma = 3 : 2 : 1$","$\\alpha : \\beta : \\gamma = 1 : 3 : 2$","$\\alpha : \\beta : \\gamma = 2 : 1 : 3$","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Choose the correct pair of physical quantity and its SI unit:","ta":"இயற்பியல் அளவு மற்றும் அதன் SI அலகு ஆகியவற்றில் சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Heat – Kelvin","Temperature – Joule","Specific heat capacity – $\\text{J kg}^{-1}\\text{K}^{-1}$","Thermal capacity – $\\text{J kg}^{-1}$","Answer not known"],"optionsTa":["வெப்பம் – கெல்வின்","வெப்பநிலை – ஜூல்","தன்வெப்ப ஏற்புத்திறன் – $\\text{J kg}^{-1}\\text{K}^{-1}$","வெப்ப ஏற்புத்திறன் – $\\text{J kg}^{-1}$","விடை தெரியவில்லை"],"answer":2},{"type":"match","en":"Match the following types of expansion with their respective coefficient symbols:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Column 1 (Type of Expansion)</b></td><td style='width:50%; padding:6px 0;'><b>Column 2 (Coefficient Symbol)</b></td></tr><tr><td style='padding:6px 0;'>a. Linear expansion</td><td style='padding:6px 0;'>1. $\\gamma$</td></tr><tr><td style='padding:6px 0;'>b. Superficial expansion</td><td style='padding:6px 0;'>2. $\\alpha$</td></tr><tr><td style='padding:6px 0;'>c. Cubical expansion</td><td style='padding:6px 0;'>3. $\\beta$</td></tr></table>","ta":"பின்வரும் விரிவு வகைகளை அவற்றின் குணகக் குறியீடுகளுடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1 (விரிவு வகை)</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2 (குணகக் குறியீடு)</b></td></tr><tr><td style='padding:6px 0;'>a. நீள் விரிவு</td><td style='padding:6px 0;'>1. $\\gamma$</td></tr><tr><td style='padding:6px 0;'>b. பரப்பு விரிவு</td><td style='padding:6px 0;'>2. $\\alpha$</td></tr><tr><td style='padding:6px 0;'>c. பரும விரிவு</td><td style='padding:6px 0;'>3. $\\beta$</td></tr></table>","optionsEn":["a-2, b-3, c-1","a-1, b-2, c-3","a-3, b-1, c-2","a-2, b-1, c-3","Answer not known"],"optionsTa":["a-2, b-3, c-1","a-1, b-2, c-3","a-3, b-1, c-2","a-2, b-1, c-3","விடை தெரியவில்லை"],"answer":0},{"type":"assertion","en":"Assertion (A): Convection is not possible in solids.<br><br>Reason (R): The molecules in solids are tightly packed and cannot move freely from one place to another.","ta":"கூற்று (A): திடப்பொருட்களில் வெப்பச்சலனம் (Convection) சாத்தியமில்லை.<br><br>காரணம் (R): திடப்பொருட்களில் உள்ள மூலக்கூறுகள் மிக நெருக்கமாகப் பிணைக்கப்பட்டுள்ளதால் ஓரிடத்திலிருந்து மற்றொரு இடத்திற்கு சுதந்திரமாக நகர முடியாது.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true.","Answer not known"],"optionsTa":["A மற்றும் R இரண்டும் சரி. மேலும் R என்பது A-க்கு சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி. ஆனால் R என்பது A-க்கு சரியான விளக்கமல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி.","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Odd one out with respect to the mode of heat transfer:","ta":"வெப்பப் பரிமாற்ற முறை அடிப்படையில் வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["Conduction","Convection","Radiation","Specific heat","Answer not known"],"optionsTa":["வெப்பக் கடத்தல் (Conduction)","வெப்பச் சலனம் (Convection)","வெப்பக் கதிர்வீச்சு (Radiation)","தன்வெப்பம் (Specific heat)","விடை தெரியவில்லை"],"answer":3},{"type":"mcq","en":"Choose the correct statement regarding the effects of heat:","ta":"வெப்பத்தின் விளைவுகள் பற்றிய சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Heat always flows from a body at lower temperature to a body at higher temperature.","The specific heat capacity of a substance depends on its total mass.","During a change of state, the temperature of the substance remains constant.","The real expansion of a liquid is always less than its apparent expansion.","Answer not known"],"optionsTa":["வெப்பம் எப்போதும் குறைந்த வெப்பநிலையிலுள்ள பொருளிலிருந்து அதிக வெப்பநிலையிலுள்ள பொருளுக்குப் பாயும்.","ஒரு பொருளின் தன்வெப்ப ஏற்புத்திறன் அதன் மொத்த நிறையைச் சார்ந்தது.","நிலை மாற்றத்தின் போது, அப்பொருளின் வெப்பநிலை மாறாமல் மாறிலியாக இருக்கும்.","ஒரு திரவத்தின் உண்மை விரிவு எப்போதும் அதன் தோற்ற விரிவை விடக் குறைவாக இருக்கும்.","விடை தெரியவில்லை"],"answer":2},{"type":"mcq","en":"The principle of calorimetry is based on the law of conservation of energy, which states that in an isolated system:","ta":"கலோரிமீட்டரியின் தத்துவம் ஆற்றல் அழிவின்மை விதியை அடிப்படையாகக் கொண்டது; ஒரு தனிமைப்படுத்தப்பட்ட அமைப்பில்:","optionsEn":["Heat gained by the cold body = Heat lost by the hot body","Heat gained by the cold body > Heat lost by the hot body","Heat lost by the hot body > Heat gained by the cold body","Heat gained + Heat lost = Constant > 0","Answer not known"],"optionsTa":["குளிர்ந்த பொருள் ஏற்ற வெப்பம் = வெப்பமான பொருள் இழந்த வெப்பம்","குளிர்ந்த பொருள் ஏற்ற வெப்பம் > வெப்பமான பொருள் இழந்த வெப்பம்","வெப்பமான பொருள் இழந்த வெப்பம் > குளிர்ந்த பொருள் ஏற்ற வெப்பம்","ஏற்ற வெப்பம் + இழந்த வெப்பம் = மாறிலி > 0","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Six's maximum and minimum thermometer is primarily used to measure:","ta":"சிக்ஸ் பெரும-சிறும வெப்பநிலைமானி முக்கியமாக எதை அளவிடப் பயன்படுகிறது?","optionsEn":["Human body temperature","Temperature of boiling liquids","Daily maximum and minimum atmospheric temperature","Temperature of a high-temperature furnace","Answer not known"],"optionsTa":["மனித உடல் வெப்பநிலை","கொதிக்கும் திரவங்களின் வெப்பநிலை","அன்றாட அதிகபட்ச மற்றும் குறைந்தபட்ச வளிமண்டல வெப்பநிலை","அதிக வெப்பநிலை உலையின் வெப்பநிலை","விடை தெரியவில்லை"],"answer":2},{"type":"match","en":"Match the following modes of heat transfer or concepts with their appropriate examples:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Column 1 (Mode / Concept)</b></td><td style='width:50%; padding:6px 0;'><b>Column 2 (Example / Feature)</b></td></tr><tr><td style='padding:6px 0;'>a. Conduction</td><td style='padding:6px 0;'>1. Sea breeze</td></tr><tr><td style='padding:6px 0;'>b. Convection</td><td style='padding:6px 0;'>2. Vacuum flask</td></tr><tr><td style='padding:6px 0;'>c. Radiation</td><td style='padding:6px 0;'>3. Heating a metal rod at one end</td></tr><tr><td style='padding:6px 0;'>d. Prevention of heat transfer</td><td style='padding:6px 0;'>4. Sun's heat reaching the Earth</td></tr></table>","ta":"பின்வரும் வெப்பப் பரிமாற்ற முறைகள் அல்லது கருத்துகளை அவற்றின் பொருத்தமான எடுத்துக்காட்டுகளுடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1 (முறை / கருத்து)</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2 (எடுத்துக்காட்டு / சிறப்பம்சம்)</b></td></tr><tr><td style='padding:6px 0;'>a. வெப்பக் கடத்தல்</td><td style='padding:6px 0;'>1. கடல் காற்று</td></tr><tr><td style='padding:6px 0;'>b. வெப்பச் சலனம்</td><td style='padding:6px 0;'>2. வெற்றிடக் குடுவை (Vacuum flask)</td></tr><tr><td style='padding:6px 0;'>c. வெப்பக் கதிர்வீச்சு</td><td style='padding:6px 0;'>3. உலோகக் கம்பியின் ஒரு முனையை வெப்பப்படுத்துதல்</td></tr><tr><td style='padding:6px 0;'>d. வெப்பப் பரிமாற்றத் தடுப்பு</td><td style='padding:6px 0;'>4. சூரிய வெப்பம் பூமியை அடைதல்</td></tr></table>","optionsEn":["a-3, b-1, c-4, d-2","a-1, b-3, c-2, d-4","a-4, b-2, c-1, d-3","a-3, b-4, c-1, d-2","Answer not known"],"optionsTa":["a-3, b-1, c-4, d-2","a-1, b-3, c-2, d-4","a-4, b-2, c-1, d-3","a-3, b-4, c-1, d-2","விடை தெரியவில்லை"],"answer":0},{"type":"assertion","en":"Assertion (A): Calorimeters are generally made of copper.<br><br>Reason (R): Copper is a good conductor of heat and has a low specific heat capacity, allowing it to quickly attain the temperature of its contents.","ta":"கூற்று (A): கலோரிமீட்டர்கள் பொதுவாகச் செம்பினால் (Copper) செய்யப்படுகின்றன.<br><br>காரணம் (R): செம்பு சிறந்த வெப்பக் கடத்தியாகவும் குறைந்த தன்வெப்ப ஏற்புத்திறனையும் கொண்டிருப்பதால், உள்ளே உள்ள பொருளின் வெப்பநிலையை விரைவாக அடைகிறது.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true.","Answer not known"],"optionsTa":["A மற்றும் R இரண்டும் சரி. மேலும் R என்பது A-க்கு சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி. ஆனால் R என்பது A-க்கு சரியான விளக்கமல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி.","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Odd one out with respect to the factors affecting the rate of heat conduction through a rod:","ta":"ஒரு கம்பியின் வழியே வெப்பக் கடத்தல் வேகத்தைப் பாதிக்கும் காரணிகள் அடிப்படையில் வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["Cross-sectional area of the rod","Temperature difference between the ends","Nature of the material of the rod","Color and texture of the surface","Answer not known"],"optionsTa":["கம்பியின் குறுக்குவெட்டுப் பரப்பு","முனைகளுக்கு இடையிலான வெப்பநிலை வேறுபாடு","கம்பியின் பொருளின் தன்மை","மேற்பரப்பின் நிறம் மற்றும் அமைப்பு","விடை தெரியவில்லை"],"answer":3},{"type":"mcq","en":"Choose the correct pair for temperature scale conversion:","ta":"வெப்பநிலை அளவுகோல் மாற்றத்திற்கான சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["$C = \\frac{5}{9}F + 32$","$F = \\frac{9}{5}C + 32$","$K = C - 273.15$","$C = K + 273.15$","Answer not known"],"optionsTa":["$C = \\frac{5}{9}F + 32$","$F = \\frac{9}{5}C + 32$","$K = C - 273.15$","$C = K + 273.15$","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"When ice melts into water at $0^\\circ\\text{C}$, the heat supplied is primarily used to:","ta":"$0^\\circ\\text{C}$ வெப்பநிலையில் பனிக்கட்டி நீராக உருகும்போது, அளிக்கப்படும் வெப்பம் முதன்மையாக எதற்குப் பயன்படுகிறது?","optionsEn":["Increase the kinetic energy of the molecules","Overcome the intermolecular forces of attraction without changing the temperature","Increase both potential energy and temperature simultaneously","Decrease the volume of the substance significantly","Answer not known"],"optionsTa":["மூலக்கூறுகளின் இயக்க ஆற்றலை அதிகரிக்க","வெப்பநிலையில் மாற்றமின்றி மூலக்கூறுகளுக்கிடையேயான கவர்ச்சி விசையைக் கடக்க","நிலை ஆற்றல் மற்றும் வெப்பநிலை இரண்டையும் ஒரே நேரத்தில் அதிகரிக்க","பொருளின் பருமனைக் கணிசமாகக் குறைக்க","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"The correct relation between the coefficient of real expansion ($\\gamma_r$), apparent expansion ($\\gamma_a$), and the expansion of the container ($\\gamma_g$) is:","ta":"உண்மை வெப்ப விரிவுக் குணகம் ($\\gamma_r$), தோற்ற வெப்ப விரிவுக் குணகம் ($\\gamma_a$) மற்றும் கலனின் விரிவுக் குணகம் ($\\gamma_g$) ஆகியவற்றுக்கிடையேயான சரியான தொடர்பு:","optionsEn":["$\\gamma_r = \\gamma_a - \\gamma_g$","$\\gamma_r = \\gamma_a + \\gamma_g$","$\\gamma_a = \\gamma_r + \\gamma_g$","$\\gamma_g = \\gamma_r + \\gamma_a$","Answer not known"],"optionsTa":["$\\gamma_r = \\gamma_a - \\gamma_g$","$\\gamma_r = \\gamma_a + \\gamma_g$","$\\gamma_a = \\gamma_r + \\gamma_g$","$\\gamma_g = \\gamma_r + \\gamma_a$","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"Choose the correct statement regarding heat transfer by radiation:","ta":"வெப்பக் கதிர்வீச்சு மூலம் வெப்பப் பரிமாற்றம் பற்றிய சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:","optionsEn":["It requires a material medium for propagation.","It travels at the speed of sound in air.","It can occur in a vacuum and travels at the speed of light.","It is the slowest mode of heat transfer among the three.","Answer not known"],"optionsTa":["இது பரவுவதற்குப் பொருள் ஊடகம் தேவைப்படுகிறது.","இது காற்றில் ஒலியின் வேகத்தில் பயணிக்கிறது.","இது வெற்றிடத்திலும் நிகழும் மற்றும் ஒளியின் வேகத்தில் பயணிக்கிறது.","மூன்றில் இதுவே மிக மெதுவான வெப்பப் பரிமாற்ற முறையாகும்.","விடை தெரியவில்லை"],"answer":2},{"type":"assertion","en":"Assertion (A): Small gaps are intentionally left between successive railway tracks.<br><br>Reason (R): Railway tracks expand during summer due to heat absorption, and gaps prevent them from buckling or bending.","ta":"கூற்று (A): தொடர்ச்சியான இரயில் தண்டவாளங்களுக்கு இடையே வேண்டுமென்றே சிறிய இடைவெளிகள் விடப்படுகின்றன.<br><br>காரணம் (R): கோடை காலத்தில் வெப்பத்தை உறிஞ்சுவதால் இரயில் தண்டவாளங்கள் விரிவடைகின்றன; வளைவதையோ முறுகுவதையோ தடுக்க இடைவெளிகள் உதவுகின்றன.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true.","Answer not known"],"optionsTa":["A மற்றும் R இரண்டும் சரி. மேலும் R என்பது A-க்கு சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி. ஆனால் R என்பது A-க்கு சரியான விளக்கமல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி.","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Odd one out based on the primary mechanism of heat transfer involved:","ta":"நடைபெறும் முதன்மை வெப்பப் பரிமாற்ற முறையின் அடிப்படையில் வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["Land breeze","Sea breeze","Ventilation in rooms","Heating of a metal spoon placed in hot soup","Answer not known"],"optionsTa":["நிலக் காற்று","கடல் காற்று","அறைகளில் காற்றோட்டம்","சூடான சூப்பில் வைக்கப்பட்ட உலோகக் கரண்டி வெப்பமடைதல்","விடை தெரியவில்லை"],"answer":3},{"type":"match","en":"Match the following physical quantities with their standard units:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>Column 1 (Physical Quantity)</b></td><td style='width:50%; padding:6px 0;'><b>Column 2 (Standard Unit)</b></td></tr><tr><td style='padding:6px 0;'>a. Heat</td><td style='padding:6px 0;'>1. Kelvin</td></tr><tr><td style='padding:6px 0;'>b. Temperature</td><td style='padding:6px 0;'>2. Joule</td></tr><tr><td style='padding:6px 0;'>c. Specific heat capacity</td><td style='padding:6px 0;'>3. $\\text{J kg}^{-1}\\text{K}^{-1}$</td></tr><tr><td style='padding:6px 0;'>d. Thermal capacity</td><td style='padding:6px 0;'>4. $\\text{J K}^{-1}$</td></tr></table>","ta":"பின்வரும் இயற்பியல் அளவுகளை அவற்றின் திட்ட அலகுகளுடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:50%; padding:6px 0;'><b>நிரல் 1 (இயற்பியல் அளவு)</b></td><td style='width:50%; padding:6px 0;'><b>நிரல் 2 (திட்ட அலகு)</b></td></tr><tr><td style='padding:6px 0;'>a. வெப்பம்</td><td style='padding:6px 0;'>1. கெல்வின்</td></tr><tr><td style='padding:6px 0;'>b. வெப்பநிலை</td><td style='padding:6px 0;'>2. ஜூல்</td></tr><tr><td style='padding:6px 0;'>c. தன்வெப்ப ஏற்புத்திறன்</td><td style='padding:6px 0;'>3. $\\text{J kg}^{-1}\\text{K}^{-1}$</td></tr><tr><td style='padding:6px 0;'>d. வெப்ப ஏற்புத்திறன்</td><td style='padding:6px 0;'>4. $\\text{J K}^{-1}$</td></tr></table>","optionsEn":["a-2, b-1, c-3, d-4","a-1, b-2, c-4, d-3","a-2, b-1, c-4, d-3","a-3, b-1, c-2, d-4","Answer not known"],"optionsTa":["a-2, b-1, c-3, d-4","a-1, b-2, c-4, d-3","a-2, b-1, c-4, d-3","a-3, b-1, c-2, d-4","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"If the mass of a given substance is doubled and the temperature rise is halved, the specific heat capacity of the substance:","ta":"ஒரு குறிப்பிட்ட பொருளின் நிறை இருமடங்காகவும் வெப்பநிலை உயர்வு பாதியாகவும் மாற்றப்பட்டால், அப்பொருளின் தன்வெப்ப ஏற்புத்திறன்:","optionsEn":["Doubles","Halves","Remains the same","Becomes four times","Answer not known"],"optionsTa":["இருமடங்காகும்","பாதியாகும்","மாறாமல் அப்படியே இருக்கும்","நான்கு மடங்காகும்","விடை தெரியவில்லை"],"answer":2},{"type":"mcq","en":"Choose the correct pair regarding the features of a clinical thermometer:","ta":"மருத்துவ வெப்பநிலைமானியின் சிறப்பம்சங்கள் பற்றிய சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Range: $-10^\\circ\\text{C}$ to $110^\\circ\\text{C}$","Constriction: Prevents mercury from falling back into the bulb immediately","Liquid used: Only colored alcohol","Sterilization method: Boiled in water at $100^\\circ\\text{C}$","Answer not known"],"optionsTa":["அளவீட்டு வீச்சு: $-10^\\circ\\text{C}$ முதல் $110^\\circ\\text{C}$ வரை","குறுக்கம் (Constriction): பாதரசம் உடனடியாகக் குமிழிக்குள் கீழே இறங்குவதைத் தடுக்கிறது","பயன்படுத்தப்படும் திரவம்: நிறமூட்டப்பட்ட ஆல்கஹால் மட்டும்","கிருமிநீக்க முறை: $100^\\circ\\text{C}$ வெந்நீரில் கொதிக்க வைத்தல்","விடை தெரியவில்லை"],"answer":1},{"type":"assertion","en":"Assertion (A): Water pipes sometimes burst in cold countries during severe winter.<br><br>Reason (R): Water expands when it freezes into ice, exerting immense outward pressure on the walls of the pipes.","ta":"கூற்று (A): கடும் குளிர்காலத்தில் குளிர் நாடுகளில் உள்ள தண்ணீர்க் குழாய்கள் சில சமயம் உடைந்துவிடும்.<br><br>காரணம் (R): நீர் பனிக்கட்டியாக உறைகையில் விரிவடைந்து, குழாய்களின் சுவர்களில் அதிக வெளிப்புற அழுத்தத்தை ஏற்படுத்துகிறது.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true.","Answer not known"],"optionsTa":["A மற்றும் R இரண்டும் சரி. மேலும் R என்பது A-க்கு சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி. ஆனால் R என்பது A-க்கு சரியான விளக்கமல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி.","விடை தெரியவில்லை"],"answer":0},{"type":"mcq","en":"Odd one out with respect to the physical quantity it measures:","ta":"அளக்கும் இயற்பியல் அளவின் அடிப்படையில் வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["Joule","Calorie","Erg","Kelvin","Answer not known"],"optionsTa":["ஜூல் (Joule)","கலோரி (Calorie)","எர்க் (Erg)","கெல்வின் (Kelvin)","விடை தெரியவில்லை"],"answer":3},{"type":"mcq","en":"Choose the correct statement regarding the absorption and emission of radiant heat:","ta":"கதிர்வீச்சு வெப்பத்தை உறிஞ்சுதல் மற்றும் வெளியிடுதல் பற்றிய சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Polished, shiny surfaces are the best absorbers of radiation.","Dark and rough surfaces are good absorbers and good emitters of radiation.","Convection is the primary mode of heat transfer in solid metals.","The coefficient of linear expansion depends on the original length of the rod.","Answer not known"],"optionsTa":["பளபளப்பான, மென்மையான மேற்பரப்புகள் கதிர்வீச்சை மிகச் சிறப்பாக உறிஞ்சும்.","கருமை மற்றும் சொரசொரப்பான மேற்பரப்புகள் கதிர்வீச்சை நன்றாக உறிஞ்சவும் வெளியிடவும் கூடியவை.","திட உலோகங்களில் வெப்பச்சலனமே முதன்மை வெப்பப் பரிமாற்ற முறையாகும்.","நீள்விரிவுக் குணகம் கம்பியின் ஆரம்ப நீளத்தைச் சார்ந்தது.","விடை தெரியவில்லை"],"answer":1},{"type":"mcq","en":"One calorie is defined as the amount of heat required to raise the temperature of $1\\text{ gram}$ of water by $1^\\circ\\text{C}$. Its mechanical equivalent in Joules is approximately:","ta":"$1\\text{ கிராம்}$ நீரின் வெப்பநிலையை $1^\\circ\\text{C}$ உயர்த்தத் தேவைப்படும் வெப்பத்தின் அளவு ஒரு கலோரி என வரையறுக்கப்படுகிறது. ஜூல்களில் அதன் எந்திரச் சமானம் தோராயமாக:","optionsEn":["$4.18\\text{ J}$","$41.8\\text{ J}$","$0.418\\text{ J}$","$418\\text{ J}$","Answer not known"],"optionsTa":["$4.18\\text{ J}$","$41.8\\text{ J}$","$0.418\\text{ J}$","$418\\text{ J}$","விடை தெரியவில்லை"],"answer":0}];
     dashboard.totalMarks = QUESTIONS.length.toString();
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
     function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
@@ -495,6 +300,13 @@ let QUESTIONS = [
     let isSubmitted = false;
     function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
     function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
     function renderQuestion() {
         if (QUESTIONS.length === 0) {
             document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
@@ -504,12 +316,14 @@ let QUESTIONS = [
         const txt = getCurrentQuestionText(q);
         const optsArray = getCurrentOptions(q);
         const sel = userAnswers[currentIndex];
-        let displayTxt = txt;
+        let displayTxt = qbHighlightHtml(txt);
         let extraClass = "question-text";
         let passageHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
         if (q.type === "rc") {
             let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
-            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
             else displayTxt = `<div class="passage-box">${txt}</div>`;
         } else if (q.type === "puzzle") {
             displayTxt = `<div class="puzzle-box">${txt}</div>`;
@@ -623,9 +437,11 @@ let QUESTIONS = [
                 optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
             });
             let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
             if (q.type === "rc") {
                 let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
-                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
             } else if (q.type === "puzzle") {
                 passageHtml = `<div class="puzzle-box">${txt}</div>`;
             }
@@ -769,18 +585,16 @@ let QUESTIONS = [
         timeLeft = (parseInt(dashboard.duration) || 15) * 60;
         startTimestamp = Date.now();
         quizActive = true; isSubmitted = false;
-        let candidateName = window.actualStudentName;
-        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
-            candidateName = prompt("Please enter your name to start the exam:", "");
-            if (!candidateName) return;
-            window.actualStudentName = candidateName;
-        }
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
         document.getElementById("quizCandidateName").innerText = candidateName;
-        renderQuestion(); startTimer();
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
         document.getElementById("startScreen").style.display = "none";
         document.getElementById("quizContainer").style.display = "block";
         document.getElementById("resultContainer").style.display = "none";
-        autoSaveState();
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
     }
     renderDashboard();
     document.documentElement.setAttribute("data-theme", "dark");
