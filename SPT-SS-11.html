@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>SPT-SS-11 - 7TH TERM 3 – GEOGRAPHY AND CIVICS (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> SPT-SS-11 - SOCIAL SCIENCE</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "SOCIAL SCIENCE",
+        testNo: "SPT-SS-11",
+        date: "10/12/2026",
+        subject: "SOCIAL SCIENCE",
+        topic: "7TH TERM 3 – GEOGRAPHY AND CIVICS",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"North America and South America are collectively known as the “New World” because:","ta":"வட அமெரிக்காவும் தென் அமெரிக்காவும் கூட்டாக “புதிய உலகம்” (New World) என அழைக்கப்படுவதற்கான காரணம்:","optionsEn":["They were discovered in the late 15th century","They have the largest population","They are the most developed continents","They have no ancient civilisations"],"optionsTa":["அவை 15-ஆம் நூற்றாண்டின் பிற்பகுதியில் கண்டறியப்பட்டன","அவை மிகப் பெரிய மக்கள் தொகையைக் கொண்டுள்ளன","அவை மிகவும் வளர்ச்சியடைந்த கண்டங்கள் ஆகும்","அவற்றில் பண்டைய நாகரிகங்கள் எதுவும் இல்லை"],"answer":0},{"type":"mcq","en":"Who discovered North America in 1492 while searching for a sea route to India?","ta":"இந்தியாவுக்கான கடல் வழியைத் தேடியபோது 1492-இல் வட அமெரிக்காவைக் கண்டறிந்தவர் யார்?","optionsEn":["Amerigo Vespucci","Christopher Columbus","Vasco da Gama","Ferdinand Magellan"],"optionsTa":["அமெரிக்கோ வெஸ்புச்சி","கிறிஸ்டோபர் கொலம்பஸ்","வாஸ்கோ ட காமா","ஃபெர்டினண்ட் மெகல்லன்"],"answer":1},{"type":"mcq","en":"The landmass was named “America” after:","ta":"இந்நிலப்பரப்பு யாருடைய பெயரால் “அமெரிக்கா” எனப் பெயரிடப்பட்டது?","optionsEn":["Christopher Columbus","Amerigo Vespucci","John Cabot","Henry Hudson"],"optionsTa":["கிறிஸ்டோபர் கொலம்பஸ்","அமெரிக்கோ வெஸ்புச்சி","ஜான் காபோட்","ஹென்றி ஹட்சன்"],"answer":1},{"type":"mcq","en":"Choose the correct pair:","ta":"சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["North America – Largest continent","South America – Amazon River","Africa – Mississippi River","Asia – Andes Mountains"],"optionsTa":["வட அமெரிக்கா – மிகப்பெரிய கண்டம்","தென் அமெரிக்கா – அமேசான் ஆறு","ஆப்பிரிக்கா – மிசிசிப்பி ஆறு","ஆசியா – ஆண்டிஸ் மலைத்தொடர்"],"answer":1},{"type":"mcq","en":"Choose the correct pair:","ta":"சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Rocky Mountains – South America","Andes Mountains – North America","Appalachian Mountains – North America","Alps – South America"],"optionsTa":["ராக்கி மலைகள் – தென் அமெரிக்கா","ஆண்டிஸ் மலைகள் – வட அமெரிக்கா","அப்பலாச்சியன் மலைகள் – வட அமெரிக்கா","ஆல்ப்ஸ் மலைகள் – தென் அமெரிக்கா"],"answer":2},{"type":"match","en":"Match the following:<br><br> Feature || Continent || <br> a. Rocky Mountains || 1. South America || <br> b. Andes Mountains || 2. North America || <br> c. Amazon Basin || 3. Both || <br> d. Mississippi River || 4. North America || <br> ","ta":"பொருத்துக:<br><br> இயற்கை அமைப்பு || கண்டம் || <br> a. ராக்கி மலைகள் || 1. தென் அமெரிக்கா || <br> b. ஆண்டிஸ் மலைகள் || 2. வட அமெரிக்கா || <br> c. அமேசான் வடிநிலம் || 3. இரண்டும் || <br> d. மிசிசிப்பி ஆறு || 4. வட அமெரிக்கா || <br> ","optionsEn":["$a-2, b-1, c-1, d-4$","$a-1, b-2, c-2, d-1$","$a-2, b-1, c-2, d-4$","$a-1, b-2, c-1, d-4$"],"optionsTa":["$a-2, b-1, c-1, d-4$","$a-1, b-2, c-2, d-1$","$a-2, b-1, c-2, d-4$","$a-1, b-2, c-1, d-4$"],"answer":0},{"type":"mcq","en":"Find the odd one out:","ta":"வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["Mississippi","Missouri","Ohio","Amazon"],"optionsTa":["மிசிசிப்பி","மிசௌரி","ஓஹியோ","அமேசான்"],"answer":3},{"type":"assertion","en":"Assertion (A): The Andes is the longest mountain range in the world.<br><br>Reason (R): It runs along the western coast of South America.","ta":"கூற்று (A): ஆண்டிஸ் மலைத்தொடர் உலகின் மிக நீளமான மலைத்தொடராகும்.<br><br>காரணம் (R): இது தென் அமெரிக்காவின் மேற்குக் கடற்கரையோரமாக அமைந்துள்ளது.","optionsEn":["Both A and R are true and R explains A","Both true but R does not explain A","A true, R false","A false, R true"],"optionsTa":["A மற்றும் R இரண்டும் சரி; R என்பது A-ஐ விளக்குகிறது","இரண்டும் சரி ஆனால் R என்பது A-ஐ விளக்கவில்லை","A சரி, R தவறு","A தவறு, R சரி"],"answer":0},{"type":"mcq","en":"The largest river in terms of volume of water is:","ta":"நீரின் கன அளவின் அடிப்படையில் மிகப்பெரிய ஆறு:","optionsEn":["Nile","Amazon","Mississippi","Yangtze"],"optionsTa":["நைல்","அமேசான்","மிசிசிப்பி","யாங்சே"],"answer":1},{"type":"mcq","en":"Choose the correct pair:","ta":"சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Prairies – South America","Pampas – North America","Prairies – North America","Steppes – South America"],"optionsTa":["பிரெய்ரிகள் – தென் அமெரிக்கா","பாம்பாஸ் – வட அமெரிக்கா","பிரெய்ரிகள் – வட அமெரிக்கா","ஸ்டெப்பிகள் – தென் அமெரிக்கா"],"answer":2},{"type":"mcq","en":"The dense tropical rainforests of the Amazon Basin are known as:","ta":"அமேசான் வடிநிலத்தின் அடர்ந்த வெப்பமண்டல மழைக்காடுகள் இவ்வாறு அழைக்கப்படுகின்றன:","optionsEn":["Selvas","Savanna","Prairies","Pampas"],"optionsTa":["செல்வாஸ் (Selvas)","சவன்னா","பிரெய்ரிகள்","பாம்பாஸ்"],"answer":0},{"type":"match","en":"Match the following natural vegetation regions:<br><br> Region || Location || <br> a. Prairies || 1. Amazon Basin || <br> b. Pampas || 2. Central North America || <br> c. Selvas || 3. Argentina || <br> d. Tundra || 4. Northern Canada || <br> ","ta":"பின்வரும் இயற்கைத் தாவரப் பகுதிகளைப் பொருத்துக:<br><br> பகுதி || அமைவிடம் || <br> a. பிரெய்ரிகள் || 1. அமேசான் வடிநிலம் || <br> b. பாம்பாஸ் || 2. மத்திய வட அமெரிக்கா || <br> c. செல்வாஸ் || 3. அர்ஜென்டினா || <br> d. டன்ட்ரா || 4. வடக்கு கனடா || <br> ","optionsEn":["$a-2, b-3, c-1, d-4$","$a-1, b-2, c-3, d-4$","$a-3, b-1, c-2, d-4$","$a-2, b-1, c-3, d-4$"],"optionsTa":["$a-2, b-3, c-1, d-4$","$a-1, b-2, c-3, d-4$","$a-3, b-1, c-2, d-4$","$a-2, b-1, c-3, d-4$"],"answer":0},{"type":"mcq","en":"Find the odd one out:","ta":"வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["Prairies","Pampas","Steppes","Selvas"],"optionsTa":["பிரெய்ரிகள்","பாம்பாஸ்","ஸ்டெப்பிகள்","செல்வாஸ்"],"answer":3},{"type":"assertion","en":"Assertion (A): The Amazon rainforest is called the “Lungs of the Earth”.<br><br>Reason (R): It produces a large amount of the world’s oxygen.","ta":"கூற்று (A): அமேசான் மழைக்காடுகள் “பூமியின் நுரையீரல்கள்” என அழைக்கப்படுகின்றன.<br><br>காரணம் (R): இது உலகின் ஆக்ஸிஜனில் பெரும்பகுதியை உற்பத்தி செய்கிறது.","optionsEn":["Both A and R are true and R explains A","Both true but R does not explain A","A true, R false","A false, R true"],"optionsTa":["A மற்றும் R இரண்டும் சரி; R என்பது A-ஐ விளக்குகிறது","இரண்டும் சரி ஆனால் R என்பது A-ஐ விளக்கவில்லை","A சரி, R தவறு","A தவறு, R சரி"],"answer":0},{"type":"mcq","en":"The capital of the United States of America is:","ta":"அமெரிக்க ஐக்கிய நாடுகளின் தலைநகரம்:","optionsEn":["New York","Washington D.C.","Los Angeles","Chicago"],"optionsTa":["நியூயார்க்","வாஷிங்டன் டி.சி.","லாஸ் ஏஞ்சல்ஸ்","சிகாகோ"],"answer":1},{"type":"mcq","en":"Choose the correct pair:","ta":"சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Brazil – Spanish","Argentina – Portuguese","Brazil – Portuguese","Mexico – Portuguese"],"optionsTa":["பிரேசில் – ஸ்பானிஷ்","அர்ஜென்டினா – போர்த்துகீசியம்","பிரேசில் – போர்த்துகீசியம்","மெக்சிகோ – போர்த்துகீசியம்"],"answer":2},{"type":"mcq","en":"The largest country in South America by area is:","ta":"பரப்பளவில் தென் அமெரிக்காவின் மிகப்பெரிய நாடு:","optionsEn":["Argentina","Brazil","Peru","Colombia"],"optionsTa":["அர்ஜென்டினா","பிரேசில்","பெரு","கொலம்பியா"],"answer":1},{"type":"match","en":"Match the following countries with their capitals:<br><br> Country || Capital || <br> a. Brazil || 1. Buenos Aires || <br> b. Argentina || 2. Brasilia || <br> c. Peru || 3. Lima || <br> d. Chile || 4. Santiago || <br> ","ta":"பின்வரும் நாடுகளையும் அவற்றின் தலைநகரங்களையும் பொருத்துக:<br><br> நாடு || தலைநகரம் || <br> a. பிரேசில் || 1. பியூனஸ் அயர்ஸ் || <br> b. அர்ஜென்டினா || 2. பிரசிலியா || <br> c. பெரு || 3. லிமா || <br> d. சிலி || 4. சாண்டியாகோ || <br> ","optionsEn":["$a-2, b-1, c-3, d-4$","$a-1, b-2, c-4, d-3$","$a-3, b-1, c-2, d-4$","$a-2, b-3, c-1, d-4$"],"optionsTa":["$a-2, b-1, c-3, d-4$","$a-1, b-2, c-4, d-3$","$a-3, b-1, c-2, d-4$","$a-2, b-3, c-1, d-4$"],"answer":0},{"type":"mcq","en":"Find the odd one out:","ta":"வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["USA","Canada","Mexico","Brazil"],"optionsTa":["அமெரிக்க ஐக்கிய நாடுகள் (USA)","கனடா","மெக்சிகோ","பிரேசில்"],"answer":3},{"type":"assertion","en":"Assertion (A): The Panama Canal connects the Atlantic Ocean and the Pacific Ocean.<br><br>Reason (R): It is an important international waterway that shortens the sea route between the two oceans.","ta":"கூற்று (A): பனாமா கால்வாய் அட்லாண்டிக் பெருங்கடலையும் பசிபிக் பெருங்கடலையும் இணைக்கிறது.<br><br>காரணம் (R): இது இரு பெருங்கடல்களுக்கு இடையிலான கடல் வழியைக் குறைக்கும் ஒரு முக்கிய சர்வதேச நீர்வழியாகும்.","optionsEn":["Both A and R are true and R explains A","Both true but R does not explain A","A true, R false","A false, R true"],"optionsTa":["A மற்றும் R இரண்டும் சரி; R என்பது A-ஐ விளக்குகிறது","இரண்டும் சரி ஆனால் R என்பது A-ஐ விளக்கவில்லை","A சரி, R தவறு","A தவறு, R சரி"],"answer":0},{"type":"mcq","en":"The important mineral resource found in the Appalachian region is:","ta":"அப்பலாச்சியன் பகுதியில் காணப்படும் முக்கிய கனிம வளம்:","optionsEn":["Gold","Coal","Petroleum","Copper"],"optionsTa":["தங்கம்","நிலக்கரி","பெட்ரோலியம்","தாமிரம்"],"answer":1},{"type":"mcq","en":"Choose the correct pair:","ta":"சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Coffee – USA","Wheat – Brazil","Coffee – Brazil","Maize – Chile"],"optionsTa":["காபி – அமெரிக்க ஐக்கிய நாடுகள்","கோதுமை – பிரேசில்","காபி – பிரேசில்","மக்காச்சோளம் – சிலி"],"answer":2},{"type":"mcq","en":"The major economic activity in the Pampas region is:","ta":"பாம்பாஸ் பிராந்தியத்தின் முக்கியப் பொருளாதார நடவடிக்கை:","optionsEn":["Mining","Cattle rearing and agriculture","Fishing","Lumbering"],"optionsTa":["சுரங்கத் தொழில்","கால்நடை வளர்ப்பு மற்றும் விவசாயம்","மீன்பிடித் தொழில்","மரம் வெட்டுதல்"],"answer":1},{"type":"match","en":"Match the following resources with their regions:<br><br> Resource || Region || <br> a. Coal || 1. Amazon Basin || <br> b. Petroleum || 2. Appalachian Mountains || <br> c. Coffee || 3. Gulf of Mexico || <br> d. Timber || 4. Brazil || <br> ","ta":"பின்வரும் வளங்களையும் அவற்றின் பகுதிகளையும் பொருத்துக:<br><br> வளம் || பகுதி || <br> a. நிலக்கரி || 1. அமேசான் வடிநிலம் || <br> b. பெட்ரோலியம் || 2. அப்பலாச்சியன் மலைகள் || <br> c. காபி || 3. மெக்சிகோ வளைகுடா || <br> d. மரம் (Timber) || 4. பிரேசில் || <br> ","optionsEn":["$a-2, b-3, c-4, d-1$","$a-1, b-2, c-3, d-4$","$a-3, b-1, c-2, d-4$","$a-2, b-4, c-1, d-3$"],"optionsTa":["$a-2, b-3, c-4, d-1$","$a-1, b-2, c-3, d-4$","$a-3, b-1, c-2, d-4$","$a-2, b-4, c-1, d-3$"],"answer":0},{"type":"mcq","en":"Find the odd one out:","ta":"வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["Wheat","Maize","Coffee","Coal"],"optionsTa":["கோதுமை","மக்காச்சோளம்","காபி","நிலக்கரி"],"answer":3},{"type":"mcq","en":"The cultural diversity of North and South America is mainly due to:","ta":"வட மற்றும் தென் அமெரிக்காவின் கலாச்சாரப் பன்முகத்தன்மைக்கு முக்கியக் காரணம்:","optionsEn":["Migration of people from different parts of the world","Uniform climate","Single language","Isolation from other continents"],"optionsTa":["உலகின் பல்வேறு பகுதிகளிலிருந்து மக்களின் இடம்பெயர்வு","ஒரே சீரான காலநிலை","ஒரே மொழி","மற்ற கண்டங்களிலிருந்து தனிமைப்படுத்தப்படுதல்"],"answer":0},{"type":"mcq","en":"Choose the correct pair:","ta":"சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["English – Brazil","Spanish – Most of South America","Portuguese – USA","French – Argentina"],"optionsTa":["ஆங்கிலம் – பிரேசில்","ஸ்பானிஷ் – தென் அமெரிக்காவின் பெரும்பகுதி","போர்த்துகீசியம் – அமெரிக்க ஐக்கிய நாடுகள்","பிரெஞ்சு – அர்ஜென்டினா"],"answer":1},{"type":"mcq","en":"The indigenous people of North America are commonly known as:","ta":"வட அமெரிக்காவின் பூர்வீக மக்கள் பொதுவாக இவ்வாறு அழைக்கப்படுகின்றனர்:","optionsEn":["Aborigines","Red Indians / Native Americans","Maoris","Eskimos only"],"optionsTa":["அபோரிஜின்கள் (Aborigines)","செவ்விந்தியர்கள் / பூர்வீக அமெரிக்கர்கள் (Red Indians / Native Americans)","மவோரிகள் (Maoris)","எஸ்கிமோக்கள் மட்டும்"],"answer":1},{"type":"match","en":"Match the following:<br><br> Cultural Group || Region || <br> a. Native Americans || 1. Amazon Basin || <br> b. Inuit (Eskimos) || 2. North America || <br> c. Incas || 3. Andes region || <br> d. Amazon Tribes || 4. Arctic region || <br> ","ta":"பொருத்துக:<br><br> கலாச்சாரக் குழு || பகுதி || <br> a. பூர்வீக அமெரிக்கர்கள் || 1. அமேசான் வடிநிலம் || <br> b. இனுயிட் (எஸ்கிமோக்கள்) || 2. வட அமெரிக்கா || <br> c. இன்காக்கள் || 3. ஆண்டிஸ் பகுதி || <br> d. அமேசான் பழங்குடியினர் || 4. ஆர்க்டிக் பகுதி || <br> ","optionsEn":["$a-2, b-4, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-1, c-2, d-4$","$a-2, b-3, c-1, d-4$"],"optionsTa":["$a-2, b-4, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-1, c-2, d-4$","$a-2, b-3, c-1, d-4$"],"answer":0},{"type":"mcq","en":"Find the odd one out:","ta":"வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["English","Spanish","Portuguese","Mandarin"],"optionsTa":["ஆங்கிலம்","ஸ்பானிஷ்","போர்த்துகீசியம்","மாண்டரின்"],"answer":3},{"type":"assertion","en":"Assertion (A): South America has a rich cultural mosaic.<br><br>Reason (R): It has been influenced by Native American, European, African and Asian cultures.","ta":"கூற்று (A): தென் அமெரிக்கா வளமான கலாச்சாரப் பன்முகக் கலவையைக் கொண்டுள்ளது.<br><br>காரணம் (R): இது பூர்வீக அமெரிக்க, ஐரோப்பிய, ஆப்பிரிக்க மற்றும் ஆசியக் கலாச்சாரங்களின் தாக்கத்தைப் பெற்றுள்ளது.","optionsEn":["Both A and R are true and R explains A","Both true but R does not explain A","A true, R false","A false, R true"],"optionsTa":["A மற்றும் R இரண்டும் சரி; R என்பது A-ஐ விளக்குகிறது","இரண்டும் சரி ஆனால் R என்பது A-ஐ விளக்கவில்லை","A சரி, R தவறு","A தவறு, R சரி"],"answer":0},{"type":"mcq","en":"The densest network of railways and roads is found in:","ta":"இருப்புப்பாதைகள் மற்றும் சாலைகளின் மிக அடர்த்தியான வலையமைப்பு எங்கு காணப்படுகிறது:","optionsEn":["Amazon Basin","The Prairies and industrial regions of North America","Andes Mountains","Patagonia"],"optionsTa":["அமேசான் வடிநிலம்","வட அமெரிக்காவின் பிரெய்ரிகள் மற்றும் தொழில்மயமான பகுதிகள்","ஆண்டிஸ் மலைகள்","படகோனியா"],"answer":1},{"type":"mcq","en":"Choose the correct pair:","ta":"சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Trans-Amazonian Highway – North America","Trans-Canadian Highway – South America","Trans-Amazonian Highway – South America","Panama Canal – Europe"],"optionsTa":["டிரான்ஸ்-அமேசானியன் நெடுஞ்சாலை – வட அமெரிக்கா","டிரான்ஸ்-கனடியன் நெடுஞ்சாலை – தென் அமெரிக்கா","டிரான்ஸ்-அமேசானியன் நெடுஞ்சாலை – தென் அமெரிக்கா","பனாமா கால்வாய் – ஐரோப்பா"],"answer":2},{"type":"mcq","en":"The most industrialised country in North America is:","ta":"வட அமெரிக்காவில் மிகவும் தொழில்மயமாக்கப்பட்ட நாடு:","optionsEn":["Canada","Mexico","United States of America","Cuba"],"optionsTa":["கனடா","மெக்சிகோ","அமெரிக்க ஐக்கிய நாடுகள்","கியூபா"],"answer":2},{"type":"match","en":"Match the following:<br><br> Economic Activity || Major Region || <br> a. Wheat cultivation || 1. Amazon Basin || <br> b. Coffee plantation || 2. Prairies || <br> c. Cattle rearing || 3. Brazil || <br> d. Lumbering || 4. Pampas || <br> ","ta":"பொருத்துக:<br><br> பொருளாதார நடவடிக்கை || முக்கியப் பகுதி || <br> a. கோதுமை சாகுபடி || 1. அமேசான் வடிநிலம் || <br> b. காபித் தோட்டம் || 2. பிரெய்ரிகள் || <br> c. கால்நடை வளர்ப்பு || 3. பிரேசில் || <br> d. மரம் வெட்டுதல் || 4. பாம்பாஸ் || <br> ","optionsEn":["$a-2, b-3, c-4, d-1$","$a-1, b-2, c-3, d-4$","$a-3, b-1, c-2, d-4$","$a-2, b-4, c-1, d-3$"],"optionsTa":["$a-2, b-3, c-4, d-1$","$a-1, b-2, c-3, d-4$","$a-3, b-1, c-2, d-4$","$a-2, b-4, c-1, d-3$"],"answer":0},{"type":"mcq","en":"Find the odd one out:","ta":"வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["USA","Canada","Mexico","Antarctica"],"optionsTa":["அமெரிக்க ஐக்கிய நாடுகள்","கனடா","மெக்சிகோ","அண்டார்டிகா"],"answer":3},{"type":"assertion","en":"Assertion (A): The Prairies are called the “Granaries of the World”.<br><br>Reason (R): They produce large quantities of wheat and other food grains.","ta":"கூற்று (A): பிரெய்ரிகள் “உலகின் தானியக் களஞ்சியங்கள்” என அழைக்கப்படுகின்றன.<br><br>காரணம் (R): அவை அதிக அளவில் கோதுமை மற்றும் பிற உணவு தானியங்களை உற்பத்தி செய்கின்றன.","optionsEn":["Both A and R are true and R explains A","Both true but R does not explain A","A true, R false","A false, R true"],"optionsTa":["A மற்றும் R இரண்டும் சரி; R என்பது A-ஐ விளக்குகிறது","இரண்டும் சரி ஆனால் R என்பது A-ஐ விளக்கவில்லை","A சரி, R தவறு","A தவறு, R சரி"],"answer":0},{"type":"mcq","en":"Which of the following is a landlocked country in South America?","ta":"பின்வருவனவற்றுள் தென் அமெரிக்காவில் கடற்கரையற்ற (landlocked) நாடு எது?","optionsEn":["Brazil","Argentina","Bolivia","Chile"],"optionsTa":["பிரேசில்","அர்ஜென்டினா","பொலிவியா","சிலி"],"answer":2},{"type":"mcq","en":"Choose the correct pair:","ta":"சரியான இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Highest peak in North America – Aconcagua","Highest peak in South America – Mt. McKinley (Denali)","Highest peak in South America – Aconcagua","Highest peak in North America – Andes"],"optionsTa":["வட அமெரிக்காவின் உயரமான சிகரம் – அகான்காகுவா","தென் அமெரிக்காவின் உயரமான சிகரம் – மவுண்ட் மெக்கின்லி (டெனாலி)","தென் அமெரிக்காவின் உயரமான சிகரம் – அகான்காகுவா","வட அமெரிக்காவின் உயரமான சிகரம் – ஆண்டிஸ்"],"answer":2},{"type":"mcq","en":"The climate of the Amazon Basin is:","ta":"அமேசான் வடிநிலத்தின் காலநிலை:","optionsEn":["Mediterranean","Hot and humid equatorial","Cold desert","Temperate"],"optionsTa":["மத்திய தரைக்கடல் காலநிலை","வெப்பமும் ஈரப்பதமும் கொண்ட பூமத்திய ரேகைக் காலநிலை","குளிர் பாலைவனம்","மிதவெப்ப மண்டலம்"],"answer":1},{"type":"match","en":"Match the following climate types:<br><br> Climate Type || Region || <br> a. Equatorial || 1. Central plains of USA || <br> b. Temperate || 2. Amazon Basin || <br> c. Mediterranean || 3. California || <br> d. Tundra || 4. Northern Canada || <br> ","ta":"பின்வரும் காலநிலை வகைகளைப் பொருத்துக:<br><br> காலநிலை வகை || பகுதி || <br> a. பூமத்திய ரேகை || 1. அமெரிக்காவின் மத்திய சமவெளிகள் || <br> b. மிதவெப்ப மண்டலம் || 2. அமேசான் வடிநிலம் || <br> c. மத்திய தரைக்கடல் || 3. கலிபோர்னியா || <br> d. டன்ட்ரா || 4. வடக்கு கனடா || <br> ","optionsEn":["$a-2, b-1, c-3, d-4$","$a-1, b-2, c-4, d-3$","$a-3, b-1, c-2, d-4$","$a-2, b-3, c-1, d-4$"],"optionsTa":["$a-2, b-1, c-3, d-4$","$a-1, b-2, c-4, d-3$","$a-3, b-1, c-2, d-4$","$a-2, b-3, c-1, d-4$"],"answer":0},{"type":"mcq","en":"Find the odd one out:","ta":"வேறுபட்ட ஒன்றைக் கண்டறிக:","optionsEn":["Equatorial climate","Mediterranean climate","Tundra climate","Monsoon climate"],"optionsTa":["பூமத்திய ரேகைக் காலநிலை","மத்திய தரைக்கடல் காலநிலை","டன்ட்ரா காலநிலை","பருவக்காற்றுக் காலநிலை"],"answer":3},{"type":"assertion","en":"Assertion (A): The western coast of North America has a Mediterranean type of climate in some parts.<br><br>Reason (R): It experiences dry summers and mild wet winters.","ta":"கூற்று (A): வட அமெரிக்காவின் மேற்குக் கடற்கரையின் சில பகுதிகளில் மத்திய தரைக்கடல் வகைக் காலநிலை நிலவுகிறது.<br><br>காரணம் (R): அங்கு வறண்ட கோடைக்காலமும், மிதமான மழை பெய்யும் குளிர்காலமும் நிலவுகின்றன.","optionsEn":["Both A and R are true and R explains A","Both true but R does not explain A","A true, R false","A false, R true"],"optionsTa":["A மற்றும் R இரண்டும் சரி; R என்பது A-ஐ விளக்குகிறது","இரண்டும் சரி ஆனால் R என்பது A-ஐ விளக்கவில்லை","A சரி, R தவறு","A தவறு, R சரி"],"answer":0},{"type":"mcq","en":"The major language spoken in Brazil is:","ta":"பிரேசிலில் பேசப்படும் முக்கிய மொழி:","optionsEn":["Spanish","Portuguese","English","French"],"optionsTa":["ஸ்பானிஷ்","போர்த்துகீசியம்","ஆங்கிலம்","பிரெஞ்சு"],"answer":1},{"type":"mcq","en":"Choose the correct statement:","ta":"சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:","optionsEn":["North America is larger than South America in area.","South America is larger than North America in area.","Both continents are almost equal in area.","North America is the third largest continent."],"optionsTa":["பரப்பளவில் வட அமெரிக்கா தென் அமெரிக்காவை விடப் பெரியது.","பரப்பளவில் தென் அமெரிக்கா வட அமெரிக்காவை விடப் பெரியது.","இரு கண்டங்களும் ஏறக்குறைய சம பரப்பளவைக் கொண்டுள்ளன.","வட அமெரிக்கா மூன்றாவது பெரிய கண்டமாகும்."],"answer":3},{"type":"mcq","en":"Which of the following statements is correct?","ta":"பின்வரும் கூற்றுகளில் எது சரியானது?","optionsEn":["The Amazon River flows into the Pacific Ocean.","The Amazon River flows into the Atlantic Ocean.","The Mississippi River flows into the Pacific Ocean.","The Andes are located in North America."],"optionsTa":["அமேசான் ஆறு பசிபிக் பெருங்கடலில் கலக்கிறது.","அமேசான் ஆறு அட்லாண்டிக் பெருங்கடலில் கலக்கிறது.","மிசிசிப்பி ஆறு பசிபிக் பெருங்கடலில் கலக்கிறது.","ஆண்டிஸ் மலைகள் வட அமெரிக்காவில் அமைந்துள்ளன."],"answer":1},{"type":"mcq","en":"Choose the correct statement:","ta":"சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:","optionsEn":["The Pampas are located in North America.","The Prairies are located in South America.","The Pampas are temperate grasslands of Argentina.","Selvas are found in Canada."],"optionsTa":["பாம்பாஸ் வட அமெரிக்காவில் அமைந்துள்ளது.","பிரெய்ரிகள் தென் அமெரிக்காவில் அமைந்துள்ளன.","பாம்பாஸ் என்பது அர்ஜென்டினாவின் மிதவெப்ப மண்டலப் புல்வெளிகளாகும்.","செல்வாஸ் கனடாவில் காணப்படுகின்றன."],"answer":2},{"type":"mcq","en":"Which of the following is correctly matched?","ta":"பின்வருவனவற்றுள் எது சரியாகப் பொருத்தப்பட்டுள்ளது?","optionsEn":["Inuit – Amazon Basin","Incas – Andes region","Maoris – North America","Aborigines – South America"],"optionsTa":["இனுயிட் – அமேசான் வடிநிலம்","இன்காக்கள் – ஆண்டிஸ் பகுதி","மவோரிகள் – வட அமெரிக்கா","அபோரிஜின்கள் – தென் அமெரிக்கா"],"answer":1},{"type":"mcq","en":"Choose the correct statement:","ta":"சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:","optionsEn":["The Panama Canal was built by France.","The Panama Canal connects the Mediterranean Sea and Red Sea.","The Panama Canal is an important link between the Atlantic and Pacific Oceans.","The Panama Canal is located in North America only."],"optionsTa":["பனாமா கால்வாய் பிரான்ஸால் கட்டப்பட்டது.","பனாமா கால்வாய் மத்திய தரைக்கடலையும் செங்கடலையும் இணைக்கிறது.","பனாமா கால்வாய் அட்லாண்டிக் மற்றும் பசிபிக் பெருங்கடல்களுக்கு இடையிலான ஒரு முக்கிய இணைப்பாகும்.","பனாமா கால்வாய் வட அமெரிக்காவில் மட்டுமே அமைந்துள்ளது."],"answer":2},{"type":"mcq","en":"Which of the following statements is correct about the cultural mosaic of the Americas?","ta":"அமெரிக்காக்களின் கலாச்சாரப் பன்முகக் கலவை குறித்துப் பின்வரும் கூற்றுகளில் எது சரியானது?","optionsEn":["Both continents have only one culture.","The culture is influenced by Native American, European, African and Asian elements.","There is no influence of European culture.","African influence is absent in South America."],"optionsTa":["இரு கண்டங்களும் ஒரே ஒரு கலாச்சாரத்தை மட்டுமே கொண்டுள்ளன.","இக்கலாச்சாரம் பூர்வீக அமெரிக்க, ஐரோப்பிய, ஆப்பிரிக்க மற்றும் ஆசியக் கூறுகளின் தாக்கத்தைப் பெற்றுள்ளது.","ஐரோப்பிய கலாச்சாரத்தின் தாக்கம் எதுவும் இல்லை.","தென் அமெரிக்காவில் ஆப்பிரிக்கத் தாக்கம் இல்லை."],"answer":1}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/\s+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br><br>';
+        out += "<table style='width:100%; border-collapse:collapse;'>";
+        out += "<tr><td style='width:68%; padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td style='width:32%; padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) out += "<tr><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + rows[ri][0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + rows[ri][1] + "</td></tr>";
+        out += '</table>';
+        return out;
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(txt);
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(txt);
+            if (_tbl) { displayTxt = _tbl; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(txt) || txt) : txt;
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${displayTxtR}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
