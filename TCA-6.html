@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>TCA-6 - APRIL FULL MONTH (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">20:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> TCA-6 - CURRENT AFFAIRS</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "CURRENT AFFAIRS",
+        testNo: "TCA-6",
+        date: "10/12/2026",
+        subject: "CURRENT AFFAIRS",
+        topic: "APRIL FULL MONTH",
+        duration: "20",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"Which of the following charters provided for the establishment of the Madras Corporation?","ta":"பின்வரும் எந்தப் பட்டயம் மதராஸ் மாநகராட்சி (Madras Corporation) அமைக்கப்படுவதற்கு வழிவகை செய்தது?","optionsEn":["Charter of 1687","Charter of 1688","Charter of 1639","Charter of 1638"],"optionsTa":["1687 பட்டயம்","1688 பட்டயம்","1639 பட்டயம்","1638 பட்டயம்"],"answer":0},{"type":"mcq","en":"The High Court of Madras was established in 1862 through:","ta":"1862-இல் மதராஸ் உயர் நீதிமன்றம் எதன் மூலம் நிறுவப்பட்டது?","optionsEn":["Indian High Courts Act, 1861","Regulating Act, 1773","Charter Act, 1833","Letters Patent, 1862"],"optionsTa":["இந்திய உயர் நீதிமன்றங்கள் சட்டம், 1861","ஒழுங்குமுறைச் சட்டம், 1773","பட்டயச் சட்டம், 1833","லெட்டர்ஸ் பேட்டன்ட் (Letters Patent), 1862"],"answer":3},{"type":"mcq","en":"The Office of the Registrar General and Census Commissioner of India functions under which Union Ministry?","ta":"இந்தியத் தலைமைப் பதிவாளர் மற்றும் மக்கள் தொகைக் கணக்கெடுப்பு ஆணையர் அலுவலகம் எந்த மத்திய அமைச்சகத்தின் கீழ் செயல்படுகிறது?","optionsEn":["Ministry of Statistics and Programme Implementation","Ministry of Health and Family Welfare","Ministry of Home Affairs","Ministry of Social Justice and Empowerment"],"optionsTa":["புள்ளியியல் மற்றும் திட்ட அமலாக்க அமைச்சகம்","சுகாதாரம் மற்றும் குடும்ப நல அமைச்சகம்","உள்துறை அமைச்சகம்","சமூக நீதி மற்றும் அதிகாரமளித்தல் அமைச்சகம்"],"answer":2},{"type":"mcq","en":"Which article of the Indian Constitution deals with delimitation?","ta":"இந்திய அரசியலமைப்பின் எந்தச் சரத்து தொகுதி மறுவரையறை (delimitation) பற்றிக் குறிப்பிடுகிறது?","optionsEn":["Article 80","Article 81","Article 82","Article 83"],"optionsTa":["சரத்து 80","சரத்து 81","சரத்து 82","சரத்து 83"],"answer":2},{"type":"mcq","en":"The Lok Sabha has 543 seats based on which census?","ta":"எந்த மக்கள் தொகைக் கணக்கெடுப்பின் அடிப்படையில் மக்களவை 543 இடங்களைக் கொண்டுள்ளது?","optionsEn":["1971 Census","1991 Census","2001 Census","1951 Census"],"optionsTa":["1971 மக்கள் தொகைக் கணக்கெடுப்பு","1991 மக்கள் தொகைக் கணக்கெடுப்பு","2001 மக்கள் தொகைக் கணக்கெடுப்பு","1951 மக்கள் தொகைக் கணக்கெடுப்பு"],"answer":0},{"type":"mcq","en":"Plastic Waste Management Rules were introduced in which year?","ta":"பிளாஸ்டிக் கழிவு மேலாண்மை விதிகள் எந்த ஆண்டு அறிமுகப்படுத்தப்பட்டன?","optionsEn":["2016","2014","2015","2017"],"optionsTa":["2016","2014","2015","2017"],"answer":0},{"type":"mcq","en":"D.K. Basu vs. State of West Bengal (1997) case is related to:","ta":"டி.கே. பாசு எதிர் மேற்கு வங்காள அரசு (1997) வழக்கு எதனுடன் தொடர்புடையது?","optionsEn":["Prevention of bonded labour and child labour","Guidelines to prevent custodial torture and deaths","Protection of forest rights of tribal people","Reservation in promotion for Scheduled Castes and Scheduled Tribes"],"optionsTa":["கொத்தடிமைத் தொழில் மற்றும் குழந்தைத் தொழிலாளர் முறையைத் தடுத்தல்","காவல் சித்திரவதை மற்றும் மரணங்களைத் தடுப்பதற்கான வழிகாட்டுதல்கள்","பழங்குடியின மக்களின் வன உரிமைகளைப் பாதுகாத்தல்","பட்டியல் சாதியினர் மற்றும் பழங்குடியினருக்குப் பதவி உயர்வில் இடஒதுக்கீடு"],"answer":1},{"type":"mcq","en":"Which of the following authorities has the power to reject a motion for the removal of the Chief Election Commissioner before it is taken up for discussion in Parliament?","ta":"தலைமைத் தேர்தல் ஆணையரைப் பதவி நீக்கம் செய்வதற்கான தீர்மானத்தை நாடாளுமன்றத்தில் விவாதத்திற்கு எடுத்துக்கொள்வதற்கு முன்பே நிராகரிக்கும் அதிகாரம் பின்வரும் எந்த அதிகாரத்திற்கு உள்ளது?","optionsEn":["Chief Justice of India","Prime Minister of India","Presiding Officer","President of India"],"optionsTa":["இந்தியத் தலைமை நீதிபதி","இந்தியப் பிரதமர்","அவைத் தலைவர் (Presiding Officer)","இந்தியக் குடியரசுத் தலைவர்"],"answer":2},{"type":"mcq","en":"Since which year has the Election Commission of India been taking steps to enroll members of the transgender community as voters?","ta":"எந்த ஆண்டு முதல் இந்தியத் தேர்தல் ஆணையம் திருநங்கையர் சமூகத்தினரை வாக்காளர்களாகப் பதிவு செய்வதற்கான நடவடிக்கைகளை எடுத்து வருகிறது?","optionsEn":["1991","1992","1993","1994"],"optionsTa":["1991","1992","1993","1994"],"answer":3},{"type":"mcq","en":"Jan Vishwas 2.0 is related to:","ta":"ஜன் விஸ்வாஸ் 2.0 (Jan Vishwas 2.0) எதனுடன் தொடர்புடையது?","optionsEn":["Decriminalisation of minor offences in various laws","Expansion of digital payments in rural areas","Reform of agricultural marketing system","Universal health insurance coverage"],"optionsTa":["பல்வேறு சட்டங்களில் உள்ள சிறு குற்றங்களைக் குற்றமற்றதாக்குதல்","கிராமப்புறங்களில் டிஜிட்டல் பணப் பரிவர்த்தனைகளை விரிவுபடுத்துதல்","வேளாண் சந்தைப்படுத்தல் முறையில் சீர்திருத்தம்","அனைவருக்கும் மருத்துவக் காப்பீடு வழங்குதல்"],"answer":0},{"type":"mcq","en":"How many candidates are listed on one Electronic Voting Machine?","ta":"ஒரு மின்னணு வாக்குப்பதிவு இயந்திரத்தில் (EVM) எத்தனை வேட்பாளர்களின் பெயர்கள் பட்டியலிடப்படுகின்றன?","optionsEn":["10 candidates","14 candidates","16 candidates","20 candidates"],"optionsTa":["10 வேட்பாளர்கள்","14 வேட்பாளர்கள்","16 வேட்பாளர்கள்","20 வேட்பாளர்கள்"],"answer":2},{"type":"mcq","en":"What has been the maximum number of candidates in any constituency in India at any election so far?","ta":"இதுவரை இந்தியாவில் நடைபெற்ற எந்தவொரு தேர்தலிலும், எந்தத் தொகுதியில் அதிகபட்ச எண்ணிக்கையிலான வேட்பாளர்கள் போட்டியிட்டனர்?","optionsEn":["Nalgonda","Lucknow","Modakurichi","Kurnool"],"optionsTa":["நல்கொண்டா","லக்னோ","மொடக்குறிச்சி","கர்னூல்"],"answer":2},{"type":"mcq","en":"Which section of the Representation of the People Act, 1951 restricts a candidate from contesting more than two constituencies in a single election?","ta":"மக்கள் பிரதிநிதித்துவச் சட்டம், 1951-இன் எந்தப் பிரிவு ஒரு வேட்பாளர் ஒரே தேர்தலில் இரண்டு தொகுதிகளுக்கு மேல் போட்டியிடுவதைத் தடை செய்கிறது?","optionsEn":["Section 44(5)","Section 19(1)","Section 33(7)","Section 57(3)"],"optionsTa":["பிரிவு 44(5)","பிரிவு 19(1)","பிரிவு 33(7)","பிரிவு 57(3)"],"answer":2},{"type":"mcq","en":"The Constitution of India was recently translated into which of the following languages?","ta":"இந்திய அரசியலமைப்புச் சட்டம் சமீபத்தில் பின்வரும் எந்த மொழியில் மொழிபெயர்க்கப்பட்டது?","optionsEn":["Sindhi","Bodo","Dongri","Rajasthani"],"optionsTa":["சிந்தி","போடோ","டோங்கிரி","ராஜஸ்தானி"],"answer":0},{"type":"mcq","en":"The Delimitation Commission is headed by:","ta":"தொகுதி மறுவரையறை ஆணையத்திற்கு (Delimitation Commission) யார் தலைமை தாங்குகிறார்?","optionsEn":["Chief Election Commissioner of India","Retired Judge of the Supreme Court","Prime Minister","Union Home Minister"],"optionsTa":["இந்தியத் தலைமைத் தேர்தல் ஆணையர்","உச்ச நீதிமன்றத்தின் ஓய்வுபெற்ற நீதிபதி","பிரதமர்","மத்திய உள்துறை அமைச்சர்"],"answer":1},{"type":"mcq","en":"Consider the following statements:<br>I. Lok Sabha seats are distributed between States on the basis of the 1971 Census.<br>II. Lok Sabha seats are distributed within each State on the basis of the 2001 Census.","ta":"பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க:<br>I. 1971 மக்கள் தொகைக் கணக்கெடுப்பின் அடிப்படையில் மாநிலங்களுக்கு இடையே மக்களவைத் தொகுதிகள் பகிர்ந்தளிக்கப்படுகின்றன.<br>II. 2001 மக்கள் தொகைக் கணக்கெடுப்பின் அடிப்படையில் ஒவ்வொரு மாநிலத்திற்குள்ளும் மக்களவைத் தொகுதிகள் பகிர்ந்தளிக்கப்படுகின்றன.","optionsEn":["1 correct","2 correct","Both correct","Both incorrect"],"optionsTa":["1 சரி","2 சரி","இரண்டும் சரி","இரண்டும் தவறு"],"answer":2},{"type":"mcq","en":"The Constitution (131st Amendment) Bill is related to:","ta":"அரசியலமைப்பு (131-வது திருத்த) மசோதா எதனுடன் தொடர்புடையது?","optionsEn":["Granting statehood to Ladakh","Bringing Chandigarh under Article 240 of the Constitution","Extending reservation for women in Parliament","Conducting delimitation based on the 2011 Census"],"optionsTa":["லடாக்கிற்கு மாநில அந்தஸ்து வழங்குதல்","சண்டிகரை அரசியலமைப்பின் சரத்து 240-இன் கீழ் கொண்டுவருதல்","நாடாளுமன்றத்தில் பெண்களுக்கான இடஒதுக்கீட்டை நீட்டித்தல்","2011 மக்கள் தொகைக் கணக்கெடுப்பின் அடிப்படையில் தொகுதி மறுவரையறை நடத்துதல்"],"answer":3},{"type":"mcq","en":"Operation Blackforest is related to:","ta":"ஆபரேஷன் பிளாக்ஃபாரஸ்ட் (Operation Blackforest) எதனுடன் தொடர்புடையது?","optionsEn":["India's anti-piracy mission in the Arabian Sea","A joint anti-Naxal operation in Chhattisgarh-Telangana border areas","A cyber security exercise conducted by the Indian Army","An afforestation programme in the Western Ghats"],"optionsTa":["அரபிக்கடலில் இந்தியாவின் கடற்கொள்ளை எதிர்ப்புப் பணி","சத்தீஸ்கர்-தெலுங்கானா எல்லைப் பகுதிகளில் நடத்தப்பட்ட கூட்டு நக்சல் எதிர்ப்பு நடவடிக்கை","இந்திய ராணுவத்தால் நடத்தப்பட்ட இணையப் பாதுகாப்புப் பயிற்சி","மேற்குத் தொடர்ச்சி மலையில் காடு வளர்ப்புத் திட்டம்"],"answer":1},{"type":"mcq","en":"Under which Constitutional Amendment Act and subsequent Articles is $33\\%$ reservation for women in the Lok Sabha and State Legislative Assemblies provided?","ta":"எந்த அரசியலமைப்புத் திருத்தச் சட்டம் மற்றும் சரத்துகளின் கீழ் மக்களவை மற்றும் மாநில சட்டமன்றங்களில் பெண்களுக்கு $33\\%$ இடஒதுக்கீடு வழங்கப்பட்டுள்ளது?","optionsEn":["106th Amendment Act; Articles 246A and 269A","106th Amendment Act; Articles 15(6) and 16(6)","106th Amendment Act; Articles 330A and 332A","106th Amendment Act; Article 243D"],"optionsTa":["106-வது திருத்தச் சட்டம்; சரத்துகள் $246\\text{A}$ மற்றும் $269\\text{A}$","106-வது திருத்தச் சட்டம்; சரத்துகள் 15(6) மற்றும் 16(6)","106-வது திருத்தச் சட்டம்; சரத்துகள் $330\\text{A}$ மற்றும் $332\\text{A}$","106-வது திருத்தச் சட்டம்; சரத்து $243\\text{D}$"],"answer":2},{"type":"mcq","en":"Which type of majority is required to pass the 131st Constitution Amendment Bill?","ta":"131-வது அரசியலமைப்புத் திருத்த மசோதாவை நிறைவேற்ற எந்த வகையான பெரும்பான்மை தேவைப்படுகிறது?","optionsEn":["Simple majority","Effective majority","Special majority","Special majority with ratification by half of the states"],"optionsTa":["சாதாரணப் பெரும்பான்மை","செயல்திறன் பெரும்பான்மை (Effective majority)","சிறப்புப் பெரும்பான்மை","பாதி மாநிலங்களின் ஒப்புதலுடன் கூடிய சிறப்புப் பெரும்பான்மை"],"answer":2},{"type":"mcq","en":"Consider the following statements:<br>I. A special majority of two-thirds of the members present and voting and ratification by half of the state legislatures is required to change the representation of states in Parliament.<br>II. It is mentioned in Article 368(2).","ta":"பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க:<br>I. நாடாளுமன்றத்தில் மாநிலங்களின் பிரதிநிதித்துவத்தை மாற்றுவதற்கு, அவைக்கு வந்து வாக்களித்த உறுப்பினர்களில் மூன்றில் இரண்டு பங்கு சிறப்புப் பெரும்பான்மை மற்றும் பாதி மாநில சட்டமன்றங்களின் ஒப்புதல் தேவை.<br>II. இது சரத்து 368(2)-இல் குறிப்பிடப்பட்டுள்ளது.","optionsEn":["1 correct","2 correct","Both correct","Both incorrect"],"optionsTa":["1 சரி","2 சரி","இரண்டும் சரி","இரண்டும் தவறு"],"answer":2},{"type":"mcq","en":"How many members voted against the 131st Constitution Amendment Bill in the Lok Sabha?","ta":"மக்களவையில் 131-வது அரசியலமைப்புத் திருத்த மசோதாவிற்கு எதிராக எத்தனை உறுப்பினர்கள் வாக்களித்தனர்?","optionsEn":["248","230","211","219"],"optionsTa":["248","230","211","219"],"answer":1},{"type":"mcq","en":"What happens if the Constitution Amendment Bill falls short of a two-thirds majority?","ta":"அரசியலமைப்புத் திருத்த மசோதாவிற்கு மூன்றில் இரண்டு பங்கு பெரும்பான்மை கிடைக்கவில்லை என்றால் என்ன நடக்கும்?","optionsEn":["The bill is sent for a joint sitting","The bill cannot be passed and must be abandoned","The bill is referred to the Lok Sabha for a final decision","The bill can still be passed with a simple majority in the next session"],"optionsTa":["மசோதா கூட்டு அமர்விற்கு அனுப்பப்படும்","மசோதாவை நிறைவேற்ற முடியாது, அது கைவிடப்பட வேண்டும்","இறுதி முடிவிற்காக மசோதா மக்களவைக்கு அனுப்பப்படும்","அடுத்த கூட்டத்தொடரில் சாதாரணப் பெரும்பான்மையுடன் மசோதாவை நிறைவேற்றலாம்"],"answer":1},{"type":"mcq","en":"When should election campaigning stop before polling?","ta":"வாக்குப்பதிவுக்கு எவ்வளவு நேரத்திற்கு முன்பு தேர்தல் பிரச்சாரம் நிறுத்தப்பட வேண்டும்?","optionsEn":["24 hours before polling","36 hours before polling","48 hours before polling","72 hours before polling"],"optionsTa":["வாக்குப்பதிவுக்கு 24 மணி நேரத்திற்கு முன்பு","வாக்குப்பதிவுக்கு 36 மணி நேரத்திற்கு முன்பு","வாக்குப்பதிவுக்கு 48 மணி நேரத்திற்கு முன்பு","வாக்குப்பதிவுக்கு 72 மணி நேரத்திற்கு முன்பு"],"answer":2},{"type":"mcq","en":"In which year was the PFRDA Act enacted?","ta":"PFRDA சட்டம் எந்த ஆண்டு இயற்றப்பட்டது?","optionsEn":["2011","2013","2012","2014"],"optionsTa":["2011","2013","2012","2014"],"answer":1},{"type":"mcq","en":"The Online Gaming Authority of India comes under which ministry?","ta":"இந்திய ஆன்லைன் கேமிங் ஆணையம் (Online Gaming Authority of India) எந்த அமைச்சகத்தின் கீழ் வருகிறது?","optionsEn":["Ministry of Home Affairs","Ministry of Youth Affairs and Sports","Ministry of Electronics and Information Technology","Ministry of Information and Broadcasting"],"optionsTa":["உள்துறை அமைச்சகம்","இளைஞர் நலன் மற்றும் விளையாட்டு அமைச்சகம்","மின்னணு மற்றும் தகவல் தொழில்நுட்ப அமைச்சகம்","தகவல் மற்றும் ஒலிபரப்பு அமைச்சகம்"],"answer":2},{"type":"mcq","en":"Consider the following statements:<br>I. The Promotion and Regulation of Online Gaming Act was enacted in 2025.<br>II. It aims to prohibit online real-money gaming in India.","ta":"பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க:<br>I. ஆன்லைன் கேமிங் ஊக்குவிப்பு மற்றும் ஒழுங்குமுறைச் சட்டம் 2025-இல் இயற்றப்பட்டது.<br>II. இது இந்தியாவில் ஆன்லைன் ரியல்-மணி (real-money) கேமிங்கைத் தடை செய்வதை நோக்கமாகக் கொண்டுள்ளது.","optionsEn":["1 correct","2 correct","Both correct","Both incorrect"],"optionsTa":["1 சரி","2 சரி","இரண்டும் சரி","இரண்டும் தவறு"],"answer":2},{"type":"mcq","en":"The Cigarettes and Other Tobacco Products Act was enacted in which year?","ta":"சிகரெட் மற்றும் பிற புகையிலைப் பொருட்கள் சட்டம் எந்த ஆண்டு இயற்றப்பட்டது?","optionsEn":["2001","2002","2003","2004"],"optionsTa":["2001","2002","2003","2004"],"answer":2},{"type":"mcq","en":"Consider the following statements:<br>I. 19 States and Union Territories have extended 50% of the seats for women in panchayats.<br>II. There are 24.41 lakh elected panchayat representatives across the country, of whom 12.14 lakh were women (49.75%).<br>III. The highest proportion of women representatives was seen in Chhattisgarh, where 54.78% of panchayat representatives are women.","ta":"பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க:<br>I. 19 மாநிலங்கள் மற்றும் யூனியன் பிரதேசங்கள் பஞ்சாயத்துகளில் பெண்களுக்கு $50\\%$ இடஒதுக்கீட்டை விரிவுபடுத்தியுள்ளன.<br>II. நாடு முழுவதும் 24.41 லட்சம் தேர்ந்தெடுக்கப்பட்ட பஞ்சாயத்து பிரதிநிதிகள் உள்ளனர், அவர்களில் 12.14 லட்சம் பேர் பெண்கள் ($49.75\\%$).<br>III. சத்தீஸ்கரில் அதிகபட்சமாக $54.78\\%$ பஞ்சாயத்துப் பிரதிநிதிகள் பெண்களாக உள்ளனர்.","optionsEn":["1, 2 alone correct","1, 3 correct","2, 3 correct","All are correct"],"optionsTa":["$1, 2 மட்டும் சரி","$1, 3 சரி","$2, 3 சரி","அனைத்தும் சரி"],"answer":3},{"type":"mcq","en":"The voter turnout in Tamil Nadu is:","ta":"தமிழ்நாட்டில் பதிவான வாக்குப்பதிவு சதவீதம்:","optionsEn":["$84.02\\%$","$85.1\\%$","$86.37\\%$","$82.28\\%$"],"optionsTa":["$84.02\\%$","$85.1\\%$","$86.37\\%$","$82.28\\%$"],"answer":1},{"type":"mcq","en":"Consider the following statements:<br>I. Karur recorded the highest voter turnout with 92.62%.<br>II. Kanyakumari recorded the lowest voter turnout with 75.61%.","ta":"பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க:<br>I. கரூர் $92.62\\%$ உடன் அதிகபட்ச வாக்குப்பதிவைப் பதிவு செய்துள்ளது.<br>II. கன்னியாகுமரி $75.61\\%$ உடன் குறைந்தபட்ச வாக்குப்பதிவைப் பதிவு செய்துள்ளது.","optionsEn":["1 correct","2 correct","Both correct","Both incorrect"],"optionsTa":["1 சரி","2 சரி","இரண்டும் சரி","இரண்டும் தவறு"],"answer":2},{"type":"mcq","en":"Choose the correct statements:<br>I. The indelible ink used in elections contains silver nitrate.<br>II. Silver nitrate reacts with salts on the skin to form silver chloride.<br>III. The ink mark fades naturally as old skin cells are replaced by new ones.","ta":"சரியான கூற்றுகளைத் தேர்ந்தெடுக்கவும்:<br>I. தேர்தல்களில் பயன்படுத்தப்படும் அழியாத மையில் சில்வர் நைட்ரேட் உள்ளது.<br>II. சில்வர் நைட்ரேட் தோலில் உள்ள உப்புகளுடன் வினைபுரிந்து சில்வர் குளோரைடை உருவாக்குகிறது.<br>III. பழைய தோல் செல்கள் அகன்று புதிய செல்கள் உருவாகும்போது மை அடையாளம் இயற்கையாகவே மங்கிவிடும்.","optionsEn":["1, 2 alone correct","1, 3 correct","2, 3 correct","All are correct"],"optionsTa":["$1, 2 மட்டும் சரி","$1, 3 சரி","$2, 3 சரி","அனைத்தும் சரி"],"answer":3},{"type":"mcq","en":"The Model Code of Conduct in India was first implemented in 1960 during the Legislative Assembly elections of which state?","ta":"இந்தியாவில் தேர்தல் நடத்தை விதிகள் (Model Code of Conduct) முதன்முதலில் 1960-இல் எந்த மாநில சட்டமன்றத் தேர்தலின் போது அமல்படுத்தப்பட்டது?","optionsEn":["Tamil Nadu","Kerala","Karnataka","Andhra"],"optionsTa":["தமிழ்நாடு","கேரளா","கர்நாடகா","ஆந்திரா"],"answer":1},{"type":"mcq","en":"Which of the following statements is/are correct?<br>I. The National Green Tribunal was established on October 18, 2010.<br>II. The National Human Rights Commission was launched on October 12, 1993.","ta":"பின்வரும் கூற்றுகளில் எது/எவை சரியானவை?<br>I. தேசியப் பசுமைத் தீர்ப்பாயம் அக்டோபர் $18, 2010 அன்று நிறுவப்பட்டது.<br>II. தேசிய மனித உரிமைகள் ஆணையம் அக்டோபர் $12, 1993 அன்று தொடங்கப்பட்டது.","optionsEn":["1 correct","2 correct","1 & 2 correct","1 & 2 incorrect"],"optionsTa":["1 சரி","2 சரி","1 மற்றும் 2 சரி","1 மற்றும் 2 தவறு"],"answer":2},{"type":"mcq","en":"Consider the following statements regarding the motion for the removal of the Chief Election Commissioner:<br>I. To introduce the motion in the Lok Sabha, the signatures of at least 100 members are required.<br>II. To introduce the motion in the Rajya Sabha, the signatures of at least 50 members are required.","ta":"தலைமைத் தேர்தல் ஆணையரைப் பதவி நீக்கம் செய்வதற்கான தீர்மானம் தொடர்பான பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க:<br>I. மக்களவையில் தீர்மானத்தை அறிமுகப்படுத்த குறைந்தபட்சம் 100 உறுப்பினர்களின் கையொப்பங்கள் தேவை.<br>II. மாநிலங்களவையில் தீர்மானத்தை அறிமுகப்படுத்த குறைந்தபட்சம் 50 உறுப்பினர்களின் கையொப்பங்கள் தேவை.","optionsEn":["1 correct","2 correct","1 & 2 correct","1 & 2 incorrect"],"optionsTa":["1 சரி","2 சரி","1 மற்றும் 2 சரி","1 மற்றும் 2 தவறு"],"answer":2},{"type":"mcq","en":"Which national toll-free helpline number has been launched by the Office of the Registrar General and Census Commissioner for Census 2027 to assist the public and field staff?","ta":"பொதுமக்கள் மற்றும் களப் பணியாளர்களுக்கு உதவுவதற்காக 2027 மக்கள் தொகைக் கணக்கெடுப்பிற்காக இந்தியத் தலைமைப் பதிவாளர் மற்றும் மக்கள் தொகைக் கணக்கெடுப்பு ஆணையர் அலுவலகத்தால் தொடங்கப்பட்ட தேசிய கட்டணமில்லா உதவி எண் எது?","optionsEn":["1075","1855","1950","1939"],"optionsTa":["1075","1855","1950","1939"],"answer":1},{"type":"mcq","en":"Which section of the Right to Education (RTE) Act mandates $25\\%$ reservation of seats in private schools for students from economically weaker sections and socially disadvantaged groups?","ta":"கல்வி உரிமைச் சட்டத்தின் (RTE Act) எந்தப் பிரிவு, பொருளாதாரத்தில் நலிவடைந்த பிரிவினர் மற்றும் சமூகத்தில் பின்தங்கிய பிரிவைச் சேர்ந்த மாணவர்களுக்குத் தனியார் பள்ளிகளில் $25\\%$ இடஒதுக்கீடு வழங்குவதைக் கட்டாயமாக்குகிறது?","optionsEn":["Section 11(1)(c)","Section 12(1)(c)","Section 13(1)(c)","Section 14(1)(c)"],"optionsTa":["பிரிவு 11(1)(c)","பிரிவு 12(1)(c)","பிரிவு 13(1)(c)","பிரிவு 14(1)(c)"],"answer":1},{"type":"mcq","en":"The PM E-DRIVE scheme comes under which ministry?","ta":"PM E-DRIVE திட்டம் எந்த அமைச்சகத்தின் கீழ் வருகிறது?","optionsEn":["Ministry of New and Renewable Energy","Ministry of Power","Ministry of Heavy Industries","Ministry of Road Transport and Highways"],"optionsTa":["புதிய மற்றும் புதுப்பிக்கத்தக்க எரிசக்தி அமைச்சகம்","மின்சார அமைச்சகம்","கனரகத் தொழில்கள் அமைச்சகம்","சாலைப் போக்குவரத்து மற்றும் நெடுஞ்சாலைகள் அமைச்சகம்"],"answer":2},{"type":"mcq","en":"The Periodic Labour Force Survey (PLFS) Annual Report 2025 was released by which of the following organizations?","ta":"காலமுறைத் தொழிலாளர் படை கணக்கெடுப்பு (PLFS) ஆண்டு அறிக்கை 2025 பின்வரும் எந்த அமைப்பால் வெளியிடப்பட்டது?","optionsEn":["Reserve Bank of India (RBI)","NITI Aayog","National Statistics Office (NSO)","Ministry of Labour and Employment"],"optionsTa":["இந்திய ரிசர்வ் வங்கி (RBI)","நிதி ஆயோக் (NITI Aayog)","தேசிய புள்ளியியல் அலுவலகம் (NSO)","தொழிலாளர் மற்றும் வேலைவாய்ப்பு அமைச்சகம்"],"answer":2},{"type":"mcq","en":"Choose the correct statements:<br>I. India has a total of 13 major ports.<br>II. Tamil Nadu has the highest number of major ports in India.<br>III. Chennai Port is also the largest container port on the eastern coast.","ta":"சரியான கூற்றுகளைத் தேர்ந்தெடுக்கவும்:<br>I. இந்தியாவில் மொத்தம் 13 பெரிய துறைமுகங்கள் உள்ளன.<br>II. இந்தியாவிலேயே அதிக எண்ணிக்கையிலான பெரிய துறைமுகங்களைத் தமிழ்நாடு கொண்டுள்ளது.<br>III. சென்னை துறைமுகம் கிழக்குக் கடற்கரையின் மிகப்பெரிய சரக்குப் பெட்டகத் துறைமுகமாகவும் உள்ளது.","optionsEn":["1, 2 alone correct","1, 3 correct","2, 3 correct","All are correct"],"optionsTa":["$1, 2 மட்டும் சரி","$1, 3 சரி","$2, 3 சரி","அனைத்தும் சரி"],"answer":3},{"type":"mcq","en":"Which among the following initiatives of Tamil Nadu was mentioned in the Earthshot Prize report?","ta":"எர்த்ஷாட் பரிசு (Earthshot Prize) அறிக்கையில் தமிழ்நாட்டின் பின்வரும் எந்த முன்முயற்சி குறிப்பிடப்பட்டுள்ளது?","optionsEn":["Tamil Nadu Green Climate Company","Tamil Nadu Climate Change Mission","Tamil Nadu Wetlands Mission","Green Tamil Nadu Mission"],"optionsTa":["தமிழ்நாடு பசுமை காலநிலை நிறுவனம்","தமிழ்நாடு காலநிலை மாற்ற இயக்கம்","தமிழ்நாடு சதுப்புநிலங்கள் இயக்கம்","பசுமைத் தமிழ்நாடு இயக்கம்"],"answer":0},{"type":"mcq","en":"Consider the following statements:<br>I. The CARES initiative of the Tamil Nadu Green Climate Company is mentioned in the Earthshot Prize report.<br>II. The CARES initiative is described as India's first government-backed climate company integrating wetlands, forests, coastal ecosystems and district-level missions to build resilience and restore biodiversity.","ta":"பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க:<br>I. தமிழ்நாடு பசுமை காலநிலை நிறுவனத்தின் CARES முன்முயற்சி எர்த்ஷாட் பரிசு அறிக்கையில் குறிப்பிடப்பட்டுள்ளது.<br>II. CARES முன்முயற்சி என்பது சதுப்புநிலங்கள், காடுகள், கடலோரச் சுற்றுச்சூழல் அமைப்புகள் மற்றும் மாவட்ட அளவிலான இயக்கங்களை ஒருங்கிணைத்து பல்லுயிர் பெருக்கத்தை மீட்டெடுக்கும் இந்தியாவின் முதல் அரசு ஆதரவு காலநிலை நிறுவனமாக விவரிக்கப்படுகிறது.","optionsEn":["1 correct","2 correct","Both correct","Both incorrect"],"optionsTa":["1 சரி","2 சரி","இரண்டும் சரி","இரண்டும் தவறு"],"answer":2},{"type":"mcq","en":"Expand: AERB","ta":"விரிவாக்கம் செய்க: AERB","optionsEn":["Atomic Electricity Resource Board","Advanced Energy Regulation Body","Atomic Energy Regulatory Board","Atomic Energy Research Bureau"],"optionsTa":["Atomic Electricity Resource Board","Advanced Energy Regulation Body","Atomic Energy Regulatory Board","Atomic Energy Research Bureau"],"answer":2},{"type":"mcq","en":"Consider the following statements:<br>I. The HDI value of Tamil Nadu (2023) is 0.787.<br>II. The HDI value of India (2023) is 0.732.<br>III. Tamil Nadu ranks 10th out of 29 states.","ta":"பின்வரும் கூற்றுகளைக் கருத்தில் கொள்க:<br>I. தமிழ்நாட்டின் மனித மேம்பாட்டுக் குறியீடு (HDI) மதிப்பு (2023) 0.787 ஆகும்.<br>II. இந்தியாவின் மனித மேம்பாட்டுக் குறியீடு (HDI) மதிப்பு (2023) 0.732 ஆகும்.<br>III. 29 மாநிலங்களில் தமிழ்நாடு 10-வது இடத்தில் உள்ளது.","optionsEn":["1, 2 alone correct","1, 3 correct","2, 3 correct","All are correct"],"optionsTa":["$1, 2 மட்டும் சரி","$1, 3 சரி","$2, 3 சரி","அனைத்தும் சரி"],"answer":3},{"type":"mcq","en":"Tamil Nadu's per capita NSDP at current prices $(2024-25)$ is:","ta":"நடப்பு விலைகளில் $(2024-25)$ தமிழ்நாட்டின் தனிநபர் நிகர மாநில உள்நாட்டு உற்பத்தி (NSDP):","optionsEn":["361,163","361,619","316,163","316,619"],"optionsTa":["361,163","361,619","316,163","316,619"],"answer":1},{"type":"mcq","en":"Which Ministry is primarily responsible for the administration and monitoring of SEZs in India?","ta":"இந்தியாவில் சிறப்புப் பொருளாதார மண்டலங்களை (SEZs) நிர்வகிப்பதற்கும் கண்காணிப்பதற்கும் முதன்மையாகப் பொறுப்பான அமைச்சகம் எது?","optionsEn":["Ministry of Finance","Ministry of Industry","Ministry of Commerce and Industry","Ministry of Corporate Affairs"],"optionsTa":["நிதி அமைச்சகம்","தொழில் அமைச்சகம்","வர்த்தகம் மற்றும் தொழில் அமைச்சகம்","பெருநிறுவன விவகாரங்கள் அமைச்சகம்"],"answer":2},{"type":"mcq","en":"According to the IMF, India's rank in the list of the world's largest economies is:","ta":"சர்வதேச நாணய நிதியத்தின் (IMF) கூற்றுப்படி, உலகின் மிகப்பெரிய பொருளாதாரங்களின் பட்டியலில் இந்தியாவின் இடம்:","optionsEn":["Third","Fourth","Fifth","Sixth"],"optionsTa":["மூன்றாவது","நான்காவது","ஐந்தாவது","ஆறாவது"],"answer":3},{"type":"mcq","en":"Which primary act does the Indian government propose to amend to increase the Foreign Direct Investment (FDI) limit in the pension sector from $49\\%$ to $100\\%$?","ta":"ஓய்வூதியத் துறையில் அந்நிய நேரடி முதலீட்டு (FDI) வரம்பை $49\\%$-இலிருந்து $100\\%$-ஆக உயர்த்த எந்த முதன்மைச் சட்டத்தில் திருத்தம் செய்ய இந்திய அரசு முன்மொழிந்துள்ளது?","optionsEn":["Insurance Act, 1938","Pension Fund Regulatory and Development Authority (PFRDA) Act, 2013","Companies Act, 2013","Reserve Bank of India Act, 1934"],"optionsTa":["காப்பீட்டுச் சட்டம், 1938","ஓய்வூதிய நிதி ஒழுங்குமுறை மற்றும் மேம்பாட்டு ஆணைய (PFRDA) சட்டம், 2013","நிறுவனங்கள் சட்டம், 2013","இந்திய ரிசர்வ் வங்கிச் சட்டம், 1934"],"answer":1},{"type":"mcq","en":"The GOBAR-DHAN scheme was launched in which year?","ta":"கோபர்-தன் (GOBAR-DHAN) திட்டம் எந்த ஆண்டு தொடங்கப்பட்டது?","optionsEn":["2016","2017","2018","2019"],"optionsTa":["2016","2017","2018","2019"],"answer":2},{"type":"mcq","en":"The Amul cooperative, originally known as the Kaira District Co-operative Milk Producers' Union Limited, was established in:","ta":"முதலில் கைரா மாவட்ட கூட்டுறவு பால் உற்பத்தியாளர்கள் ஒன்றியம் லிமிடெட் என அழைக்கப்பட்ட அமுல் கூட்டுறவு நிறுவனம் எப்போது நிறுவப்பட்டது?","optionsEn":["1946","1947","1948","1949"],"optionsTa":["1946","1947","1948","1949"],"answer":0}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/\s+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br><br>';
+        out += "<table style='width:100%; border-collapse:collapse;'>";
+        out += "<tr><td style='width:68%; padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td style='width:32%; padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) out += "<tr><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + rows[ri][0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + rows[ri][1] + "</td></tr>";
+        out += '</table>';
+        return out;
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(txt);
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(txt);
+            if (_tbl) { displayTxt = _tbl; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(txt) || txt) : txt;
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${displayTxtR}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
