@@ -44,8 +44,9 @@
         .language-toggle { background: var(--accent-dark); color: white; border: none; }
         .question-container { padding: 0; }
         .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
         .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
-        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: normal; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
         mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
         .question-text::-webkit-scrollbar { display: none; }
         .question-text { -ms-overflow-style: none; scrollbar-width: none; }
@@ -77,7 +78,7 @@
         .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
         .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
         .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
-        .review-card .question-text { overflow-x: hidden !important; white-space: normal !important; word-wrap: break-word !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
         .review-card strong { color: var(--text-primary); font-size: 16px; }
         .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
         .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
@@ -216,458 +217,7 @@
         totalMarks: "0",
         negativeMark: 0,
     };
-let QUESTIONS = [
-  {
-    "type": "mcq",
-    "en": "According to Kretschner's classification of personality 'Energetic, optimistic and adjustable' is",
-    "ta": "கிரெட்ச்மரின் (Kretschmer) ஆளுமை வகைப்பாட்டின்படி, 'சுறுசுறுப்பான, நம்பிக்கையான மற்றும் சூழ்நிலைக்கு ஏற்ப மாறிக்கொள்ளும்' தன்மை கொண்டது எது?",
-    "optionsEn": [
-      "Pyknic",
-      "Athletic",
-      "Leptosomatic",
-      "Phlegmatic"
-    ],
-    "optionsTa": [
-      "பிக்னிக் (Pyknic)",
-      "அத்லெடிக் (Athletic)",
-      "லெப்டோசோமாடிக் (Leptosomatic)",
-      "ஃபிளக்மேடிக் (Phlegmatic)"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "en": "In Galen's classification, the 'Irritable' and 'Easily Provoked' type of personality was classified under which one of the following temperament?",
-    "ta": "கேலனின் (Galen) வகைப்பாட்டில், 'எளிதில் எரிச்சலடையும்' மற்றும் 'எளிதில் தூண்டப்படும்' ஆளுமை வகை பின்வரும் எந்த மனோபாவத்தின் கீழ் வகைப்படுத்தப்பட்டது?",
-    "optionsEn": [
-      "Choleric",
-      "Phlegmatic",
-      "Melancholic",
-      "Sanguine"
-    ],
-    "optionsTa": [
-      "கோலரிக் (Choleric)",
-      "ஃபிளக்மேடிக் (Phlegmatic)",
-      "மெலன்கோலிக் (Melancholic)",
-      "சான்குயின் (Sanguine)"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "Which of the following is not the method of techniques used for the assessment of Personality?",
-    "ta": "பின்வருவனவற்றுள் எது ஆளுமையை மதிப்பிடுவதற்குப் பயன்படுத்தப்படும் நுட்பங்களின் முறையில்லை?",
-    "optionsEn": [
-      "Biographies",
-      "Case history method",
-      "Rating scales",
-      "Meta cognition"
-    ],
-    "optionsTa": [
-      "வாழ்க்கை வரலாறுகள் (Biographies)",
-      "வழக்கு வரலாறு முறை (Case history method)",
-      "மதிப்பீட்டு அளவுகோல்கள் (Rating scales)",
-      "மீச்செயலறிவு / அறிவாற்றல் பற்றிய அறிவு (Meta cognition)"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "en": "The basis of a personality trait is determined by _____________.",
-    "ta": "ஒரு ஆளுமைப் பண்பின் அடிப்படை _____________ மூலம் தீர்மானிக்கப்படுகிறது.",
-    "optionsEn": [
-      "Environment",
-      "Heredity",
-      "Society",
-      "Peer group"
-    ],
-    "optionsTa": [
-      "சுற்றுச்சூழல்",
-      "மரபுநிலை (Heredity)",
-      "சமூகம்",
-      "சமவயதுக் குழு"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "en": "_____________ includes all the conative, cognitive and affective activities.",
-    "ta": "_____________ என்பது அனைத்து செயல்சார் (conative), அறிவாற்றல் (cognitive) மற்றும் உணர்ச்சிசார் (affective) செயல்களையும் உள்ளடக்கியது.",
-    "optionsEn": [
-      "Personality",
-      "Behaviour",
-      "Intelligence",
-      "Memory"
-    ],
-    "optionsTa": [
-      "ஆளுமை (Personality)",
-      "நடத்தை (Behaviour)",
-      "நுண்ணறிவு (Intelligence)",
-      "நினைவாற்றல் (Memory)"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "en": "_____________ classified personality into two classes such as Introversion and Extroversion.",
-    "ta": "_____________ ஆளுமையை அகமுகம் (Introversion) மற்றும் புறமுகம் (Extroversion) என இரு பிரிவுகளாக வகைப்படுத்தினார்.",
-    "optionsEn": [
-      "Munn",
-      "Freud",
-      "Jung",
-      "Allport"
-    ],
-    "optionsTa": [
-      "மன் (Munn)",
-      "ஃபிராய்ட் (Freud)",
-      "யுங் (Jung)",
-      "ஆல்பர்ட் (Allport)"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "en": "Ectomorphic type of people comes under _____________ temperament.",
-    "ta": "எக்டோமார்பிக் (Ectomorphic) வகை மக்கள் _____________ மனோபாவத்தின் கீழ் வருகின்றனர்.",
-    "optionsEn": [
-      "Viscerotonic",
-      "Somatotonic",
-      "Cerebrotonic",
-      "Cryptotonic"
-    ],
-    "optionsTa": [
-      "விசிரோடோனிக் (Viscerotonic)",
-      "சோமடோடோனிக் (Somatotonic)",
-      "செரிப்ரோடோனிக் (Cerebrotonic)",
-      "கிரிப்டோடோனிக் (Cryptotonic)"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "en": "According to Hippocrates, the human body consists of _____________ types of fluids (humours).",
-    "ta": "ஹிப்போகிரட்டீஸின் கூற்றுப்படி, மனித உடலில் _____________ வகையான திரவங்கள் (humours) உள்ளன.",
-    "optionsEn": [
-      "4",
-      "5",
-      "9",
-      "11"
-    ],
-    "optionsTa": [
-      "$4$",
-      "$5$",
-      "$9$",
-      "$11$"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "'Choleric' personalities are:",
-    "ta": "'கோலரிக்' (Choleric) ஆளுமைக் கொண்டவர்கள்:",
-    "optionsEn": [
-      "Emotionally weak but bodily strong",
-      "Bodily strong and Emotionally stable",
-      "Emotionally as well as bodily weak",
-      "Emotionally strong but bodily weak"
-    ],
-    "optionsTa": [
-      "உணர்ச்சி ரீதியாகப் பலவீனமானவர்கள் ஆனால் உடல் ரீதியாக வலிமையானவர்கள்",
-      "உடல் ரீதியாக வலிமையானவர்கள் மற்றும் உணர்ச்சி ரீதியாக நிலையானவர்கள்",
-      "உணர்ச்சி மற்றும் உடல் ரீதியாகப் பலவீனமானவர்கள்",
-      "உணர்ச்சி ரீதியாக வலிமையானவர்கள் ஆனால் உடல் ரீதியாகப் பலவீனமானவர்கள்"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "Who classified the theory of personality on the basis of the three types of bodies (Pyknic, Athletic and Leptosomatic)?",
-    "ta": "மூன்று வகையான உடலமைப்புகளின் (Pyknic, Athletic மற்றும் Leptosomatic) அடிப்படையில் ஆளுமைக் கோட்பாட்டை வகைப்படுத்தியவர் யார்?",
-    "optionsEn": [
-      "Kretschmer",
-      "Hippocrates",
-      "Sheldon",
-      "Adler"
-    ],
-    "optionsTa": [
-      "கிரெட்ச்மர் (Kretschmer)",
-      "ஹிப்போகிரட்டீஸ் (Hippocrates)",
-      "ஷெல்டன் (Sheldon)",
-      "அட்லர் (Adler)"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "Behaviour is the function of both personality and external factors is a _____________ perspective.",
-    "ta": "நடத்தை என்பது ஆளுமை மற்றும் வெளிப்புறக் காரணிகள் ஆகிய இரண்டின் சார்பாகும் என்பது ஒரு _____________ கண்ணோட்டமாகும்.",
-    "optionsEn": [
-      "Structural",
-      "Functional",
-      "Behavioral",
-      "Interactionist"
-    ],
-    "optionsTa": [
-      "கட்டமைப்பு (Structural)",
-      "செயல்பாட்டு (Functional)",
-      "நடத்தை (Behavioral)",
-      "ஊடாட்டவாத / இடைவினை (Interactionist)"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "en": "The first personality theorist was _____________.",
-    "ta": "முதல் ஆளுமைக் கோட்பாட்டாளர் _____________ ஆவார்.",
-    "optionsEn": [
-      "G.W. Allport",
-      "Jung",
-      "Sheldon",
-      "Spranger"
-    ],
-    "optionsTa": [
-      "ஜி.டபிள்யூ. ஆல்பர்ட் (G.W. Allport)",
-      "யுங் (Jung)",
-      "ஷெல்டன் (Sheldon)",
-      "ஸ்ப்ராங்கர் (Spranger)"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "People who are short and thin with self-centered, emotional, dreamy, intellectual, peaceful and solitude-loving temperament come under:",
-    "ta": "குள்ளமாகவும் ஒல்லியாகவும் இருந்து, தன்மையம் சார்ந்த, உணர்ச்சிவசப்படும், கனவு காணும், அறிவார்ந்த, அமைதியான மற்றும் தனிமையை விரும்பும் மனோபாவம் கொண்டவர்கள் எதன் கீழ் வருவர்?",
-    "optionsEn": [
-      "Pyknic",
-      "Athletic",
-      "Asthenic",
-      "Psychic"
-    ],
-    "optionsTa": [
-      "பிக்னிக் (Pyknic)",
-      "அத்லெடிக் (Athletic)",
-      "அஸ்தெனிக் (Asthenic)",
-      "சைக்கிக் (Psychic)"
-    ],
-    "answer": "2"
-  },
-  {
-    "type": "mcq",
-    "en": "Gordon Allport and R.B. Cattell are the main propagators of _____________ approach.",
-    "ta": "கார்டன் ஆல்பர்ட் மற்றும் ஆர்.பி. கேட்டல் ஆகியோர் _____________ அணுகுமுறையின் முக்கியப் பரப்புபவர்கள் ஆவர்.",
-    "optionsEn": [
-      "Trait",
-      "Type",
-      "Analytic",
-      "Psychoanalytic"
-    ],
-    "optionsTa": [
-      "பண்பு (Trait)",
-      "வகை (Type)",
-      "பகுப்பாய்வு (Analytic)",
-      "உளப்பகுப்பாய்வு (Psychoanalytic)"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "Which among the following is necessary for the accuracy of any process of measurement in personality?<br>(a) The nature of the personality to be measured.<br>(b) The instruments to be used.<br>(c) The person who will undergo the measurement.<br>(d) The person who will do the measurement.",
-    "ta": "ஆளுமையை அளவிடும் எந்தவொரு செயல்முறையின் துல்லியத்திற்கும் பின்வருவனவற்றுள் எது அவசியம்?<br>(a) அளவிடப்பட வேண்டிய ஆளுமையின் இயல்பு.<br>(b) பயன்படுத்தப்பட வேண்டிய கருவிகள்.<br>(c) அளவீட்டிற்கு உட்படுத்தப்படும் நபர்.<br>(d) அளவீட்டைச் செய்யும் நபர்.",
-    "optionsEn": [
-      "(a), (b) and (c) only",
-      "(a), (b) and (d) only",
-      "(b), (c) and (d) only",
-      "(a), (c) and (d) only"
-    ],
-    "optionsTa": [
-      "(a), (b) மற்றும் (c) மட்டும்",
-      "(a), (b) மற்றும் (d) மட்டும்",
-      "(b), (c) மற்றும் (d) மட்டும்",
-      "(a), (c) மற்றும் (d) மட்டும்"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "en": "Arrange the \"supertraits\" with their narrow traits for the \"Big Five\" factors of personality-OCEAN.<br>(a) Sociable or retiring<br>(b) Careful or careless<br>(c) Trusting or suspicious<br>(d) Secure or insecure<br>(e) Interested in variety or routine",
-    "ta": "ஆளுமையின் 'பெருங்கைந்து' (Big Five - OCEAN) காரணிகளுக்கான 'பெரும் பண்புகளை' (supertraits) அவற்றின் குறுகிய பண்புகளுடன் வரிசைப்படுத்துக.<br>(a) சமூகத்துடன் பழகும் அல்லது ஒதுங்கியிருக்கும் தன்மை<br>(b) கவனமுள்ள அல்லது கவனமற்ற தன்மை<br>(c) நம்பும் அல்லது சந்தேகப்படும் தன்மை<br>(d) பாதுகாப்பான அல்லது பாதுகாப்பற்ற தன்மை<br>(e) பலவகைமை அல்லது வழக்கமானவற்றில் ஆர்வம்",
-    "optionsEn": [
-      "(e), (d), (c), (b), (a)",
-      "(e), (b), (a), (c), (d)",
-      "(c), (a), (e), (d), (b)",
-      "(b), (d), (a), (c), (e)"
-    ],
-    "optionsTa": [
-      "(e), (d), (c), (b), (a)",
-      "(e), (b), (a), (c), (d)",
-      "(c), (a), (e), (d), (b)",
-      "(b), (d), (a), (c), (e)"
-    ],
-    "answer": "1"
-  },
-  {
-    "type": "mcq",
-    "en": "Which among the following are misconceptions about personality?<br>(a) Physical make-up of the individual.<br>(b) Manner of their walking and talking.<br>(c) More or less stable and enduring character.<br>(d) Manner of their dressing.",
-    "ta": "பின்வருவனவற்றுள் எவை ஆளுமை பற்றிய தவறான கருத்துகள் (misconceptions)?<br>(a) தனிநபரின் உடல் அமைப்பு.<br>(b) அவர்கள் நடக்கும் மற்றும் பேசும் விதம்.<br>(c) ஏறக்குறைய நிலையான மற்றும் நீடித்த குணம்.<br>(d) அவர்கள் உடை அணியும் விதம்.",
-    "optionsEn": [
-      "(b), (c) and (d) only",
-      "(a), (c) and (d) only",
-      "(a), (b) and (c) only",
-      "(a), (b) and (d) only"
-    ],
-    "optionsTa": [
-      "(b), (c) மற்றும் (d) மட்டும்",
-      "(a), (c) மற்றும் (d) மட்டும்",
-      "(a), (b) மற்றும் (c) மட்டும்",
-      "(a), (b) மற்றும் (d) மட்டும்"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "match",
-    "en": "Match List-I with List-II :<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>List-I</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>List-II</b></td></tr><tr><td style='padding:6px 0;'>(a) Blood</td><td></td><td style='padding:6px 0;'>(i) Phlegmatic</td></tr><tr><td style='padding:6px 0;'>(b) Yellow bile</td><td></td><td style='padding:6px 0;'>(ii) Melancholic</td></tr><tr><td style='padding:6px 0;'>(c) Phlegm</td><td></td><td style='padding:6px 0;'>(iii) Sanguine</td></tr><tr><td style='padding:6px 0;'>(d) Black bile</td><td></td><td style='padding:6px 0;'>(iv) Choleric</td></tr></table>",
-    "ta": "பட்டியல்-I ஐ பட்டியல்-II உடன் பொருத்துக :<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>பட்டியல்-I</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>பட்டியல்-II</b></td></tr><tr><td style='padding:6px 0;'>(a) இரத்தம் (Blood)</td><td></td><td style='padding:6px 0;'>(i) ஃபிளக்மேடிக் (Phlegmatic)</td></tr><tr><td style='padding:6px 0;'>(b) மஞ்சள் பித்தம் (Yellow bile)</td><td></td><td style='padding:6px 0;'>(ii) மெலன்கோலிக் (Melancholic)</td></tr><tr><td style='padding:6px 0;'>(c) கோழை (Phlegm)</td><td></td><td style='padding:6px 0;'>(iii) சான்குயின் (Sanguine)</td></tr><tr><td style='padding:6px 0;'>(d) கருப்பு பித்தம் (Black bile)</td><td></td><td style='padding:6px 0;'>(iv) கோலரிக் (Choleric)</td></tr></table>",
-    "optionsEn": [
-      "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
-      "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)",
-      "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
-      "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"
-    ],
-    "optionsTa": [
-      "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
-      "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)",
-      "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
-      "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "assertion",
-    "en": "Assertion (A) : A major part of coming to understand ourselves is developing a sense of what our personality characteristics are.<br><br>Reason (R) : Personality includes the behaviour patterns, a person shows across situations or the psychological characteristics of the person that lead to those behaviour patterns.",
-    "ta": "Assertion (A) : நம் ஆளுமைப் பண்புகள் யாவை என்பதை உணர்வது, நம்மை நாமே புரிந்துகொள்வதன் ஒரு முக்கியப் பகுதியாகும்.<br><br>Reason (R) : ஆளுமை என்பது ஒரு நபர் பல்வேறு சூழ்நிலைகளில் வெளிப்படுத்தும் நடத்தை முறைகள் அல்லது அந்த நடத்தை முறைகளுக்கு வழிவகுக்கும் உளவியல் பண்புகளை உள்ளடக்கியது.",
-    "optionsEn": [
-      "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
-      "Both (A) and (R) are correct but (R) is not the correct explanation of (A)",
-      "(A) is correct but (R) is not correct",
-      "(A) is not correct but (R) is correct"
-    ],
-    "optionsTa": [
-      "(A) மற்றும் (R) இரண்டும் சரியானவை மற்றும் (R) என்பது (A)-இன் சரியான விளக்கமாகும்",
-      "(A) மற்றும் (R) இரண்டும் சரியானவை ஆனால் (R) என்பது (A)-இன் சரியான விளக்கம் அல்ல",
-      "(A) சரி ஆனால் (R) தவறு",
-      "(A) தவறு ஆனால் (R) சரி"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "The concept of _____________ was introduced by Alfred Adler.",
-    "ta": "_____________ என்ற கருத்து ஆல்பிரட் அட்லரால் (Alfred Adler) அறிமுகப்படுத்தப்பட்டது.",
-    "optionsEn": [
-      "Oedipus complex",
-      "Inferiority complex",
-      "Mental health",
-      "Boorish and coarse"
-    ],
-    "optionsTa": [
-      "ஈடிபஸ் சிக்கல் (Oedipus complex)",
-      "தாழ்வு மனப்பான்மை / சிக்கல் (Inferiority complex)",
-      "மனநலம் (Mental health)",
-      "முரட்டுத்தனமான மற்றும் கரடுமுரடான (Boorish and coarse)"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "Name the great psychologist who stated that sexuality is a natural, essential biological function rather than something shameful or dirty:",
-    "ta": "பாலியல் என்பது வெட்கப்படத்தக்க அல்லது அழுக்கான ஒன்றல்ல, மாறாக இயற்கையான, இன்றியமையாத உயிரியல் செயல்பாடு என்று கூறிய மாபெரும் உளவியலாளரின் பெயரைக் குறிப்பிடுக:",
-    "optionsEn": [
-      "E.L. Thorndike",
-      "Kurt Lewin",
-      "Jean Piaget",
-      "Sigmund Freud"
-    ],
-    "optionsTa": [
-      "இ.எல். தார்ண்டைக் (E.L. Thorndike)",
-      "கர்ட் லெவின் (Kurt Lewin)",
-      "ஜீன் பியாஜே (Jean Piaget)",
-      "சிக்மண்ட் ஃபிராய்ட் (Sigmund Freud)"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "en": "Who said personality is the combination of Id, Ego and Super ego of the mind?",
-    "ta": "ஆளுமை என்பது மனதின் இட் (Id), ஈகோ (Ego) மற்றும் சூப்பர் ஈகோ (Super ego) ஆகியவற்றின் கலவையாகும் என்று கூறியவர் யார்?",
-    "optionsEn": [
-      "Eysenck",
-      "Adler",
-      "Murray",
-      "Freud"
-    ],
-    "optionsTa": [
-      "ஐசெங்க் (Eysenck)",
-      "அட்லர் (Adler)",
-      "முர்ரே (Murray)",
-      "ஃபிராய்ட் (Freud)"
-    ],
-    "answer": "3"
-  },
-  {
-    "type": "mcq",
-    "en": "Id means:",
-    "ta": "இட் (Id) என்பது:",
-    "optionsEn": [
-      "Unconscious mind",
-      "Conscious mind",
-      "Semi Conscious mind",
-      "Semi Unconscious mind"
-    ],
-    "optionsTa": [
-      "நனவிலி மனம் (Unconscious mind)",
-      "நனவு மனம் (Conscious mind)",
-      "அரை நனவு மனம் (Semi Conscious mind)",
-      "அரை நனவிலி மனம் (Semi Unconscious mind)"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "According to Freud, the psychic energy that empowers all mental activity is called as the:",
-    "ta": "ஃபிராய்டின் கூற்றுப்படி, அனைத்து மனச் செயல்பாடுகளுக்கும் ஆற்றல் அளிக்கும் உள ஆற்றல் (psychic energy) எவ்வாறு அழைக்கப்படுகிறது?",
-    "optionsEn": [
-      "Libido",
-      "Fixation",
-      "Sublimation",
-      "Projection"
-    ],
-    "optionsTa": [
-      "லிபிடோ (Libido)",
-      "நிலைநிறுத்தம் / நிலைத்தன்மை (Fixation)",
-      "பதப்படுத்தல் (Sublimation)",
-      "புறத்தள்ளுதல் (Projection)"
-    ],
-    "answer": "0"
-  },
-  {
-    "type": "mcq",
-    "en": "Psychoanalytic theory of thinking was proposed by:",
-    "ta": "சிந்தனையின் உளப்பகுப்பாய்வுக் கோட்பாட்டை (Psychoanalytic theory of thinking) முன்மொழிந்தவர்:",
-    "optionsEn": [
-      "Bruner",
-      "Sullivan",
-      "Freud",
-      "Piaget"
-    ],
-    "optionsTa": [
-      "புரூனர் (Bruner)",
-      "சல்லிவன் (Sullivan)",
-      "ஃபிராய்ட் (Freud)",
-      "பியாஜே (Piaget)"
-    ],
-    "answer": "2"
-  }
-];
+let QUESTIONS = [{"type":"mcq","en":"According to Kretschner's classification of personality 'Energetic, optimistic and adjustable' is","ta":"கிரெட்ச்மரின் (Kretschmer) ஆளுமை வகைப்பாட்டின்படி, 'சுறுசுறுப்பான, நம்பிக்கையான மற்றும் சூழ்நிலைக்கு ஏற்ப மாறிக்கொள்ளும்' தன்மை கொண்டது எது?","optionsEn":["Pyknic","Athletic","Leptosomatic","Phlegmatic"],"optionsTa":["பிக்னிக் (Pyknic)","அத்லெடிக் (Athletic)","லெப்டோசோமாடிக் (Leptosomatic)","ஃபிளக்மேடிக் (Phlegmatic)"],"answer":1},{"type":"mcq","en":"In Galen's classification, the 'Irritable' and 'Easily Provoked' type of personality was classified under which one of the following temperament?","ta":"கேலனின் (Galen) வகைப்பாட்டில், 'எளிதில் எரிச்சலடையும்' மற்றும் 'எளிதில் தூண்டப்படும்' ஆளுமை வகை பின்வரும் எந்த மனோபாவத்தின் கீழ் வகைப்படுத்தப்பட்டது?","optionsEn":["Choleric","Phlegmatic","Melancholic","Sanguine"],"optionsTa":["கோலரிக் (Choleric)","ஃபிளக்மேடிக் (Phlegmatic)","மெலன்கோலிக் (Melancholic)","சான்குயின் (Sanguine)"],"answer":0},{"type":"mcq","en":"Which of the following is not the method of techniques used for the assessment of Personality?","ta":"பின்வருவனவற்றுள் எது ஆளுமையை மதிப்பிடுவதற்குப் பயன்படுத்தப்படும் நுட்பங்களின் முறையில்லை?","optionsEn":["Biographies","Case history method","Rating scales","Meta cognition"],"optionsTa":["வாழ்க்கை வரலாறுகள் (Biographies)","வழக்கு வரலாறு முறை (Case history method)","மதிப்பீட்டு அளவுகோல்கள் (Rating scales)","மீச்செயலறிவு / அறிவாற்றல் பற்றிய அறிவு (Meta cognition)"],"answer":3},{"type":"mcq","en":"The basis of a personality trait is determined by _____________.","ta":"ஒரு ஆளுமைப் பண்பின் அடிப்படை _____________ மூலம் தீர்மானிக்கப்படுகிறது.","optionsEn":["Environment","Heredity","Society","Peer group"],"optionsTa":["சுற்றுச்சூழல்","மரபுநிலை (Heredity)","சமூகம்","சமவயதுக் குழு"],"answer":1},{"type":"mcq","en":"_____________ includes all the conative, cognitive and affective activities.","ta":"_____________ என்பது அனைத்து செயல்சார் (conative), அறிவாற்றல் (cognitive) மற்றும் உணர்ச்சிசார் (affective) செயல்களையும் உள்ளடக்கியது.","optionsEn":["Personality","Behaviour","Intelligence","Memory"],"optionsTa":["ஆளுமை (Personality)","நடத்தை (Behaviour)","நுண்ணறிவு (Intelligence)","நினைவாற்றல் (Memory)"],"answer":1},{"type":"mcq","en":"_____________ classified personality into two classes such as Introversion and Extroversion.","ta":"_____________ ஆளுமையை அகமுகம் (Introversion) மற்றும் புறமுகம் (Extroversion) என இரு பிரிவுகளாக வகைப்படுத்தினார்.","optionsEn":["Munn","Freud","Jung","Allport"],"optionsTa":["மன் (Munn)","ஃபிராய்ட் (Freud)","யுங் (Jung)","ஆல்பர்ட் (Allport)"],"answer":2},{"type":"mcq","en":"Ectomorphic type of people comes under _____________ temperament.","ta":"எக்டோமார்பிக் (Ectomorphic) வகை மக்கள் _____________ மனோபாவத்தின் கீழ் வருகின்றனர்.","optionsEn":["Viscerotonic","Somatotonic","Cerebrotonic","Cryptotonic"],"optionsTa":["விசிரோடோனிக் (Viscerotonic)","சோமடோடோனிக் (Somatotonic)","செரிப்ரோடோனிக் (Cerebrotonic)","கிரிப்டோடோனிக் (Cryptotonic)"],"answer":2},{"type":"mcq","en":"According to Hippocrates, the human body consists of _____________ types of fluids (humours).","ta":"ஹிப்போகிரட்டீஸின் கூற்றுப்படி, மனித உடலில் _____________ வகையான திரவங்கள் (humours) உள்ளன.","optionsEn":["4","5","9","11"],"optionsTa":["4","5","9","11"],"answer":0},{"type":"mcq","en":"'Choleric' personalities are:","ta":"'கோலரிக்' (Choleric) ஆளுமைக் கொண்டவர்கள்:","optionsEn":["Emotionally weak but bodily strong","Bodily strong and Emotionally stable","Emotionally as well as bodily weak","Emotionally strong but bodily weak"],"optionsTa":["உணர்ச்சி ரீதியாகப் பலவீனமானவர்கள் ஆனால் உடல் ரீதியாக வலிமையானவர்கள்","உடல் ரீதியாக வலிமையானவர்கள் மற்றும் உணர்ச்சி ரீதியாக நிலையானவர்கள்","உணர்ச்சி மற்றும் உடல் ரீதியாகப் பலவீனமானவர்கள்","உணர்ச்சி ரீதியாக வலிமையானவர்கள் ஆனால் உடல் ரீதியாகப் பலவீனமானவர்கள்"],"answer":0},{"type":"mcq","en":"Who classified the theory of personality on the basis of the three types of bodies (Pyknic, Athletic and Leptosomatic)?","ta":"மூன்று வகையான உடலமைப்புகளின் (Pyknic, Athletic மற்றும் Leptosomatic) அடிப்படையில் ஆளுமைக் கோட்பாட்டை வகைப்படுத்தியவர் யார்?","optionsEn":["Kretschmer","Hippocrates","Sheldon","Adler"],"optionsTa":["கிரெட்ச்மர் (Kretschmer)","ஹிப்போகிரட்டீஸ் (Hippocrates)","ஷெல்டன் (Sheldon)","அட்லர் (Adler)"],"answer":0},{"type":"mcq","en":"Behaviour is the function of both personality and external factors is a _____________ perspective.","ta":"நடத்தை என்பது ஆளுமை மற்றும் வெளிப்புறக் காரணிகள் ஆகிய இரண்டின் சார்பாகும் என்பது ஒரு _____________ கண்ணோட்டமாகும்.","optionsEn":["Structural","Functional","Behavioral","Interactionist"],"optionsTa":["கட்டமைப்பு (Structural)","செயல்பாட்டு (Functional)","நடத்தை (Behavioral)","ஊடாட்டவாத / இடைவினை (Interactionist)"],"answer":3},{"type":"mcq","en":"The first personality theorist was _____________.","ta":"முதல் ஆளுமைக் கோட்பாட்டாளர் _____________ ஆவார்.","optionsEn":["G.W. Allport","Jung","Sheldon","Spranger"],"optionsTa":["ஜி.டபிள்யூ. ஆல்பர்ட் (G.W. Allport)","யுங் (Jung)","ஷெல்டன் (Sheldon)","ஸ்ப்ராங்கர் (Spranger)"],"answer":0},{"type":"mcq","en":"People who are short and thin with self-centered, emotional, dreamy, intellectual, peaceful and solitude-loving temperament come under:","ta":"குள்ளமாகவும் ஒல்லியாகவும் இருந்து, தன்மையம் சார்ந்த, உணர்ச்சிவசப்படும், கனவு காணும், அறிவார்ந்த, அமைதியான மற்றும் தனிமையை விரும்பும் மனோபாவம் கொண்டவர்கள் எதன் கீழ் வருவர்?","optionsEn":["Pyknic","Athletic","Asthenic","Psychic"],"optionsTa":["பிக்னிக் (Pyknic)","அத்லெடிக் (Athletic)","அஸ்தெனிக் (Asthenic)","சைக்கிக் (Psychic)"],"answer":2},{"type":"mcq","en":"Gordon Allport and R.B. Cattell are the main propagators of _____________ approach.","ta":"கார்டன் ஆல்பர்ட் மற்றும் ஆர்.பி. கேட்டல் ஆகியோர் _____________ அணுகுமுறையின் முக்கியப் பரப்புபவர்கள் ஆவர்.","optionsEn":["Trait","Type","Analytic","Psychoanalytic"],"optionsTa":["பண்பு (Trait)","வகை (Type)","பகுப்பாய்வு (Analytic)","உளப்பகுப்பாய்வு (Psychoanalytic)"],"answer":0},{"type":"mcq","en":"Which among the following is necessary for the accuracy of any process of measurement in personality?<br>(a) The nature of the personality to be measured.<br>(b) The instruments to be used.<br>(c) The person who will undergo the measurement.<br>(d) The person who will do the measurement.","ta":"ஆளுமையை அளவிடும் எந்தவொரு செயல்முறையின் துல்லியத்திற்கும் பின்வருவனவற்றுள் எது அவசியம்?<br>(a) அளவிடப்பட வேண்டிய ஆளுமையின் இயல்பு.<br>(b) பயன்படுத்தப்பட வேண்டிய கருவிகள்.<br>(c) அளவீட்டிற்கு உட்படுத்தப்படும் நபர்.<br>(d) அளவீட்டைச் செய்யும் நபர்.","optionsEn":["(a), (b) and (c) only","(a), (b) and (d) only","(b), (c) and (d) only","(a), (c) and (d) only"],"optionsTa":["(a), (b) மற்றும் (c) மட்டும்","(a), (b) மற்றும் (d) மட்டும்","(b), (c) மற்றும் (d) மட்டும்","(a), (c) மற்றும் (d) மட்டும்"],"answer":1},{"type":"mcq","en":"Arrange the \"supertraits\" with their narrow traits for the \"Big Five\" factors of personality-OCEAN.<br>(a) Sociable or retiring<br>(b) Careful or careless<br>(c) Trusting or suspicious<br>(d) Secure or insecure<br>(e) Interested in variety or routine","ta":"ஆளுமையின் 'பெருங்கைந்து' (Big Five - OCEAN) காரணிகளுக்கான 'பெரும் பண்புகளை' (supertraits) அவற்றின் குறுகிய பண்புகளுடன் வரிசைப்படுத்துக.<br>(a) சமூகத்துடன் பழகும் அல்லது ஒதுங்கியிருக்கும் தன்மை<br>(b) கவனமுள்ள அல்லது கவனமற்ற தன்மை<br>(c) நம்பும் அல்லது சந்தேகப்படும் தன்மை<br>(d) பாதுகாப்பான அல்லது பாதுகாப்பற்ற தன்மை<br>(e) பலவகைமை அல்லது வழக்கமானவற்றில் ஆர்வம்","optionsEn":["(e), (d), (c), (b), (a)","(e), (b), (a), (c), (d)","(c), (a), (e), (d), (b)","(b), (d), (a), (c), (e)"],"optionsTa":["(e), (d), (c), (b), (a)","(e), (b), (a), (c), (d)","(c), (a), (e), (d), (b)","(b), (d), (a), (c), (e)"],"answer":1},{"type":"mcq","en":"Which among the following are misconceptions about personality?<br>(a) Physical make-up of the individual.<br>(b) Manner of their walking and talking.<br>(c) More or less stable and enduring character.<br>(d) Manner of their dressing.","ta":"பின்வருவனவற்றுள் எவை ஆளுமை பற்றிய தவறான கருத்துகள் (misconceptions)?<br>(a) தனிநபரின் உடல் அமைப்பு.<br>(b) அவர்கள் நடக்கும் மற்றும் பேசும் விதம்.<br>(c) ஏறக்குறைய நிலையான மற்றும் நீடித்த குணம்.<br>(d) அவர்கள் உடை அணியும் விதம்.","optionsEn":["(b), (c) and (d) only","(a), (c) and (d) only","(a), (b) and (c) only","(a), (b) and (d) only"],"optionsTa":["(b), (c) மற்றும் (d) மட்டும்","(a), (c) மற்றும் (d) மட்டும்","(a), (b) மற்றும் (c) மட்டும்","(a), (b) மற்றும் (d) மட்டும்"],"answer":3},{"type":"match","en":"Match List-I with List-II :<br><br> List-I || List-II || <br> (a) Blood || (i) Phlegmatic || <br> (b) Yellow bile || (ii) Melancholic || <br> (c) Phlegm || (iii) Sanguine || <br> (d) Black bile || (iv) Choleric || <br> ","ta":"பட்டியல்-I ஐ பட்டியல்-II உடன் பொருத்துக :<br><br> பட்டியல்-I || பட்டியல்-II || <br> (a) இரத்தம் (Blood) || (i) ஃபிளக்மேடிக் (Phlegmatic) || <br> (b) மஞ்சள் பித்தம் (Yellow bile) || (ii) மெலன்கோலிக் (Melancholic) || <br> (c) கோழை (Phlegm) || (iii) சான்குயின் (Sanguine) || <br> (d) கருப்பு பித்தம் (Black bile) || (iv) கோலரிக் (Choleric) || <br> ","optionsEn":["(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)","(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)","(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)","(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"],"optionsTa":["(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)","(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)","(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)","(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"],"answer":3},{"type":"assertion","en":"Assertion (A) : A major part of coming to understand ourselves is developing a sense of what our personality characteristics are.<br><br>Reason (R) : Personality includes the behaviour patterns, a person shows across situations or the psychological characteristics of the person that lead to those behaviour patterns.","ta":"Assertion (A) : நம் ஆளுமைப் பண்புகள் யாவை என்பதை உணர்வது, நம்மை நாமே புரிந்துகொள்வதன் ஒரு முக்கியப் பகுதியாகும்.<br><br>Reason (R) : ஆளுமை என்பது ஒரு நபர் பல்வேறு சூழ்நிலைகளில் வெளிப்படுத்தும் நடத்தை முறைகள் அல்லது அந்த நடத்தை முறைகளுக்கு வழிவகுக்கும் உளவியல் பண்புகளை உள்ளடக்கியது.","optionsEn":["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","is correct but (R) is not correct","is not correct but (R) is correct"],"optionsTa":["மற்றும் (R) இரண்டும் சரியானவை மற்றும் (R) என்பது (A)-இன் சரியான விளக்கமாகும்","மற்றும் (R) இரண்டும் சரியானவை ஆனால் (R) என்பது (A)-இன் சரியான விளக்கம் அல்ல","சரி ஆனால் (R) தவறு","தவறு ஆனால் (R) சரி"],"answer":0},{"type":"mcq","en":"The concept of _____________ was introduced by Alfred Adler.","ta":"_____________ என்ற கருத்து ஆல்பிரட் அட்லரால் (Alfred Adler) அறிமுகப்படுத்தப்பட்டது.","optionsEn":["Oedipus complex","Inferiority complex","Mental health","Boorish and coarse"],"optionsTa":["ஈடிபஸ் சிக்கல் (Oedipus complex)","தாழ்வு மனப்பான்மை / சிக்கல் (Inferiority complex)","மனநலம் (Mental health)","முரட்டுத்தனமான மற்றும் கரடுமுரடான (Boorish and coarse)"],"answer":0},{"type":"mcq","en":"Name the great psychologist who stated that sexuality is a natural, essential biological function rather than something shameful or dirty:","ta":"பாலியல் என்பது வெட்கப்படத்தக்க அல்லது அழுக்கான ஒன்றல்ல, மாறாக இயற்கையான, இன்றியமையாத உயிரியல் செயல்பாடு என்று கூறிய மாபெரும் உளவியலாளரின் பெயரைக் குறிப்பிடுக:","optionsEn":["E.L. Thorndike","Kurt Lewin","Jean Piaget","Sigmund Freud"],"optionsTa":["இ.எல். தார்ண்டைக் (E.L. Thorndike)","கர்ட் லெவின் (Kurt Lewin)","ஜீன் பியாஜே (Jean Piaget)","சிக்மண்ட் ஃபிராய்ட் (Sigmund Freud)"],"answer":3},{"type":"mcq","en":"Who said personality is the combination of Id, Ego and Super ego of the mind?","ta":"ஆளுமை என்பது மனதின் இட் (Id), ஈகோ (Ego) மற்றும் சூப்பர் ஈகோ (Super ego) ஆகியவற்றின் கலவையாகும் என்று கூறியவர் யார்?","optionsEn":["Eysenck","Adler","Murray","Freud"],"optionsTa":["ஐசெங்க் (Eysenck)","அட்லர் (Adler)","முர்ரே (Murray)","ஃபிராய்ட் (Freud)"],"answer":3},{"type":"mcq","en":"Id means:","ta":"இட் (Id) என்பது:","optionsEn":["Unconscious mind","Conscious mind","Semi Conscious mind","Semi Unconscious mind"],"optionsTa":["நனவிலி மனம் (Unconscious mind)","நனவு மனம் (Conscious mind)","அரை நனவு மனம் (Semi Conscious mind)","அரை நனவிலி மனம் (Semi Unconscious mind)"],"answer":0},{"type":"mcq","en":"According to Freud, the psychic energy that empowers all mental activity is called as the:","ta":"ஃபிராய்டின் கூற்றுப்படி, அனைத்து மனச் செயல்பாடுகளுக்கும் ஆற்றல் அளிக்கும் உள ஆற்றல் (psychic energy) எவ்வாறு அழைக்கப்படுகிறது?","optionsEn":["Libido","Fixation","Sublimation","Projection"],"optionsTa":["லிபிடோ (Libido)","நிலைநிறுத்தம் / நிலைத்தன்மை (Fixation)","பதப்படுத்தல் (Sublimation)","புறத்தள்ளுதல் (Projection)"],"answer":0},{"type":"mcq","en":"Psychoanalytic theory of thinking was proposed by:","ta":"சிந்தனையின் உளப்பகுப்பாய்வுக் கோட்பாட்டை (Psychoanalytic theory of thinking) முன்மொழிந்தவர்:","optionsEn":["Bruner","Sullivan","Freud","Piaget"],"optionsTa":["புரூனர் (Bruner)","சல்லிவன் (Sullivan)","ஃபிராய்ட் (Freud)","பியாஜே (Piaget)"],"answer":2}];
     dashboard.totalMarks = QUESTIONS.length.toString();
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
     function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
@@ -745,6 +295,59 @@ let QUESTIONS = [
     let isSubmitted = false;
     function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
     function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function qbFixUnpairedDollar(s){ if(!s || s.indexOf(String.fromCharCode(36)) < 0) return s; var str = String(s), count = 0, lastIdx = -1; for(var i = 0; i < str.length; i++){ if(str[i] === String.fromCharCode(36) && (i === 0 || str[i-1] !== String.fromCharCode(92))){ count++; lastIdx = i; } } if(count % 2 === 1 && lastIdx >= 0){ var tail = str.slice(lastIdx + 1, lastIdx + 13); if(/[<>=+\-*/^\\]/.test(tail)) str = str.slice(0, lastIdx) + str.slice(lastIdx + 1); } return str; } // V196: lone $ never renders as maths - drop it
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/\s+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br><br>';
+        out += "<table style='width:100%; border-collapse:collapse;'>";
+        out += "<tr><td style='width:68%; padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td style='width:32%; padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) out += "<tr><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + rows[ri][0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + rows[ri][1] + "</td></tr>";
+        out += '</table>';
+        return out;
+    }
     function renderQuestion() {
         if (QUESTIONS.length === 0) {
             document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
@@ -754,16 +357,21 @@ let QUESTIONS = [
         const txt = getCurrentQuestionText(q);
         const optsArray = getCurrentOptions(q);
         const sel = userAnswers[currentIndex];
-        let displayTxt = txt;
+        let displayTxt = qbHighlightHtml(qbFixUnpairedDollar(txt)); // V196
         let extraClass = "question-text";
         let passageHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
         if (q.type === "rc") {
             let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
-            if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
             else displayTxt = `<div class="passage-box">${txt}</div>`;
         } else if (q.type === "puzzle") {
             displayTxt = `<div class="puzzle-box">${txt}</div>`;
             extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(txt);
+            if (_tbl) { displayTxt = _tbl; }
         }
         let imageHtml = "";
         const urlsToLoad = [];
@@ -777,7 +385,7 @@ let QUESTIONS = [
         optsArray.forEach((opt, i) => {
             optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
                 <span class="option-letter">${String.fromCharCode(65+i)}.</span>
-                <span class="option-text">${opt}</span>
+                <span class="option-text">${qbHighlightHtml(qbFixUnpairedDollar(opt))}</span>
             </div>`;
         });
         document.getElementById("questionArea").innerHTML = `
@@ -873,9 +481,11 @@ let QUESTIONS = [
                 optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
             });
             let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
             if (q.type === "rc") {
                 let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
-                if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
             } else if (q.type === "puzzle") {
                 passageHtml = `<div class="puzzle-box">${txt}</div>`;
             }
@@ -887,9 +497,10 @@ let QUESTIONS = [
                 let safeUrl = getSafeImageUrl(url);
                 imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
             });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(txt) || txt) : txt;
             const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
             html += `<div class="review-card" id="review-card-${i}" style="display: none;">
-                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word;">Q${i+1}. ${txt}</div>
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${displayTxtR}</div>
                         ${passageHtml}
                         ${imgHtml}
                         <div class="your-answer">Your Answer: ${userAns}</div>
@@ -976,7 +587,7 @@ let QUESTIONS = [
         try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
         let correct=0, incorrect=0, na=0;
         for (let i=0; i<QUESTIONS.length; i++) {
-            if (userAnswers[i] === null) na++;
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++; // V200: -1/undefined are skipped, not wrong (same as confirmLeaveResult)
             else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
             else incorrect++;
         }
@@ -1019,18 +630,16 @@ let QUESTIONS = [
         timeLeft = (parseInt(dashboard.duration) || 15) * 60;
         startTimestamp = Date.now();
         quizActive = true; isSubmitted = false;
-        let candidateName = window.actualStudentName;
-        if (!candidateName || candidateName === "Student" || candidateName === "Candidate") {
-            candidateName = prompt("Please enter your name to start the exam:", "");
-            if (!candidateName) return;
-            window.actualStudentName = candidateName;
-        }
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
         document.getElementById("quizCandidateName").innerText = candidateName;
-        renderQuestion(); startTimer();
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
         document.getElementById("startScreen").style.display = "none";
         document.getElementById("quizContainer").style.display = "block";
         document.getElementById("resultContainer").style.display = "none";
-        autoSaveState();
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
     }
     renderDashboard();
     document.documentElement.setAttribute("data-theme", "dark");
