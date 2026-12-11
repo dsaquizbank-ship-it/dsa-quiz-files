@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-    <title>TET-PY-7 - UNIT 2–THEORIES OF DEVELOPMENT TET-PY-2</title>
+    <title>TET-PY-7 - UNIT 6-PERSONALITY (SET-2)</title>
     <script>
         window.MathJax = {
             tex: {
@@ -38,7 +38,7 @@
         .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
         .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
         .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
-        .top-buttons { display: flex; gap: 8px; }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
         .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
         .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
         .language-toggle { background: var(--accent-dark); color: white; border: none; }
@@ -132,6 +132,7 @@
             <div class="candidate-badge" id="quizCandidateName">Candidate</div>
             <div class="timer-box" id="timerDisplay">15:00</div>
             <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
                 <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
             </div>
         </div>
@@ -208,9 +209,9 @@
     let dashboard = {
         examTitle: "TET PSYCHOLOGY",
         testNo: "TET-PY-7",
-        date: "13/11/2026",
+        date: "11/12/2026",
         subject: "TET PSYCHOLOGY",
-        topic: "UNIT 2–THEORIES OF DEVELOPMENT",
+        topic: "UNIT 6-PERSONALITY",
         duration: "15",
         totalMarks: "0",
         negativeMark: 0,
@@ -218,128 +219,332 @@
 let QUESTIONS = [
   {
     "type": "mcq",
-    "en": "According to E.H. Erickson the possible psycho-social problem at the stage of adolescence is",
-    "ta": "எரிக்சனின் கூற்றுப்படி, வளரிளம் பருவத்தில் ஏற்படக்கூடிய உளவியல்-சமூக பிரச்சினை எது?",
-    "optionsEn": ["Identity Vs inferiority", "Initiative Vs isolation", "Integrity Vs role diffusion", "Identity Vs role confusion"],
-    "optionsTa": ["அடையாளம் Vs தாழ்வு மனப்பான்மை", "முயற்சி Vs தனிமை", "நேர்மை Vs பங்கு பரவல்", "அடையாளம் Vs பங்குக் குழப்பம்"],
-    "answer": 3
+    "en": "According to Kretschner's classification of personality 'Energetic, optimistic and adjustable' is",
+    "ta": "கிரெட்ச்மரின் (Kretschmer) ஆளுமை வகைப்பாட்டின்படி, 'சுறுசுறுப்பான, நம்பிக்கையான மற்றும் சூழ்நிலைக்கு ஏற்ப மாறிக்கொள்ளும்' தன்மை கொண்டது எது?",
+    "optionsEn": [
+      "Pyknic",
+      "Athletic",
+      "Leptosomatic",
+      "Phlegmatic"
+    ],
+    "optionsTa": [
+      "பிக்னிக் (Pyknic)",
+      "அத்லெடிக் (Athletic)",
+      "லெப்டோசோமாடிக் (Leptosomatic)",
+      "ஃபிளக்மேடிக் (Phlegmatic)"
+    ],
+    "answer": "1"
   },
   {
     "type": "mcq",
-    "en": "An individual develops sense of right and wrong at ------------------ in Erikson's stages of Psycho Social Development.",
-    "ta": "எரிக்சனின் உளவியல்-சமூக வளர்ச்சி நிலைகளில், ஒரு தனிநபர் எந்த நிலையில் சரி மற்றும் தவறு பற்றிய உணர்வை வளர்த்துக் கொள்கிறார்?",
-    "optionsEn": ["Stage III", "Stage IX", "Stage V", "Stage VII"],
-    "optionsTa": ["நிலை III", "நிலை IX", "நிலை V", "நிலை VII"],
-    "answer": 0
+    "en": "In Galen's classification, the 'Irritable' and 'Easily Provoked' type of personality was classified under which one of the following temperament?",
+    "ta": "கேலனின் (Galen) வகைப்பாட்டில், 'எளிதில் எரிச்சலடையும்' மற்றும் 'எளிதில் தூண்டப்படும்' ஆளுமை வகை பின்வரும் எந்த மனோபாவத்தின் கீழ் வகைப்படுத்தப்பட்டது?",
+    "optionsEn": [
+      "Choleric",
+      "Phlegmatic",
+      "Melancholic",
+      "Sanguine"
+    ],
+    "optionsTa": [
+      "கோலரிக் (Choleric)",
+      "ஃபிளக்மேடிக் (Phlegmatic)",
+      "மெலன்கோலிக் (Melancholic)",
+      "சான்குயின் (Sanguine)"
+    ],
+    "answer": "0"
   },
   {
     "type": "mcq",
-    "en": "According to Erikson's Psycho-social development, the stage of identity and role confusion occurs from:",
-    "ta": "எரிக்சனின் உளவியல்-சமூக வளர்ச்சியின்படி, அடையாளம் மற்றும் பங்குக் குழப்பம் நிலை எந்த வயதில் நிகழ்கிறது?",
-    "optionsEn": ["6-12 Years", "12-20 Years", "20-45 Years", "45-65 Years"],
-    "optionsTa": ["6-12 ஆண்டுகள்", "12-20 ஆண்டுகள்", "20-45 ஆண்டுகள்", "45-65 ஆண்டுகள்"],
-    "answer": 1
+    "en": "Which of the following is not the method of techniques used for the assessment of Personality?",
+    "ta": "பின்வருவனவற்றுள் எது ஆளுமையை மதிப்பிடுவதற்குப் பயன்படுத்தப்படும் நுட்பங்களின் முறையில்லை?",
+    "optionsEn": [
+      "Biographies",
+      "Case history method",
+      "Rating scales",
+      "Meta cognition"
+    ],
+    "optionsTa": [
+      "வாழ்க்கை வரலாறுகள் (Biographies)",
+      "வழக்கு வரலாறு முறை (Case history method)",
+      "மதிப்பீட்டு அளவுகோல்கள் (Rating scales)",
+      "மீச்செயலறிவு / அறிவாற்றல் பற்றிய அறிவு (Meta cognition)"
+    ],
+    "answer": "3"
   },
   {
     "type": "mcq",
-    "en": "How many stages are involved in Erikson's Psycho-social development?",
-    "ta": "எரிக்சனின் உளவியல்-சமூக வளர்ச்சியில் எத்தனை நிலைகள் உள்ளன?",
-    "optionsEn": ["4", "6", "7", "8"],
-    "optionsTa": ["4", "6", "7", "8"],
-    "answer": 3
+    "en": "The basis of a personality trait is determined by _____________.",
+    "ta": "ஒரு ஆளுமைப் பண்பின் அடிப்படை _____________ மூலம் தீர்மானிக்கப்படுகிறது.",
+    "optionsEn": [
+      "Environment",
+      "Heredity",
+      "Society",
+      "Peer group"
+    ],
+    "optionsTa": [
+      "சுற்றுச்சூழல்",
+      "மரபுநிலை (Heredity)",
+      "சமூகம்",
+      "சமவயதுக் குழு"
+    ],
+    "answer": "1"
+  },
+  {
+    "type": "mcq",
+    "en": "_____________ includes all the conative, cognitive and affective activities.",
+    "ta": "_____________ என்பது அனைத்து செயல்சார் (conative), அறிவாற்றல் (cognitive) மற்றும் உணர்ச்சிசார் (affective) செயல்களையும் உள்ளடக்கியது.",
+    "optionsEn": [
+      "Personality",
+      "Behaviour",
+      "Intelligence",
+      "Memory"
+    ],
+    "optionsTa": [
+      "ஆளுமை (Personality)",
+      "நடத்தை (Behaviour)",
+      "நுண்ணறிவு (Intelligence)",
+      "நினைவாற்றல் (Memory)"
+    ],
+    "answer": "1"
+  },
+  {
+    "type": "mcq",
+    "en": "_____________ classified personality into two classes such as Introversion and Extroversion.",
+    "ta": "_____________ ஆளுமையை அகமுகம் (Introversion) மற்றும் புறமுகம் (Extroversion) என இரு பிரிவுகளாக வகைப்படுத்தினார்.",
+    "optionsEn": [
+      "Munn",
+      "Freud",
+      "Jung",
+      "Allport"
+    ],
+    "optionsTa": [
+      "மன் (Munn)",
+      "ஃபிராய்ட் (Freud)",
+      "யுங் (Jung)",
+      "ஆல்பர்ட் (Allport)"
+    ],
+    "answer": "2"
+  },
+  {
+    "type": "mcq",
+    "en": "Ectomorphic type of people comes under _____________ temperament.",
+    "ta": "எக்டோமார்பிக் (Ectomorphic) வகை மக்கள் _____________ மனோபாவத்தின் கீழ் வருகின்றனர்.",
+    "optionsEn": [
+      "Viscerotonic",
+      "Somatotonic",
+      "Cerebrotonic",
+      "Cryptotonic"
+    ],
+    "optionsTa": [
+      "விசிரோடோனிக் (Viscerotonic)",
+      "சோமடோடோனிக் (Somatotonic)",
+      "செரிப்ரோடோனிக் (Cerebrotonic)",
+      "கிரிப்டோடோனிக் (Cryptotonic)"
+    ],
+    "answer": "2"
+  },
+  {
+    "type": "mcq",
+    "en": "According to Hippocrates, the human body consists of _____________ types of fluids (humours).",
+    "ta": "ஹிப்போகிரட்டீஸின் கூற்றுப்படி, மனித உடலில் _____________ வகையான திரவங்கள் (humours) உள்ளன.",
+    "optionsEn": [
+      "4",
+      "5",
+      "9",
+      "11"
+    ],
+    "optionsTa": [
+      "$4$",
+      "$5$",
+      "$9$",
+      "$11$"
+    ],
+    "answer": "0"
+  },
+  {
+    "type": "mcq",
+    "en": "'Choleric' personalities are:",
+    "ta": "'கோலரிக்' (Choleric) ஆளுமைக் கொண்டவர்கள்:",
+    "optionsEn": [
+      "Emotionally weak but bodily strong",
+      "Bodily strong and Emotionally stable",
+      "Emotionally as well as bodily weak",
+      "Emotionally strong but bodily weak"
+    ],
+    "optionsTa": [
+      "உணர்ச்சி ரீதியாகப் பலவீனமானவர்கள் ஆனால் உடல் ரீதியாக வலிமையானவர்கள்",
+      "உடல் ரீதியாக வலிமையானவர்கள் மற்றும் உணர்ச்சி ரீதியாக நிலையானவர்கள்",
+      "உணர்ச்சி மற்றும் உடல் ரீதியாகப் பலவீனமானவர்கள்",
+      "உணர்ச்சி ரீதியாக வலிமையானவர்கள் ஆனால் உடல் ரீதியாகப் பலவீனமானவர்கள்"
+    ],
+    "answer": "0"
+  },
+  {
+    "type": "mcq",
+    "en": "Who classified the theory of personality on the basis of the three types of bodies (Pyknic, Athletic and Leptosomatic)?",
+    "ta": "மூன்று வகையான உடலமைப்புகளின் (Pyknic, Athletic மற்றும் Leptosomatic) அடிப்படையில் ஆளுமைக் கோட்பாட்டை வகைப்படுத்தியவர் யார்?",
+    "optionsEn": [
+      "Kretschmer",
+      "Hippocrates",
+      "Sheldon",
+      "Adler"
+    ],
+    "optionsTa": [
+      "கிரெட்ச்மர் (Kretschmer)",
+      "ஹிப்போகிரட்டீஸ் (Hippocrates)",
+      "ஷெல்டன் (Sheldon)",
+      "அட்லர் (Adler)"
+    ],
+    "answer": "0"
+  },
+  {
+    "type": "mcq",
+    "en": "Behaviour is the function of both personality and external factors is a _____________ perspective.",
+    "ta": "நடத்தை என்பது ஆளுமை மற்றும் வெளிப்புறக் காரணிகள் ஆகிய இரண்டின் சார்பாகும் என்பது ஒரு _____________ கண்ணோட்டமாகும்.",
+    "optionsEn": [
+      "Structural",
+      "Functional",
+      "Behavioral",
+      "Interactionist"
+    ],
+    "optionsTa": [
+      "கட்டமைப்பு (Structural)",
+      "செயல்பாட்டு (Functional)",
+      "நடத்தை (Behavioral)",
+      "ஊடாட்டவாத / இடைவினை (Interactionist)"
+    ],
+    "answer": "3"
+  },
+  {
+    "type": "mcq",
+    "en": "The first personality theorist was _____________.",
+    "ta": "முதல் ஆளுமைக் கோட்பாட்டாளர் _____________ ஆவார்.",
+    "optionsEn": [
+      "G.W. Allport",
+      "Jung",
+      "Sheldon",
+      "Spranger"
+    ],
+    "optionsTa": [
+      "ஜி.டபிள்யூ. ஆல்பர்ட் (G.W. Allport)",
+      "யுங் (Jung)",
+      "ஷெல்டன் (Sheldon)",
+      "ஸ்ப்ராங்கர் (Spranger)"
+    ],
+    "answer": "0"
+  },
+  {
+    "type": "mcq",
+    "en": "People who are short and thin with self-centered, emotional, dreamy, intellectual, peaceful and solitude-loving temperament come under:",
+    "ta": "குள்ளமாகவும் ஒல்லியாகவும் இருந்து, தன்மையம் சார்ந்த, உணர்ச்சிவசப்படும், கனவு காணும், அறிவார்ந்த, அமைதியான மற்றும் தனிமையை விரும்பும் மனோபாவம் கொண்டவர்கள் எதன் கீழ் வருவர்?",
+    "optionsEn": [
+      "Pyknic",
+      "Athletic",
+      "Asthenic",
+      "Psychic"
+    ],
+    "optionsTa": [
+      "பிக்னிக் (Pyknic)",
+      "அத்லெடிக் (Athletic)",
+      "அஸ்தெனிக் (Asthenic)",
+      "சைக்கிக் (Psychic)"
+    ],
+    "answer": "2"
+  },
+  {
+    "type": "mcq",
+    "en": "Gordon Allport and R.B. Cattell are the main propagators of _____________ approach.",
+    "ta": "கார்டன் ஆல்பர்ட் மற்றும் ஆர்.பி. கேட்டல் ஆகியோர் _____________ அணுகுமுறையின் முக்கியப் பரப்புபவர்கள் ஆவர்.",
+    "optionsEn": [
+      "Trait",
+      "Type",
+      "Analytic",
+      "Psychoanalytic"
+    ],
+    "optionsTa": [
+      "பண்பு (Trait)",
+      "வகை (Type)",
+      "பகுப்பாய்வு (Analytic)",
+      "உளப்பகுப்பாய்வு (Psychoanalytic)"
+    ],
+    "answer": "0"
+  },
+  {
+    "type": "mcq",
+    "en": "Which among the following is necessary for the accuracy of any process of measurement in personality?<br>(a) The nature of the personality to be measured.<br>(b) The instruments to be used.<br>(c) The person who will undergo the measurement.<br>(d) The person who will do the measurement.",
+    "ta": "ஆளுமையை அளவிடும் எந்தவொரு செயல்முறையின் துல்லியத்திற்கும் பின்வருவனவற்றுள் எது அவசியம்?<br>(a) அளவிடப்பட வேண்டிய ஆளுமையின் இயல்பு.<br>(b) பயன்படுத்தப்பட வேண்டிய கருவிகள்.<br>(c) அளவீட்டிற்கு உட்படுத்தப்படும் நபர்.<br>(d) அளவீட்டைச் செய்யும் நபர்.",
+    "optionsEn": [
+      "(a), (b) and (c) only",
+      "(a), (b) and (d) only",
+      "(b), (c) and (d) only",
+      "(a), (c) and (d) only"
+    ],
+    "optionsTa": [
+      "(a), (b) மற்றும் (c) மட்டும்",
+      "(a), (b) மற்றும் (d) மட்டும்",
+      "(b), (c) மற்றும் (d) மட்டும்",
+      "(a), (c) மற்றும் (d) மட்டும்"
+    ],
+    "answer": "1"
+  },
+  {
+    "type": "mcq",
+    "en": "Arrange the \"supertraits\" with their narrow traits for the \"Big Five\" factors of personality-OCEAN.<br>(a) Sociable or retiring<br>(b) Careful or careless<br>(c) Trusting or suspicious<br>(d) Secure or insecure<br>(e) Interested in variety or routine",
+    "ta": "ஆளுமையின் 'பெருங்கைந்து' (Big Five - OCEAN) காரணிகளுக்கான 'பெரும் பண்புகளை' (supertraits) அவற்றின் குறுகிய பண்புகளுடன் வரிசைப்படுத்துக.<br>(a) சமூகத்துடன் பழகும் அல்லது ஒதுங்கியிருக்கும் தன்மை<br>(b) கவனமுள்ள அல்லது கவனமற்ற தன்மை<br>(c) நம்பும் அல்லது சந்தேகப்படும் தன்மை<br>(d) பாதுகாப்பான அல்லது பாதுகாப்பற்ற தன்மை<br>(e) பலவகைமை அல்லது வழக்கமானவற்றில் ஆர்வம்",
+    "optionsEn": [
+      "(e), (d), (c), (b), (a)",
+      "(e), (b), (a), (c), (d)",
+      "(c), (a), (e), (d), (b)",
+      "(b), (d), (a), (c), (e)"
+    ],
+    "optionsTa": [
+      "(e), (d), (c), (b), (a)",
+      "(e), (b), (a), (c), (d)",
+      "(c), (a), (e), (d), (b)",
+      "(b), (d), (a), (c), (e)"
+    ],
+    "answer": "1"
+  },
+  {
+    "type": "mcq",
+    "en": "Which among the following are misconceptions about personality?<br>(a) Physical make-up of the individual.<br>(b) Manner of their walking and talking.<br>(c) More or less stable and enduring character.<br>(d) Manner of their dressing.",
+    "ta": "பின்வருவனவற்றுள் எவை ஆளுமை பற்றிய தவறான கருத்துகள் (misconceptions)?<br>(a) தனிநபரின் உடல் அமைப்பு.<br>(b) அவர்கள் நடக்கும் மற்றும் பேசும் விதம்.<br>(c) ஏறக்குறைய நிலையான மற்றும் நீடித்த குணம்.<br>(d) அவர்கள் உடை அணியும் விதம்.",
+    "optionsEn": [
+      "(b), (c) and (d) only",
+      "(a), (c) and (d) only",
+      "(a), (b) and (c) only",
+      "(a), (b) and (d) only"
+    ],
+    "optionsTa": [
+      "(b), (c) மற்றும் (d) மட்டும்",
+      "(a), (c) மற்றும் (d) மட்டும்",
+      "(a), (b) மற்றும் (c) மட்டும்",
+      "(a), (b) மற்றும் (d) மட்டும்"
+    ],
+    "answer": "3"
   },
   {
     "type": "match",
-    "en": "Match the authors of theories of child development in the List-1 with their theories in the List-2:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>List-1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>List-2</b></td></tr><tr><td style='padding:6px 0;'>(a) Jean Piaget</td><td></td><td style='padding:6px 0;'>(i) Socio-cultural approach</td></tr><tr><td style='padding:6px 0;'>(b) Erik Erikson</td><td></td><td style='padding:6px 0;'>(ii) Ecological systems theory</td></tr><tr><td style='padding:6px 0;'>(c) Lev Vygotsky</td><td></td><td style='padding:6px 0;'>(iii) Psycho-social stages</td></tr><tr><td style='padding:6px 0;'>(d) Urie Bronfenbrenner</td><td></td><td style='padding:6px 0;'>(iv) Cognitive development</td></tr></table>",
-    "ta": "பட்டியல்-1 இல் உள்ள குழந்தை வளர்ச்சிக் கோட்பாடுகளின் ஆசிரியர்களை, பட்டியல்-2 இல் உள்ள அவர்களின் கோட்பாடுகளுடன் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>பட்டியல்-1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>பட்டியல்-2</b></td></tr><tr><td style='padding:6px 0;'>(a) ஜீன் பியாஜே</td><td></td><td style='padding:6px 0;'>(i) சமூக-பண்பாட்டு அணுகுமுறை</td></tr><tr><td style='padding:6px 0;'>(b) எரிக் எரிக்சன்</td><td></td><td style='padding:6px 0;'>(ii) சூழலியல் அமைப்புக் கோட்பாடு</td></tr><tr><td style='padding:6px 0;'>(c) லெவ் வைகாட்ஸ்கி</td><td></td><td style='padding:6px 0;'>(iii) உளவியல்-சமூக நிலைகள்</td></tr><tr><td style='padding:6px 0;'>(d) யூரி ப்ரோன்ஃபென்ப்ரென்னர்</td><td></td><td style='padding:6px 0;'>(iv) அறிவாற்றல் வளர்ச்சி</td></tr></table>",
-    "optionsEn": ["(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)", "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)", "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)"],
-    "optionsTa": ["(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)", "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)", "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "Statement I: Erik Erikson rejects the mediating role of the ego between id impulses and super ego demands.<br>Statement II: Erik Erikson accepts that the ego makes a positive contribution to development, acquiring attitudes and skills at each stage that make the individual an active, contributing member of society.",
-    "ta": "கூற்று I: இட் உணர்வுகளுக்கும் சூப்பர் எகோ கோரிக்கைகளுக்கும் இடையே எகோவின் மத்தியஸ்த பங்கை எரிக் எரிக்சன் நிராகரிக்கிறார்.<br>கூற்று II: எகோ வளர்ச்சிக்கு நேர்மறையான பங்களிப்பைச் செய்கிறது என்பதை எரிக் எரிக்சன் ஏற்றுக்கொள்கிறார், ஒவ்வொரு நிலையிலும் அணுகுமுறைகள் மற்றும் திறன்களைப் பெற்று தனிநபரை சமூகத்தின் சுறுசுறுப்பான, பங்களிக்கும் உறுப்பினராக மாற்றுகிறார்.",
-    "optionsEn": ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct but Statement II is incorrect", "Statement I is incorrect and Statement II is correct"],
-    "optionsTa": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரி", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறு", "கூற்று I சரி ஆனால் கூற்று II தவறு", "கூற்று I தவறு மற்றும் கூற்று II சரி"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "During children's cognitive development, the processes that bring about major changes in cognitive structure are:",
-    "ta": "குழந்தைகளின் அறிவாற்றல் வளர்ச்சியின் போது, அறிவாற்றல் கட்டமைப்பில் பெரிய மாற்றங்களைக் கொண்டுவரும் செயல்முறைகள் எவை?",
-    "optionsEn": ["Equilibration", "Compliance and fitting", "Assimilation and Accommodation", "Organization"],
-    "optionsTa": ["சமநிலைப்படுத்தல்", "இணக்கம் மற்றும் பொருத்துதல்", "ஒருங்கிணைப்பு மற்றும் தங்குமிடம்", "ஒழுங்கமைத்தல்"],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "The mechanism that Piaget proposed to explain how children shift from one stage of thought to the next is called as",
-    "ta": "குழந்தைகள் எவ்வாறு ஒரு சிந்தனை நிலையிலிருந்து அடுத்த நிலைக்கு மாறுகிறார்கள் என்பதை விளக்க பியாஜே முன்மொழிந்த வழிமுறை எவ்வாறு அழைக்கப்படுகிறது?",
-    "optionsEn": ["Conservation", "Equilibration", "Transition", "Assimilation"],
-    "optionsTa": ["பாதுகாப்பு", "சமநிலைப்படுத்தல்", "மாற்றம்", "ஒருங்கிணைப்பு"],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "Cognitive development theory emphasizes the characteristics of child's",
-    "ta": "அறிவாற்றல் வளர்ச்சிக் கோட்பாடு குழந்தையின் எந்தப் பண்புகளை வலியுறுத்துகிறது?",
-    "optionsEn": ["Maturation", "Identity", "Morality", "Sociability"],
-    "optionsTa": ["முதிர்ச்சி", "அடையாளம்", "ஒழுக்கம்", "சமூகத்தன்மை"],
-    "answer": 0
-  },
-  {
-    "type": "mcq",
-    "en": "Which stage of cognitive development is suitable to teach the symbolic representation of equations in science?",
-    "ta": "அறிவியலில் சமன்பாடுகளின் குறியீட்டு பிரதிநிதித்துவத்தைக் கற்பிக்க அறிவாற்றல் வளர்ச்சியின் எந்த நிலை பொருத்தமானது?",
-    "optionsEn": ["Sensorimotor stage", "Concrete - operational stage", "Pre-operational stage", "Formal-operational stage"],
-    "optionsTa": ["உணர்வு-இயக்க நிலை", "உறுதியான-செயல்பாட்டு நிலை", "முன்-செயல்பாட்டு நிலை", "முறையான-செயல்பாட்டு நிலை"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "In which stage of Piaget's cognitive development does individual move bearing reasoning and think more abstractly?",
-    "ta": "பியாஜேவின் அறிவாற்றல் வளர்ச்சியின் எந்த நிலையில் தனிநபர் பகுத்தறிவைத் தாங்கி நகர்கிறார் மற்றும் மேலும் சுருக்கமாகச் சிந்திக்கிறார்?",
-    "optionsEn": ["Sensorimotor stage", "Pre-operational stage", "Formal operational stage", "Concrete operational stage"],
-    "optionsTa": ["உணர்வு-இயக்க நிலை", "முன்-செயல்பாட்டு நிலை", "முறையான செயல்பாட்டு நிலை", "உறுதியான செயல்பாட்டு நிலை"],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "In which period the child's behaviour is ego-centric?",
-    "ta": "எந்தக் காலகட்டத்தில் குழந்தையின் நடத்தை அகங்காரமாக இருக்கும்?",
-    "optionsEn": ["0 - 3 years", "3 - 6 years", "6 - 9 years", "10 - 12 years"],
-    "optionsTa": ["0 - 3 ஆண்டுகள்", "3 - 6 ஆண்டுகள்", "6 - 9 ஆண்டுகள்", "10 - 12 ஆண்டுகள்"],
-    "answer": 1
-  },
-  {
-    "type": "mcq",
-    "en": "The children are able to take any problem in a logical sequence in the stage of:",
-    "ta": "எந்த நிலையில் குழந்தைகள் எந்தவொரு பிரச்சினையையும் தர்க்கரீதியான வரிசையில் எடுத்துக்கொள்ள முடியும்?",
-    "optionsEn": ["Sensory Motor Stage", "Pre-Operational Stage", "Concrete Operational Stage", "Formal Operational Stage"],
-    "optionsTa": ["உணர்வு இயக்க நிலை", "முன்-செயல்பாட்டு நிலை", "உறுதியான செயல்பாட்டு நிலை", "முறையான செயல்பாட்டு நிலை"],
-    "answer": 3
-  },
-  {
-    "type": "mcq",
-    "en": "........is a term used to mean behaviour plus mental structure.",
-    "ta": "......... என்பது நடத்தை மற்றும் மனக் கட்டமைப்பைக் குறிக்கப் பயன்படுத்தப்படும் ஒரு சொல்.",
-    "optionsEn": ["Animism", "Assimilation", "Schema", "Object Permanence"],
-    "optionsTa": ["ஆன்மவாதம்", "ஒருங்கிணைப்பு", "ஸ்கீமா", "பொருள் நிலைத்தன்மை"],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "Statement I: According to Piaget, the most fundamental deficiency of pre-operational thinking is egocentrism.<br>Statement II: Egocentrism is the ability to distinguish others' symbolic viewpoints from one's own.",
-    "ta": "கூற்று I: பியாஜேவின் கூற்றுப்படி, முன்-செயல்பாட்டு சிந்தனையின் மிக அடிப்படைக் குறைபாடு அகங்காரம்.<br>கூற்று II: அகங்காரம் என்பது மற்றவர்களின் குறியீட்டு பார்வைகளைத் தன்னுடையதிலிருந்து வேறுபடுத்தும் திறன்.",
-    "optionsEn": ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct but Statement II is incorrect", "Statement I is incorrect but Statement II is correct"],
-    "optionsTa": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரி", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறு", "கூற்று I சரி ஆனால் கூற்று II தவறு", "கூற்று I தவறு ஆனால் கூற்று II சரி"],
-    "answer": 2
+    "en": "Match List-I with List-II :<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>List-I</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>List-II</b></td></tr><tr><td style='padding:6px 0;'>(a) Blood</td><td></td><td style='padding:6px 0;'>(i) Phlegmatic</td></tr><tr><td style='padding:6px 0;'>(b) Yellow bile</td><td></td><td style='padding:6px 0;'>(ii) Melancholic</td></tr><tr><td style='padding:6px 0;'>(c) Phlegm</td><td></td><td style='padding:6px 0;'>(iii) Sanguine</td></tr><tr><td style='padding:6px 0;'>(d) Black bile</td><td></td><td style='padding:6px 0;'>(iv) Choleric</td></tr></table>",
+    "ta": "பட்டியல்-I ஐ பட்டியல்-II உடன் பொருத்துக :<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>பட்டியல்-I</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>பட்டியல்-II</b></td></tr><tr><td style='padding:6px 0;'>(a) இரத்தம் (Blood)</td><td></td><td style='padding:6px 0;'>(i) ஃபிளக்மேடிக் (Phlegmatic)</td></tr><tr><td style='padding:6px 0;'>(b) மஞ்சள் பித்தம் (Yellow bile)</td><td></td><td style='padding:6px 0;'>(ii) மெலன்கோலிக் (Melancholic)</td></tr><tr><td style='padding:6px 0;'>(c) கோழை (Phlegm)</td><td></td><td style='padding:6px 0;'>(iii) சான்குயின் (Sanguine)</td></tr><tr><td style='padding:6px 0;'>(d) கருப்பு பித்தம் (Black bile)</td><td></td><td style='padding:6px 0;'>(iv) கோலரிக் (Choleric)</td></tr></table>",
+    "optionsEn": [
+      "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
+      "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)",
+      "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
+      "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"
+    ],
+    "optionsTa": [
+      "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
+      "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)",
+      "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
+      "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"
+    ],
+    "answer": "3"
   },
   {
     "type": "assertion",
-    "en": "Assertion (A): Jean Piaget viewed children as discovering or constructing, virtually all knowledge about their world through their own activity.<br><br>Reason (R): Jean Piaget's theory of cognitive development is described as a nativist approach to cognitive development.",
-    "ta": "Assertion (A): ஜீன் பியாஜே குழந்தைகள் தங்கள் சொந்த செயல்பாட்டின் மூலம் தங்கள் உலகம் பற்றிய அனைத்து அறிவையும் கண்டுபிடிப்பவர்கள் அல்லது கட்டமைப்பவர்கள் என்று கருதினார்.<br><br>Reason (R): ஜீன் பியாஜேவின் அறிவாற்றல் வளர்ச்சிக் கோட்பாடு அறிவாற்றல் வளர்ச்சிக்கான ஒரு இயல்புவாத அணுகுமுறை என்று விவரிக்கப்படுகிறது.",
+    "en": "Assertion (A) : A major part of coming to understand ourselves is developing a sense of what our personality characteristics are.<br><br>Reason (R) : Personality includes the behaviour patterns, a person shows across situations or the psychological characteristics of the person that lead to those behaviour patterns.",
+    "ta": "Assertion (A) : நம் ஆளுமைப் பண்புகள் யாவை என்பதை உணர்வது, நம்மை நாமே புரிந்துகொள்வதன் ஒரு முக்கியப் பகுதியாகும்.<br><br>Reason (R) : ஆளுமை என்பது ஒரு நபர் பல்வேறு சூழ்நிலைகளில் வெளிப்படுத்தும் நடத்தை முறைகள் அல்லது அந்த நடத்தை முறைகளுக்கு வழிவகுக்கும் உளவியல் பண்புகளை உள்ளடக்கியது.",
     "optionsEn": [
       "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
       "Both (A) and (R) are correct but (R) is not the correct explanation of (A)",
@@ -347,84 +552,120 @@ let QUESTIONS = [
       "(A) is not correct but (R) is correct"
     ],
     "optionsTa": [
-      "(A) மற்றும் (R) இரண்டும் சரி மற்றும் (R) என்பது (A)-விற்கான சரியான விளக்கம்",
-      "(A) மற்றும் (R) இரண்டும் சரி ஆனால் (R) என்பது (A)-விற்கான சரியான விளக்கம் அல்ல",
-      "(A) சரி ஆனால் (R) சரி அல்ல",
-      "(A) சரி அல்ல ஆனால் (R) சரி"
+      "(A) மற்றும் (R) இரண்டும் சரியானவை மற்றும் (R) என்பது (A)-இன் சரியான விளக்கமாகும்",
+      "(A) மற்றும் (R) இரண்டும் சரியானவை ஆனால் (R) என்பது (A)-இன் சரியான விளக்கம் அல்ல",
+      "(A) சரி ஆனால் (R) தவறு",
+      "(A) தவறு ஆனால் (R) சரி"
     ],
-    "answer": 2
+    "answer": "0"
   },
   {
     "type": "mcq",
-    "en": "In moral development the preconventional stage occurs during the age limit of:",
-    "ta": "ஒழுக்க வளர்ச்சியில் முன்-வழக்கமான நிலை எந்த வயது எல்லைக்குள் நிகழ்கிறது?",
-    "optionsEn": ["2 - 7 years", "3 - 7 years", "5 - 10 years", "4 - 10 years"],
-    "optionsTa": ["2 - 7 ஆண்டுகள்", "3 - 7 ஆண்டுகள்", "5 - 10 ஆண்டுகள்", "4 - 10 ஆண்டுகள்"],
-    "answer": 3
+    "en": "The concept of _____________ was introduced by Alfred Adler.",
+    "ta": "_____________ என்ற கருத்து ஆல்பிரட் அட்லரால் (Alfred Adler) அறிமுகப்படுத்தப்பட்டது.",
+    "optionsEn": [
+      "Oedipus complex",
+      "Inferiority complex",
+      "Mental health",
+      "Boorish and coarse"
+    ],
+    "optionsTa": [
+      "ஈடிபஸ் சிக்கல் (Oedipus complex)",
+      "தாழ்வு மனப்பான்மை / சிக்கல் (Inferiority complex)",
+      "மனநலம் (Mental health)",
+      "முரட்டுத்தனமான மற்றும் கரடுமுரடான (Boorish and coarse)"
+    ],
+    "answer": "0"
   },
   {
     "type": "mcq",
-    "en": "In the pre-conventional morality stage of moral development the child begins to",
-    "ta": "ஒழுக்க வளர்ச்சியின் முன்-வழக்கமான ஒழுக்கநெறி நிலையில் குழந்தை எதைச் செய்யத் தொடங்குகிறது?",
-    "optionsEn": ["maintain law and order systems", "keep relationships", "avoid punishment", "respect society"],
-    "optionsTa": ["சட்டம் மற்றும் ஒழுங்கு அமைப்புகளைப் பராமரித்தல்", "உறவுகளைப் பேணுதல்", "தண்டனையைத் தவிர்த்தல்", "சமூகத்தை மதித்தல்"],
-    "answer": 2
+    "en": "Name the great psychologist who stated that sexuality is a natural, essential biological function rather than something shameful or dirty:",
+    "ta": "பாலியல் என்பது வெட்கப்படத்தக்க அல்லது அழுக்கான ஒன்றல்ல, மாறாக இயற்கையான, இன்றியமையாத உயிரியல் செயல்பாடு என்று கூறிய மாபெரும் உளவியலாளரின் பெயரைக் குறிப்பிடுக:",
+    "optionsEn": [
+      "E.L. Thorndike",
+      "Kurt Lewin",
+      "Jean Piaget",
+      "Sigmund Freud"
+    ],
+    "optionsTa": [
+      "இ.எல். தார்ண்டைக் (E.L. Thorndike)",
+      "கர்ட் லெவின் (Kurt Lewin)",
+      "ஜீன் பியாஜே (Jean Piaget)",
+      "சிக்மண்ட் ஃபிராய்ட் (Sigmund Freud)"
+    ],
+    "answer": "3"
   },
   {
     "type": "mcq",
-    "en": "Krishnan obeys his parents unquestionably because he wants to avoid punishment. As per Kohlberg, which stage of moral development does he fit in?",
-    "ta": "கிருஷ்ணன் தண்டனையைத் தவிர்க்க விரும்புவதால் தனது பெற்றோருக்குக் கேள்வியின்றிக் கீழ்ப்படிகிறான். கோல்பெர்க்கின் கூற்றுப்படி, அவர் எந்த ஒழுக்க வளர்ச்சி நிலையில் பொருந்துகிறார்?",
-    "optionsEn": ["Premoral stage 2", "Premoral stage 1", "Conventional morality stage 3", "Conventional morality stage 4"],
-    "optionsTa": ["முன்-ஒழுக்க நிலை 2", "முன்-ஒழுக்க நிலை 1", "வழக்கமான ஒழுக்கநெறி நிலை 3", "வழக்கமான ஒழுக்கநெறி நிலை 4"],
-    "answer": 1
+    "en": "Who said personality is the combination of Id, Ego and Super ego of the mind?",
+    "ta": "ஆளுமை என்பது மனதின் இட் (Id), ஈகோ (Ego) மற்றும் சூப்பர் ஈகோ (Super ego) ஆகியவற்றின் கலவையாகும் என்று கூறியவர் யார்?",
+    "optionsEn": [
+      "Eysenck",
+      "Adler",
+      "Murray",
+      "Freud"
+    ],
+    "optionsTa": [
+      "ஐசெங்க் (Eysenck)",
+      "அட்லர் (Adler)",
+      "முர்ரே (Murray)",
+      "ஃபிராய்ட் (Freud)"
+    ],
+    "answer": "3"
   },
   {
     "type": "mcq",
-    "en": "'Good boy - Good girl' orientation indicates which of the following?",
-    "ta": "'நல்ல பையன் - நல்ல பெண்' என்ற போக்கு பின்வருவனவற்றுள் எதைக் குறிக்கிறது?",
-    "optionsEn": ["Pre-conventional level", "Conventional level", "Post-conventional level", "Both Pre-conventional level and Post-conventional level"],
-    "optionsTa": ["முன்-வழக்கமான நிலை", "வழக்கமான நிலை", "பிந்தைய-வழக்கமான நிலை", "முன்-வழக்கமான நிலை மற்றும் பிந்தைய-வழக்கமான நிலை இரண்டும்"],
-    "answer": 1
+    "en": "Id means:",
+    "ta": "இட் (Id) என்பது:",
+    "optionsEn": [
+      "Unconscious mind",
+      "Conscious mind",
+      "Semi Conscious mind",
+      "Semi Unconscious mind"
+    ],
+    "optionsTa": [
+      "நனவிலி மனம் (Unconscious mind)",
+      "நனவு மனம் (Conscious mind)",
+      "அரை நனவு மனம் (Semi Conscious mind)",
+      "அரை நனவிலி மனம் (Semi Unconscious mind)"
+    ],
+    "answer": "0"
   },
   {
     "type": "mcq",
-    "en": "The child's moral development depends upon one of the following:",
-    "ta": "குழந்தையின் ஒழுக்க வளர்ச்சி பின்வருவனவற்றுள் ஒன்றைப் பொறுத்தது:",
-    "optionsEn": ["Social Development", "Emotional Intelligence", "Mental (Cognitive) Development", "Emotional Development", "Moral Development"],
-    "optionsTa": ["சமூக வளர்ச்சி", "உணர்ச்சி நுண்ணறிவு", "மன (அறிவாற்றல்) வளர்ச்சி", "உணர்ச்சி வளர்ச்சி", "ஒழுக்க வளர்ச்சி"],
-    "answer": 2
+    "en": "According to Freud, the psychic energy that empowers all mental activity is called as the:",
+    "ta": "ஃபிராய்டின் கூற்றுப்படி, அனைத்து மனச் செயல்பாடுகளுக்கும் ஆற்றல் அளிக்கும் உள ஆற்றல் (psychic energy) எவ்வாறு அழைக்கப்படுகிறது?",
+    "optionsEn": [
+      "Libido",
+      "Fixation",
+      "Sublimation",
+      "Projection"
+    ],
+    "optionsTa": [
+      "லிபிடோ (Libido)",
+      "நிலைநிறுத்தம் / நிலைத்தன்மை (Fixation)",
+      "பதப்படுத்தல் (Sublimation)",
+      "புறத்தள்ளுதல் (Projection)"
+    ],
+    "answer": "0"
   },
   {
     "type": "mcq",
-    "en": "Statement I: Kohlberg viewed moral development as a gradual process extending through six stages, organised into three levels.<br>Statement II: The three levels of moral development, according to Kohlberg are: pre- operational level, post- operational level and conventional level.",
-    "ta": "கூற்று I: கோல்பெர்க் ஒழுக்க வளர்ச்சியை ஆறு நிலைகள் வழியாக நீட்டிக்கப்பட்ட படிப்படியான செயல்முறையாகக் கருதினார், இது மூன்று நிலைகளாக ஒழுங்கமைக்கப்பட்டுள்ளது.<br>கூற்று II: கோல்பெர்க்கின் கூற்றுப்படி, ஒழுக்க வளர்ச்சியின் மூன்று நிலைகள்: முன்-செயல்பாட்டு நிலை, பிந்தைய-செயல்பாட்டு நிலை மற்றும் வழக்கமான நிலை.",
-    "optionsEn": ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct but Statement II is incorrect", "Statement I is incorrect but Statement II is correct"],
-    "optionsTa": ["கூற்று I மற்றும் கூற்று II இரண்டும் சரி", "கூற்று I மற்றும் கூற்று II இரண்டும் தவறு", "கூற்று I சரி ஆனால் கூற்று II தவறு", "கூற்று I தவறு ஆனால் கூற்று II சரி"],
-    "answer": 2
-  },
-  {
-    "type": "mcq",
-    "en": "Given below are two statements:<br>Statement I: According to Sigmund Freud, Morality emerges between ages 3 and 6.<br>Statement II: The period between ages 3 and 6 is when oedips and electra conflict arise.<br>In the light of the above statements, choose the most appropriate answer from options given below:",
-    "ta": "கீழே இரண்டு கூற்றுகள் கொடுக்கப்பட்டுள்ளன:<br>கூற்று I: சிக்மண்ட் பிராய்டின் கூற்றுப்படி, ஒழுக்கநெறி 3 முதல் 6 வயதுக்குள் தோன்றுகிறது.<br>கூற்று II: 3 முதல் 6 வயதுக்கு இடைப்பட்ட காலம் ஈடிபஸ் மற்றும் எலக்ட்ரா மோதல் எழும் காலம்.<br>மேற்கூறிய கூற்றுகளின் வெளிச்சத்தில், கீழே கொடுக்கப்பட்டுள்ள விருப்பங்களிலிருந்து மிகவும் பொருத்தமான பதிலைத் தேர்ந்தெடுக்கவும்:",
-    "optionsEn": ["Both Statements I and II are correct", "Both Statements I and II are incorrect", "Statement I is correct but Statement II is incorrect", "Statement I is incorrect but Statement II is correct"],
-    "optionsTa": ["கூற்று I மற்றும் II இரண்டும் சரி", "கூற்று I மற்றும் II இரண்டும் தவறு", "கூற்று I சரி ஆனால் கூற்று II தவறு", "கூற்று I தவறு ஆனால் கூற்று II சரி"],
-    "answer": 0
-  },
-  {
-    "type": "mcq",
-    "en": "Vygotsky's Blocks are used to test:",
-    "ta": "வைகாட்ஸ்கியின் தொகுதிகள் எதைச் சோதிக்கப் பயன்படுத்தப்படுகின்றன?",
-    "optionsEn": ["Illusion", "Span of attention", "Concept formation", "Memory span"],
-    "optionsTa": ["மாயை", "கவனத்தின் அளவு", "கருத்து உருவாக்கம்", "நினைவாற்றல் அளவு"],
-    "answer": 2
-  },
-  {
-    "type": "match",
-    "en": "Match the ecological systems List-1 with their corresponding environments in List-II :<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>List-1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>List-2</b></td></tr><tr><td style='padding:6px 0;'>(a) Mesosystem</td><td></td><td style='padding:6px 0;'>(i) child's immediate surroundings</td></tr><tr><td style='padding:6px 0;'>(b) Exosystem</td><td></td><td style='padding:6px 0;'>(ii) cultural values and customs</td></tr><tr><td style='padding:6px 0;'>(c) Microsystem</td><td></td><td style='padding:6px 0;'>(iii) connections between microsystems</td></tr><tr><td style='padding:6px 0;'>(d) Macrosystem</td><td></td><td style='padding:6px 0;'>(iv) formal organizations</td></tr></table>",
-    "ta": "சூழலியல் அமைப்புகள் பட்டியல்-1 ஐ அவற்றின் தொடர்புடைய சூழல்களுடன் பட்டியல்-II இல் பொருத்துக:<br><br><table style='width:100%; border-collapse:collapse;'><tr><td style='width:40%; padding:6px 0;'><b>பட்டியல்-1</b></td><td style='width:10%;'></td><td style='width:50%; padding:6px 0;'><b>பட்டியல்-2</b></td></tr><tr><td style='padding:6px 0;'>(a) மீசோசிஸ்டம்</td><td></td><td style='padding:6px 0;'>(i) குழந்தையின் உடனடி சூழல்</td></tr><tr><td style='padding:6px 0;'>(b) எக்ஸோசிஸ்டம்</td><td></td><td style='padding:6px 0;'>(ii) கலாச்சார மதிப்புகள் மற்றும் பழக்கவழக்கங்கள்</td></tr><tr><td style='padding:6px 0;'>(c) மைக்ரோசிஸ்டம்</td><td></td><td style='padding:6px 0;'>(iii) மைக்ரோசிஸ்டங்களுக்கிடையேயான இணைப்புகள்</td></tr><tr><td style='padding:6px 0;'>(d) மேக்ரோசிஸ்டம்</td><td></td><td style='padding:6px 0;'>(iv) முறையான நிறுவனங்கள்</td></tr></table>",
-    "optionsEn": ["(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)", "(a)-(iv), (b)-(i), (c)-(iii), (d)-(iv)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"],
-    "optionsTa": ["(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)", "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)", "(a)-(iv), (b)-(i), (c)-(iii), (d)-(iv)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"],
-    "answer": 1
+    "en": "Psychoanalytic theory of thinking was proposed by:",
+    "ta": "சிந்தனையின் உளப்பகுப்பாய்வுக் கோட்பாட்டை (Psychoanalytic theory of thinking) முன்மொழிந்தவர்:",
+    "optionsEn": [
+      "Bruner",
+      "Sullivan",
+      "Freud",
+      "Piaget"
+    ],
+    "optionsTa": [
+      "புரூனர் (Bruner)",
+      "சல்லிவன் (Sullivan)",
+      "ஃபிராய்ட் (Freud)",
+      "பியாஜே (Piaget)"
+    ],
+    "answer": "2"
   }
 ];
     dashboard.totalMarks = QUESTIONS.length.toString();
@@ -539,24 +780,28 @@ let QUESTIONS = [
                 <span class="option-text">${opt}</span>
             </div>`;
         });
-        let clearBtnHtml = "";
-        if (sel !== null && sel !== undefined) {
-            clearBtnHtml = `<div style="text-align: right; margin-top: 10px; margin-bottom: 20px;">
-                <button class="btn btn-danger" style="padding: 8px 16px; font-size: 0.85rem; min-height: auto; opacity: 0.9;" onclick="clearSelection()">✖ Clear Selection</button>
-            </div>`;
-        }
         document.getElementById("questionArea").innerHTML = `
             ${passageHtml}
             <div style="padding: 0 16px 20px 16px;">
                 ${imageHtml}
                 <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
                 <div>${optsHtml}</div>
-                ${sel !== null && sel !== undefined ? `<div style="text-align: right; margin-top: 10px; margin-bottom: 20px;"><button class="btn btn-danger" style="padding: 8px 16px; font-size: 0.85rem; min-height: auto; opacity: 0.9;" onclick="clearSelection()">✖ Clear Selection</button></div>` : ``}
             </div>
         `;
+        updateTopClearButton();
         updateNavButtons(); updatePalette();
         if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
         initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
     }
     function selectOption(optIndex) {
         if (isSubmitted) return;
