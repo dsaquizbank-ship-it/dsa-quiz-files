@@ -587,7 +587,7 @@ let QUESTIONS = [{"type":"mcq","en":"The accomodation (A) request was reviewed b
         try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
         let correct=0, incorrect=0, na=0;
         for (let i=0; i<QUESTIONS.length; i++) {
-            if (userAnswers[i] === null) na++;
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++; // V200: -1/undefined are skipped, not wrong (same as confirmLeaveResult)
             else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
             else incorrect++;
         }
