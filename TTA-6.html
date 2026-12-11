@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>TTA-6 - UNIT-6 (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">60:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="display: none;">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> TTA-6 - TAMIL</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "ta";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "TAMIL",
+        testNo: "TTA-6",
+        date: "11/12/2026",
+        subject: "TAMIL",
+        topic: "UNIT-6",
+        duration: "60",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"மேற்காணும் மனுவில் மனுதாரர் எத்தகைய நாட்டுப்புற கலைஞராக தன்னை அறிமுகம் செய்கிறார்?","ta":"மேற்காணும் மனுவில் மனுதாரர் எத்தகைய நாட்டுப்புற கலைஞராக தன்னை அறிமுகம் செய்கிறார்?","optionsEn":["திமிலை","பறை","பம்பை","விளர"],"optionsTa":["திமிலை","பறை","பம்பை","விளர"],"answer":"2"},{"type":"mcq","en":"மனுவின் இணைப்புகளுள் இல்லாத ஒன்று என்ன?","ta":"மனுவின் இணைப்புகளுள் இல்லாத ஒன்று என்ன?","optionsEn":["குடும்ப அட்டை நகல்","ஆதார் அட்டை நகல்","கலைஞருக்கான அடையாள அட்டை நகல்","இயலிசை மன்றத்தின் பரிந்துரைக் கடிதம்"],"optionsTa":["குடும்ப அட்டை நகல்","ஆதார் அட்டை நகல்","கலைஞருக்கான அடையாள அட்டை நகல்","இயலிசை மன்றத்தின் பரிந்துரைக் கடிதம்"],"answer":"3"},{"type":"mcq","en":"மேற்காணும் மனுவில் மனுதாரர் பின்வரும் எத்தகைய நிலையை விளக்கியுள்ளார்?","ta":"மேற்காணும் மனுவில் மனுதாரர் பின்வரும் எத்தகைய நிலையை விளக்கியுள்ளார்?","optionsEn":["தான் முறையாக வங்கியில் நிதியுதவி பெற்று ஏற்கனவே பலனடைந்துள்ளார்.","மனுதாரர் மற்றும் அவரது குடும்பத்தினர் ஒருமுறை நிதியுதவி பெற்றுள்ளனர்.","மனுதாரரும் மனுதாரரின் குடும்ப உறுப்பினர்களும் எந்த உதவித் தொகையையும் பெற்றதில்லை","மனுதாரர் நிதியுதவி பெறுவதற்கு பதிலாக புகார் மனுவாக அளித்துள்ளார்"],"optionsTa":["தான் முறையாக வங்கியில் நிதியுதவி பெற்று ஏற்கனவே பலனடைந்துள்ளார்.","மனுதாரர் மற்றும் அவரது குடும்பத்தினர் ஒருமுறை நிதியுதவி பெற்றுள்ளனர்.","மனுதாரரும் மனுதாரரின் குடும்ப உறுப்பினர்களும் எந்த உதவித் தொகையையும் பெற்றதில்லை","மனுதாரர் நிதியுதவி பெறுவதற்கு பதிலாக புகார் மனுவாக அளித்துள்ளார்"],"answer":"2"},{"type":"mcq","en":"\"Tamil Nadu Folk Artists Welfare Board\" என்பதன் தமிழாக்கம் என்ன?","ta":"\"Tamil Nadu Folk Artists Welfare Board\" என்பதன் தமிழாக்கம் என்ன?","optionsEn":["தமிழ்நாடு நாட்டுப்புற கலைஞர்கள் நலவாரியம்","தமிழ்நாடு நிகழ்கலைஞர்கள் நலக் கூட்டமைப்பு","தமிழ்நாடு கவின்கலைக் கழகம்","தமிழ்நாடு பொழுதுபோக்கு கலைஞர்கள் கழகம்"],"optionsTa":["தமிழ்நாடு நாட்டுப்புற கலைஞர்கள் நலவாரியம்","தமிழ்நாடு நிகழ்கலைஞர்கள் நலக் கூட்டமைப்பு","தமிழ்நாடு கவின்கலைக் கழகம்","தமிழ்நாடு பொழுதுபோக்கு கலைஞர்கள் கழகம்"],"answer":"0"},{"type":"mcq","en":"மனுதாரர் மனுவினை நேரடியாக யாருக்கு அனுப்பியுள்ளார்?","ta":"மனுதாரர் மனுவினை நேரடியாக யாருக்கு அனுப்பியுள்ளார்?","optionsEn":["குடியரசுத் தலைவர்","ஆளுநர்","முதலமைச்சர்","உள்துறை அமைச்சர்"],"optionsTa":["குடியரசுத் தலைவர்","ஆளுநர்","முதலமைச்சர்","உள்துறை அமைச்சர்"],"answer":"1"},{"type":"mcq","en":"அரசு அலுவலக கோப்புகளில் குறியிடப்பட்டு காட்டப்படும் R.C என்பது எதனைக் குறிக்கிறது?","ta":"அரசு அலுவலக கோப்புகளில் குறியிடப்பட்டு காட்டப்படும் R.C என்பது எதனைக் குறிக்கிறது?","optionsEn":["Real Copy","Rare Copy","Running Current","Real Current"],"optionsTa":["Real Copy","Rare Copy","Running Current","Real Current"],"answer":"2"},{"type":"mcq","en":"If the demi-official or unofficial communication contains anything confidential it should not go into the file at all, unless the file itself is confidential - அடிக்கோடிட்ட சொல்லின் பொருள் என்ன?","ta":"If the demi-official or unofficial communication contains anything confidential it should not go into the file at all, unless the file itself is confidential - அடிக்கோடிட்ட சொல்லின் பொருள் என்ன?","optionsEn":["வெளிப்படையான","இரகசியமான","உள்ளர்த்தம் உடைய","நம்பகத்தன்மை உடைய"],"optionsTa":["வெளிப்படையான","இரகசியமான","உள்ளர்த்தம் உடைய","நம்பகத்தன்மை உடைய"],"answer":"1"},{"type":"mcq","en":"Note File - என்பது என்ன?","ta":"Note File - என்பது என்ன?","optionsEn":["கடிதத்தின் ஒரு பகுதி","கோப்பின் இறுதி பகுதி","முன்கொணர்வு கோப்புகள்","குறிப்புக் கோப்பு"],"optionsTa":["கடிதத்தின் ஒரு பகுதி","கோப்பின் இறுதி பகுதி","முன்கொணர்வு கோப்புகள்","குறிப்புக் கோப்பு"],"answer":"3"},{"type":"mcq","en":"It should also be ensured that prompt preparation of indices of disposals is made - அடிக்கோடிட்ட சொல்லின் பொருள் யாது?","ta":"It should also be ensured that prompt preparation of indices of disposals is made - அடிக்கோடிட்ட சொல்லின் பொருள் யாது?","optionsEn":["அடிக்கோடிட்ட கோப்புகளின் விளக்கங்கள்","முடிவுற்றக் கோப்புகளின் அட்டவணைகள்","முடிவுறாக்கோப்புகளின் அட்டவணைகள்","பத்தாண்டு முடிவு கோப்புகளின் விளக்கங்கள்"],"optionsTa":["அடிக்கோடிட்ட கோப்புகளின் விளக்கங்கள்","முடிவுற்றக் கோப்புகளின் அட்டவணைகள்","முடிவுறாக்கோப்புகளின் அட்டவணைகள்","பத்தாண்டு முடிவு கோப்புகளின் விளக்கங்கள்"],"answer":"1"},{"type":"mcq","en":"Much time and labour is saved if in simple cases the office submit a fair-copy and an office-copy simultaneously, typed together by the use of carbon paper - என்ற பத்தியின் மூலம் உணர்வது என்ன?","ta":"Much time and labour is saved if in simple cases the office submit a fair-copy and an office-copy simultaneously, typed together by the use of carbon paper - என்ற பத்தியின் மூலம் உணர்வது என்ன?","optionsEn":["அசாதாரணக் கோப்புகளில் அலுவலக நகல்களையும் தூய நகல்களையும் ஒரே சமயத்தில் அலுவலரின் ஒப்புதலுக்கு அனுப்பினால் காலமும், உழைப்பும் பெரிதும் மிஞ்சும்","சாதாரணக்கோப்புகளில் அலுவலகநகல்களையும் தூய நகல்களையும் ஒரே சமயத்தில் அலுவலரின் ஒப்புதலுக்கு அனுப்பினால் கால விரையம் ஏற்படும்","சாதாரணக்கோப்புகளில் அலுவலக நகல்களையும் தூய நகல்களையும் ஒரே சமயத்தில் அலுவலரின் ஒப்புதலுக்கு அனுப்பினால் காலமும், உழைப்பும் பெரிதும் மிஞ்சும்","மேற்கண்ட எந்தப் பொருளும் அல்ல"],"optionsTa":["அசாதாரணக் கோப்புகளில் அலுவலக நகல்களையும் தூய நகல்களையும் ஒரே சமயத்தில் அலுவலரின் ஒப்புதலுக்கு அனுப்பினால் காலமும், உழைப்பும் பெரிதும் மிஞ்சும்","சாதாரணக்கோப்புகளில் அலுவலகநகல்களையும் தூய நகல்களையும் ஒரே சமயத்தில் அலுவலரின் ஒப்புதலுக்கு அனுப்பினால் கால விரையம் ஏற்படும்","சாதாரணக்கோப்புகளில் அலுவலக நகல்களையும் தூய நகல்களையும் ஒரே சமயத்தில் அலுவலரின் ஒப்புதலுக்கு அனுப்பினால் காலமும், உழைப்பும் பெரிதும் மிஞ்சும்","மேற்கண்ட எந்தப் பொருளும் அல்ல"],"answer":"2"},{"type":"mcq","en":"Some Government Order, or Proceedings of the Board of Revenue - இங்கு Proceedings என்று குறிப்பிடப்படுவது என்ன?","ta":"Some Government Order, or Proceedings of the Board of Revenue - இங்கு Proceedings என்று குறிப்பிடப்படுவது என்ன?","optionsEn":["அலுவலக ஆணை","நிலையாணை","செயல்முறையாணை","நிகழ்நேரஆணை"],"optionsTa":["அலுவலக ஆணை","நிலையாணை","செயல்முறையாணை","நிகழ்நேரஆணை"],"answer":"2"},{"type":"mcq","en":"கொடுக்கப்பட்ட கலைச்சொல் இணைகளில் பொருத்தமற்ற (தவறான) இணையைத் தேர்ந்தெடுக்கவும்:","ta":"கொடுக்கப்பட்ட கலைச்சொல் இணைகளில் பொருத்தமற்ற (தவறான) இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Hierarchy – அடுக்கதிகாரம்","Generalization – பொதுமைப்பாடு","Fantasy – நீதிக்கதை","Grammatical relations – இலக்கண உறவுகள்"],"optionsTa":["Hierarchy – அடுக்கதிகாரம்","Generalization – பொதுமைப்பாடு","Fantasy – நீதிக்கதை","Grammatical relations – இலக்கண உறவுகள்"],"answer":"2"},{"type":"mcq","en":"பின்வரும் கூற்றுகளை ஆராய்ந்து, சரியான இணையைத் தேர்ந்தெடுக்கவும்:<br>1. Grammatical – இலக்கணப்பொருள்<br>2. Hyperbole – மிகை நவிற்சி<br>3. Gender - Non Human – பால்-உயர்திணை<br>4. Folklore – நாட்டாரியல்","ta":"பின்வரும் கூற்றுகளை ஆராய்ந்து, சரியான இணையைத் தேர்ந்தெடுக்கவும்:<br>1. Grammatical – இலக்கணப்பொருள்<br>2. Hyperbole – மிகை நவிற்சி<br>3. Gender - Non Human – பால்-உயர்திணை<br>4. Folklore – நாட்டாரியல்","optionsEn":["1, 2 மற்றும் 3 ஆகியவை சரி","1, 2 மற்றும் 4 ஆகியவை சரி","2, 3 மற்றும் 4 ஆகியவை சரி","1, 3 மற்றும் 4 ஆகியவை சரி"],"optionsTa":["1, 2 மற்றும் 3 ஆகியவை சரி","1, 2 மற்றும் 4 ஆகியவை சரி","2, 3 மற்றும் 4 ஆகியவை சரி","1, 3 மற்றும் 4 ஆகியவை சரி"],"answer":"1"},{"type":"mcq","en":"தூய நகல் என்பதைக் குறிக்கும் சொல் என்ன?","ta":"தூய நகல் என்பதைக் குறிக்கும் சொல் என்ன?","optionsEn":["Far Copy","Front Copy","Fare Copy","Fair Copy"],"optionsTa":["Far Copy","Front Copy","Fare Copy","Fair Copy"],"answer":"3"},{"type":"mcq","en":"அரசு அலுவலகங்களின் கோப்புகளில் ஒவ்வொரு ஆண்டிற்கும் தனித்தனியாக கட்டுக்களில் கட்ட வேண்டியவை","ta":"அரசு அலுவலகங்களின் கோப்புகளில் ஒவ்வொரு ஆண்டிற்கும் தனித்தனியாக கட்டுக்களில் கட்ட வேண்டியவை","optionsEn":["General Record Files","Periodicals","Premature Disposals","Reminders"],"optionsTa":["General Record Files","Periodicals","Premature Disposals","Reminders"],"answer":"1"},{"type":"mcq","en":"The destruction Period of Call book is generally 5 years - இங்கு Call Book என்பது எதனைக் குறிக்கிறது?","ta":"The destruction Period of Call book is generally 5 years - இங்கு Call Book என்பது எதனைக் குறிக்கிறது?","optionsEn":["அழைப்பாணை","அழைப்புப்புத்தகம்","மறுகவனிப்புப் பதிவேடு","கவனிப்புக்குழு"],"optionsTa":["அழைப்பாணை","அழைப்புப்புத்தகம்","மறுகவனிப்புப் பதிவேடு","கவனிப்புக்குழு"],"answer":"2"},{"type":"mcq","en":"Pauper Suit Register என்பது எதைக் குறிக்கிறது?","ta":"Pauper Suit Register என்பது எதைக் குறிக்கிறது?","optionsEn":["நீதிமன்றப் பதிவேடு","பகிர்மானப் பதிவேடு","வறியவர் வழக்கு பதிவேடு","முதல் வழக்குப் பதிவேடு"],"optionsTa":["நீதிமன்றப் பதிவேடு","பகிர்மானப் பதிவேடு","வறியவர் வழக்கு பதிவேடு","முதல் வழக்குப் பதிவேடு"],"answer":"2"},{"type":"match","en":"பொருத்துக.<br><br> பட்டியல் I || பட்டியல் II || <br> A. Premature disposal || 1. (நகலில் விடுபட்டுள்ளது) || <br> B. Stock file || 2. அனுப்புகை எழுத்தர் || <br> C. Despatch Clerk || 3. பதிவறை எழுத்தர் || <br> D. Record Clerk || 4. முதிராமுடிவு || <br> ","ta":"பொருத்துக.<br><br> பட்டியல் I || பட்டியல் II || <br> A. Premature disposal || 1. (நகலில் விடுபட்டுள்ளது) || <br> B. Stock file || 2. அனுப்புகை எழுத்தர் || <br> C. Despatch Clerk || 3. பதிவறை எழுத்தர் || <br> D. Record Clerk || 4. முதிராமுடிவு || <br> ","optionsEn":["$A-3, B-1, C-2, D-4$","$A-4, B-2, C-3, D-1$","$A-3, B-4, C-2, D-1$","$A-4, B-1, C-2, D-3$"],"optionsTa":["$A-3, B-1, C-2, D-4$","$A-4, B-2, C-3, D-1$","$A-3, B-4, C-2, D-1$","$A-4, B-1, C-2, D-3$"],"answer":"3"},{"type":"mcq","en":"Jackets shall be stiched for R. Dis and D. Dis - அடிக்கோடிட்ட சொல்லின் விளக்கம் என்ன?","ta":"Jackets shall be stiched for R. Dis and D. Dis - அடிக்கோடிட்ட சொல்லின் விளக்கம் என்ன?","optionsEn":["மேற்போர்வை","மேற்கட்டு","மேலுறை","வில்லைக்கணக்கு"],"optionsTa":["மேற்போர்வை","மேற்கட்டு","மேலுறை","வில்லைக்கணக்கு"],"answer":"2"},{"type":"mcq","en":"முன்கொணர் பதிவேடு என்பது எவ்வாறு பொதுவாக அழைக்கப்படுகிறது?","ta":"முன்கொணர் பதிவேடு என்பது எவ்வாறு பொதுவாக அழைக்கப்படுகிறது?","optionsEn":["Previous Assessments","Brought Forward Register","Old Concurrence Register","மேற்கண்ட எதுவுமில்லை"],"optionsTa":["Previous Assessments","Brought Forward Register","Old Concurrence Register","மேற்கண்ட எதுவுமில்லை"],"answer":"1"},{"type":"mcq","en":"பின்வரும் இணைகளில் சரியாகப் பொருந்தியுள்ள இணையைத் தேர்ந்தெடுக்கவும்:","ta":"பின்வரும் இணைகளில் சரியாகப் பொருந்தியுள்ள இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Knowledge of Reality — இலக்கியம்","Adulteration — நாட்டுப்பற்று","Knowledge of Reality — ஒளடசம்","Gallery — கலப்படம்"],"optionsTa":["Knowledge of Reality — இலக்கியம்","Adulteration — நாட்டுப்பற்று","Knowledge of Reality — ஒளடசம்","Gallery — கலப்படம்"],"answer":"2"},{"type":"mcq","en":"\"தட்பவெப்பநிலை\" மற்றும் \"வானிலை\" ஆகிய தமிழ்ச் சொற்களுக்கு இணையான ஆங்கிலச் சொற்களை முறையே வரிசைப்படுத்துக:","ta":"\"தட்பவெப்பநிலை\" மற்றும் \"வானிலை\" ஆகிய தமிழ்ச் சொற்களுக்கு இணையான ஆங்கிலச் சொற்களை முறையே வரிசைப்படுத்துக:","optionsEn":["Weather, Climate","Climate, Weather","Migration, Sanctuary","Continent, Climate"],"optionsTa":["Weather, Climate","Climate, Weather","Migration, Sanctuary","Continent, Climate"],"answer":"1"},{"type":"mcq","en":"பின்வருவனவற்றுள் எவை அனைத்தும் சரியான பொருத்தங்கள்?<br>1. Voyage — கடற்பயணம்<br>2. Ferries — பயணப்படகுகள்<br>3. Entrepreneur — வணிகர்<br>4. Merchant — தொழில் முனைவோர்","ta":"பின்வருவனவற்றுள் எவை அனைத்தும் சரியான பொருத்தங்கள்?<br>1. Voyage — கடற்பயணம்<br>2. Ferries — பயணப்படகுகள்<br>3. Entrepreneur — வணிகர்<br>4. Merchant — தொழில் முனைவோர்","optionsEn":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 2 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"optionsTa":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 2 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"answer":"0"},{"type":"mcq","en":"\"Gravitational Field\" என்பதன் சரியான தமிழ்ச்சொல் எது?","ta":"\"Gravitational Field\" என்பதன் சரியான தமிழ்ச்சொல் எது?","optionsEn":["மீத்திறன் கணினி","செயற்கை நுண்ணறிவு","புவிஈர்ப்புப்புலம்","வலசை"],"optionsTa":["மீத்திறன் கணினி","செயற்கை நுண்ணறிவு","புவிஈர்ப்புப்புலம்","வலசை"],"answer":"2"},{"type":"mcq","en":"தவறான இணையைக் கண்டறிக:","ta":"தவறான இணையைக் கண்டறிக:","optionsEn":["Anti Clock wise — இடஞ்சுழி","Clock wise — வலஞ்சுழி","Voice Search — தேடுபொறி","Touch Screen — தொடுதிரை"],"optionsTa":["Anti Clock wise — இடஞ்சுழி","Clock wise — வலஞ்சுழி","Voice Search — தேடுபொறி","Touch Screen — தொடுதிரை"],"answer":"2"},{"type":"mcq","en":"பின்வரும் சொற்களில் \"பண்டம்\" என்ற தமிழ்ச் சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?","ta":"பின்வரும் சொற்களில் \"பண்டம்\" என்ற தமிழ்ச் சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?","optionsEn":["Consumer","Commodity","Heritage","Trust"],"optionsTa":["Consumer","Commodity","Heritage","Trust"],"answer":"1"},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Heritage || 1. தன்னார்வலர் || <br> B. Trust || 2. பாரம்பரியம் || <br> C. Volunteer || 3. புகலிடம் || <br> D. Sanctuary || 4. அறக்கட்டளை || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Heritage || 1. தன்னார்வலர் || <br> B. Trust || 2. பாரம்பரியம் || <br> C. Volunteer || 3. புகலிடம் || <br> D. Sanctuary || 4. அறக்கட்டளை || <br> ","optionsEn":["$A-2, B-4, C-1, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-1, C-4, D-3$","$A-3, B-4, C-1, D-2$"],"optionsTa":["$A-2, B-4, C-1, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-1, C-4, D-3$","$A-3, B-4, C-1, D-2$"],"answer":"0"},{"type":"mcq","en":"\"கலப்படம்\" மற்றும் \"கலைக்கூடம்\" ஆகிய சொற்களுக்குரிய ஆங்கிலச் சொற்கள் முறையே:","ta":"\"கலப்படம்\" மற்றும் \"கலைக்கூடம்\" ஆகிய சொற்களுக்குரிய ஆங்கிலச் சொற்கள் முறையே:","optionsEn":["Art, Literature","Adulteration, Gallery","Gallery, Adulteration","Patriotism, Art"],"optionsTa":["Art, Literature","Adulteration, Gallery","Gallery, Adulteration","Patriotism, Art"],"answer":"1"},{"type":"mcq","en":"பின்வரும் இணைகளில் எது தவறானது?","ta":"பின்வரும் இணைகளில் எது தவறானது?","optionsEn":["Super Computer — மீத்திறன் கணினி","Artificial Intelligence — செயற்கை நுண்ணறிவு","Migration — வலசை","Junior Red Cross — சாரணர் & சாரணியர்"],"optionsTa":["Super Computer — மீத்திறன் கணினி","Artificial Intelligence — செயற்கை நுண்ணறிவு","Migration — வலசை","Junior Red Cross — சாரணர் & சாரணியர்"],"answer":"3"},{"type":"mcq","en":"\"நுகர்வோர்\" மற்றும் \"கண்டம்\" ஆகிய தமிழ்ச் சொற்களுக்கு இணையான ஆங்கிலச் சொற்கள் யாவை?","ta":"\"நுகர்வோர்\" மற்றும் \"கண்டம்\" ஆகிய தமிழ்ச் சொற்களுக்கு இணையான ஆங்கிலச் சொற்கள் யாவை?","optionsEn":["Consumer, Continent","Merchant, Climate","Consumer, Weather","Commodity, Continent"],"optionsTa":["Consumer, Continent","Merchant, Climate","Consumer, Weather","Commodity, Continent"],"answer":"0"},{"type":"mcq","en":"பின்வரும் இணைகளில் சரியாகப் பொருந்தியுள்ள இணையைத் தேர்ந்தெடுக்கவும்:","ta":"பின்வரும் இணைகளில் சரியாகப் பொருந்தியுள்ள இணையைத் தேர்ந்தெடுக்கவும்:","optionsEn":["Olla — தோப்பு","Tope — ஓலை","Olla — ஓலை","Patchouli — சந்தனம்"],"optionsTa":["Olla — தோப்பு","Tope — ஓலை","Olla — ஓலை","Patchouli — சந்தனம்"],"answer":"2"},{"type":"mcq","en":"\"பலகணி\" மற்றும் \"கட்டுமரம்\" ஆகிய சொற்களுக்குரிய ஆங்கிலச் சொற்கள் முறையே:","ta":"\"பலகணி\" மற்றும் \"கட்டுமரம்\" ஆகிய சொற்களுக்குரிய ஆங்கிலச் சொற்கள் முறையே:","optionsEn":["Balcony, Catamaram","Catamaram, Balcony","Tope, Patchouli","Sandal, Anaicut"],"optionsTa":["Balcony, Catamaram","Catamaram, Balcony","Tope, Patchouli","Sandal, Anaicut"],"answer":"0"},{"type":"mcq","en":"பின்வருவனவற்றுள் எவை அனைத்தும் சரியான பொருத்தங்கள்?<br>1. Anaicut — அணைக்கட்டு<br>2. Cash — கூலி<br>3. Coolie — பணம்<br>4. Teak — தேக்கு","ta":"பின்வருவனவற்றுள் எவை அனைத்தும் சரியான பொருத்தங்கள்?<br>1. Anaicut — அணைக்கட்டு<br>2. Cash — கூலி<br>3. Coolie — பணம்<br>4. Teak — தேக்கு","optionsEn":["1 மற்றும் 2 மட்டும்","1 மற்றும் 4 மட்டும்","2, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"optionsTa":["1 மற்றும் 2 மட்டும்","1 மற்றும் 4 மட்டும்","2, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"answer":"1"},{"type":"mcq","en":"ஆவணத்தில் நட்சத்திரக் குறியுடன் (*) குறிப்பிடப்பட்டுள்ள \"Mulligatanney\" என்ற ஆங்கிலச் சொல்லுக்கு இணையான தமிழ்ச் சொல் எது?","ta":"ஆவணத்தில் நட்சத்திரக் குறியுடன் (*) குறிப்பிடப்பட்டுள்ள \"Mulligatanney\" என்ற ஆங்கிலச் சொல்லுக்கு இணையான தமிழ்ச் சொல் எது?","optionsEn":["மாங்காய்","பப்படம்","மிளகுத் தண்ணீர்","கறி"],"optionsTa":["மாங்காய்","பப்படம்","மிளகுத் தண்ணீர்","கறி"],"answer":"2"},{"type":"mcq","en":"தவறான இணையைக் கண்டறிக:","ta":"தவறான இணையைக் கண்டறிக:","optionsEn":["Curry — கறி","Mango — மாங்காய்","Poppadam — பப்படம்","Sandal — துளிப்பா"],"optionsTa":["Curry — கறி","Mango — மாங்காய்","Poppadam — பப்படம்","Sandal — துளிப்பா"],"answer":"3"},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Patchouli || 1. துளிப்பா || <br> B. Thulippa || 2. ஹைக்கூ || <br> C. Hykkoo || 3. பச்சிலை || <br> D. Tope || 4. தோப்பு || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Patchouli || 1. துளிப்பா || <br> B. Thulippa || 2. ஹைக்கூ || <br> C. Hykkoo || 3. பச்சிலை || <br> D. Tope || 4. தோப்பு || <br> ","optionsEn":["$A-3, B-1, C-2, D-4$","$A-1, B-3, C-4, D-2$","$A-3, B-2, C-1, D-4$","$A-4, B-1, C-2, D-3$"],"optionsTa":["$A-3, B-1, C-2, D-4$","$A-1, B-3, C-4, D-2$","$A-3, B-2, C-1, D-4$","$A-4, B-1, C-2, D-3$"],"answer":"0"},{"type":"mcq","en":"\"பணம்\" மற்றும் \"கூலி\" ஆகிய தமிழ்ச் சொற்களுக்கு இணையான ஆங்கிலச் சொற்களை முறையே வரிசைப்படுத்துக:","ta":"\"பணம்\" மற்றும் \"கூலி\" ஆகிய தமிழ்ச் சொற்களுக்கு இணையான ஆங்கிலச் சொற்களை முறையே வரிசைப்படுத்துக:","optionsEn":["Coolie, Cash","Cash, Coolie","Curry, Mango","Anaicut, Teak"],"optionsTa":["Coolie, Cash","Cash, Coolie","Curry, Mango","Anaicut, Teak"],"answer":"1"},{"type":"mcq","en":"பின்வரும் சொற்களில் எது தமிழிலிருந்து ஆங்கிலம் பெற்றுக்கொண்ட சொற்களின் பட்டியலில் இடம்பெற்றுள்ள \"கறி\" என்ற சொல்லுக்குரிய ஆங்கிலச் சொல்லாகும்?","ta":"பின்வரும் சொற்களில் எது தமிழிலிருந்து ஆங்கிலம் பெற்றுக்கொண்ட சொற்களின் பட்டியலில் இடம்பெற்றுள்ள \"கறி\" என்ற சொல்லுக்குரிய ஆங்கிலச் சொல்லாகும்?","optionsEn":["Tope","Olla","Curry","Sandal"],"optionsTa":["Tope","Olla","Curry","Sandal"],"answer":"2"},{"type":"mcq","en":"பின்வரும் இணைகளில் எது தவறானது?","ta":"பின்வரும் இணைகளில் எது தவறானது?","optionsEn":["Hykkoo — ஹைக்கூ","Thulippa — துளிப்பா","Patchouli — பச்சிலை","Catamaram — அணைக்கட்டு"],"optionsTa":["Hykkoo — ஹைக்கூ","Thulippa — துளிப்பா","Patchouli — பச்சிலை","Catamaram — அணைக்கட்டு"],"answer":"3"},{"type":"mcq","en":"\"தேக்கு\" மற்றும் \"சந்தனம்\" ஆகிய தமிழ்ச் சொற்களுக்கு இணையான ஆங்கிலச் சொற்கள் யாவை?","ta":"\"தேக்கு\" மற்றும் \"சந்தனம்\" ஆகிய தமிழ்ச் சொற்களுக்கு இணையான ஆங்கிலச் சொற்கள் யாவை?","optionsEn":["Teak, Sandal","Sandal, Teak","Teak, Patchouli","Olla, Sandal"],"optionsTa":["Teak, Sandal","Sandal, Teak","Teak, Patchouli","Olla, Sandal"],"answer":"0"},{"type":"mcq","en":"பின்வரும் சொற்களில் எது \"பார்ஸி\" மொழியிலிருந்து வந்த திசைச் சொல் அல்ல?","ta":"பின்வரும் சொற்களில் எது \"பார்ஸி\" மொழியிலிருந்து வந்த திசைச் சொல் அல்ல?","optionsEn":["குல்லா","பஜார்","எக்கச்சக்கம்","இரண்டுமே பார்ஸி"],"optionsTa":["குல்லா","பஜார்","எக்கச்சக்கம்","இரண்டுமே பார்ஸி"],"answer":"2"},{"type":"mcq","en":"\"ரிக்க்ஷா\" மற்றும் \"துட்டு\" ஆகிய திசைச் சொற்கள் முறையே எந்த மொழிகளைச் சேர்ந்தவை?","ta":"\"ரிக்க்ஷா\" மற்றும் \"துட்டு\" ஆகிய திசைச் சொற்கள் முறையே எந்த மொழிகளைச் சேர்ந்தவை?","optionsEn":["ஜப்பானி, டச்சு","டச்சு, ஜப்பானி","அரபி, உருது","போர்ச்சுகீசியம், தெலுங்கு"],"optionsTa":["ஜப்பானி, டச்சு","டச்சு, ஜப்பானி","அரபி, உருது","போர்ச்சுகீசியம், தெலுங்கு"],"answer":"0"},{"type":"mcq","en":"பின்வருவனவற்றுள் எவை அனைத்தும் சரியான பொருத்தங்கள்?<br>1. அலமாரி — போர்ச்சுகீசியம்<br>2. பேனா — போர்ச்சுகீசியம்<br>3. நபர் — உருது<br>4. இனாம் — அரபி","ta":"பின்வருவனவற்றுள் எவை அனைத்தும் சரியான பொருத்தங்கள்?<br>1. அலமாரி — போர்ச்சுகீசியம்<br>2. பேனா — போர்ச்சுகீசியம்<br>3. நபர் — உருது<br>4. இனாம் — அரபி","optionsEn":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"optionsTa":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"answer":"0"},{"type":"mcq","en":"\"இந்துஸ்தானி\" மொழியிலிருந்து வந்த திசைச் சொல்லாக ஆவணத்தில் குறிப்பிடப்பட்டுள்ள சொல் எது?","ta":"\"இந்துஸ்தானி\" மொழியிலிருந்து வந்த திசைச் சொல்லாக ஆவணத்தில் குறிப்பிடப்பட்டுள்ள சொல் எது?","optionsEn":["ஜாஸ்தி","இனாம்","ரூபாய்","பஜார்"],"optionsTa":["ஜாஸ்தி","இனாம்","ரூபாய்","பஜார்"],"answer":"2"},{"type":"mcq","en":"தவறான இணையைக் கண்டறிக:","ta":"தவறான இணையைக் கண்டறிக:","optionsEn":["நபர் — அரபி","எக்கச்சக்கம் — தெலுங்கு","ஜாஸ்தி — உருது","துட்டு — இந்துஸ்தானி"],"optionsTa":["நபர் — அரபி","எக்கச்சக்கம் — தெலுங்கு","ஜாஸ்தி — உருது","துட்டு — இந்துஸ்தானி"],"answer":"3"},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. குல்லா || 1. டச்சு || <br> B. துட்டு || 2. பார்ஸி || <br> C. இனாம் || 3. ஜப்பானி || <br> D. ரிக்க்ஷா || 4. உருது || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. குல்லா || 1. டச்சு || <br> B. துட்டு || 2. பார்ஸி || <br> C. இனாம் || 3. ஜப்பானி || <br> D. ரிக்க்ஷா || 4. உருது || <br> ","optionsEn":["$A-2, B-1, C-4, D-3$","$A-1, B-2, C-3, D-4$","$A-2, B-4, C-1, D-3$","$A-3, B-1, C-4, D-2$"],"optionsTa":["$A-2, B-1, C-4, D-3$","$A-1, B-2, C-3, D-4$","$A-2, B-4, C-1, D-3$","$A-3, B-1, C-4, D-2$"],"answer":"0"},{"type":"mcq","en":"\"எக்கச்சக்கம்\" என்ற சொல் எந்த மொழியிலிருந்து பெறப்பட்ட திசைச் சொல்லாகும்?","ta":"\"எக்கச்சக்கம்\" என்ற சொல் எந்த மொழியிலிருந்து பெறப்பட்ட திசைச் சொல்லாகும்?","optionsEn":["பார்ஸி","தெலுங்கு","அரபி","போர்ச்சுகீசியம்"],"optionsTa":["பார்ஸி","தெலுங்கு","அரபி","போர்ச்சுகீசியம்"],"answer":"1"},{"type":"mcq","en":"\"உருது\" மொழியைச் சேர்ந்த திசைச் சொற்கள் எவை?","ta":"\"உருது\" மொழியைச் சேர்ந்த திசைச் சொற்கள் எவை?","optionsEn":["குல்லா, பஜார்","அலமாரி, பேனா","இனாம், ஜாஸ்தி","ரூபாய், துட்டு"],"optionsTa":["குல்லா, பஜார்","அலமாரி, பேனா","இனாம், ஜாஸ்தி","ரூபாய், துட்டு"],"answer":"2"},{"type":"mcq","en":"பின்வரும் இணைகளில் எது சரியானது?","ta":"பின்வரும் இணைகளில் எது சரியானது?","optionsEn":["நபர் — போர்ச்சுகீசியம்","பேனா — அரபி","பஜார் — பார்ஸி","ரூபாய் — டச்சு"],"optionsTa":["நபர் — போர்ச்சுகீசியம்","பேனா — அரபி","பஜார் — பார்ஸி","ரூபாய் — டச்சு"],"answer":"2"},{"type":"mcq","en":"\"அலமாரி\" மற்றும் \"பேனா\" ஆகிய இரண்டும் எந்த ஒரே மொழியின் திசைச் சொற்களாகக் குறிப்பிடப்பட்டுள்ளன?","ta":"\"அலமாரி\" மற்றும் \"பேனா\" ஆகிய இரண்டும் எந்த ஒரே மொழியின் திசைச் சொற்களாகக் குறிப்பிடப்பட்டுள்ளன?","optionsEn":["டச்சு","போர்ச்சுகீசியம்","ஜப்பானி","இந்துஸ்தானி"],"optionsTa":["டச்சு","போர்ச்சுகீசியம்","ஜப்பானி","இந்துஸ்தானி"],"answer":"1"},{"type":"mcq","en":"$\\text{$ரேசன் கார்டு (Ration Card)} என்பதற்கு இணையான சரியான தமிழ்ச்சொல் எது?","ta":"$\\text{$ரேசன் கார்டு (Ration Card)} என்பதற்கு இணையான சரியான தமிழ்ச்சொல் எது?","optionsEn":["காண்புச் சீட்டு","குடும்ப அட்டை","பற்றுச்சீட்டு","கருத்துரு"],"optionsTa":["காண்புச் சீட்டு","குடும்ப அட்டை","பற்றுச்சீட்டு","கருத்துரு"],"answer":"1"},{"type":"mcq","en":"\"புரோட்டோ கால்\" மற்றும் \"லம்சம்\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"புரோட்டோ கால்\" மற்றும் \"லம்சம்\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["மரபுத்தகவு, திரட்சித் தொகை","திரட்சித் தொகை, மரபுத்தகவு","வடிவமைப்பு, அனுமதி","பேராளர், வாகைசூடி"],"optionsTa":["மரபுத்தகவு, திரட்சித் தொகை","திரட்சித் தொகை, மரபுத்தகவு","வடிவமைப்பு, அனுமதி","பேராளர், வாகைசூடி"],"answer":"0"},{"type":"mcq","en":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. பிரீப் கேஸ் — குறும் பெட்டி<br>2. விசிட்டிங் கார்டு — காண்புச் சீட்டு<br>3. சுவிட்ச் — காசோலை<br>4. செக் — சொடுக்கி","ta":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. பிரீப் கேஸ் — குறும் பெட்டி<br>2. விசிட்டிங் கார்டு — காண்புச் சீட்டு<br>3. சுவிட்ச் — காசோலை<br>4. செக் — சொடுக்கி","optionsEn":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"optionsTa":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"answer":"0"},{"type":"mcq","en":"தவறான இணையைக் கண்டறிக:","ta":"தவறான இணையைக் கண்டறிக:","optionsEn":["டிசைன் (Design) — வடிவமைப்பு","சாம்பியன் (Champion) — வாகைசூடி","டெலிகேட் (Delegate) — பேராளர்","புரபோசல் (Proposal) — வாழ்த் தொப்பம்"],"optionsTa":["டிசைன் (Design) — வடிவமைப்பு","சாம்பியன் (Champion) — வாகைசூடி","டெலிகேட் (Delegate) — பேராளர்","புரபோசல் (Proposal) — வாழ்த் தொப்பம்"],"answer":"3"},{"type":"mcq","en":"\"ஆட்டோ கிராப்\" என்பதற்கு ஆவணத்தில் கொடுக்கப்பட்டுள்ள தமிழ்ச்சொல் எது?","ta":"\"ஆட்டோ கிராப்\" என்பதற்கு ஆவணத்தில் கொடுக்கப்பட்டுள்ள தமிழ்ச்சொல் எது?","optionsEn":["வாழ்த் தொப்பம்","காண்புச் சீட்டு","குறும் பெட்டி","மரபுத்தகவு"],"optionsTa":["வாழ்த் தொப்பம்","காண்புச் சீட்டு","குறும் பெட்டி","மரபுத்தகவு"],"answer":"0"},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. பார்ம் (form) || 1. அலுவலக உதவியாளர் || <br> B. பிரஸ் (Press) || 2. விண்ணப்பம் || <br> C. ஆபிஸ் அசிஸ்டென்டு || 3. முதன்மைச் சாலை || <br> D. மெயின் ரோடு || 4. அச்சகம் || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. பார்ம் (form) || 1. அலுவலக உதவியாளர் || <br> B. பிரஸ் (Press) || 2. விண்ணப்பம் || <br> C. ஆபிஸ் அசிஸ்டென்டு || 3. முதன்மைச் சாலை || <br> D. மெயின் ரோடு || 4. அச்சகம் || <br> ","optionsEn":["$A-2, B-4, C-1, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-1, C-4, D-3$","$A-3, B-4, C-1, D-2$"],"optionsTa":["$A-2, B-4, C-1, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-1, C-4, D-3$","$A-3, B-4, C-1, D-2$"],"answer":"0"},{"type":"mcq","en":"$\\text{$பில் (BilI)} என்ற சொல்லுக்கு ஆவணத்தில் தரப்பட்டுள்ள தமிழ்ச்சொல் எது?","ta":"$\\text{$பில் (BilI)} என்ற சொல்லுக்கு ஆவணத்தில் தரப்பட்டுள்ள தமிழ்ச்சொல் எது?","optionsEn":["அனுமதி","கடிதம்","ரசீது (பற்றுச்சீட்டு)","விண்ணப்பித்தல்"],"optionsTa":["அனுமதி","கடிதம்","ரசீது (பற்றுச்சீட்டு)","விண்ணப்பித்தல்"],"answer":"2"},{"type":"mcq","en":"\"பெர்மிஷன்\" மற்றும் \"லெட்டர்\" ஆகிய சொற்களுக்கு இணையான தமிழ்ச்சொற்கள் முறையே:","ta":"\"பெர்மிஷன்\" மற்றும் \"லெட்டர்\" ஆகிய சொற்களுக்கு இணையான தமிழ்ச்சொற்கள் முறையே:","optionsEn":["கடிதம், அனுமதி","அனுமதி, கடிதம்","உதவி, வேலை","பெயர், முகவரி"],"optionsTa":["கடிதம், அனுமதி","அனுமதி, கடிதம்","உதவி, வேலை","பெயர், முகவரி"],"answer":"1"},{"type":"mcq","en":"பின்வரும் இணைகளில் எது தவறானது?","ta":"பின்வரும் இணைகளில் எது தவறானது?","optionsEn":["பீவர் (Fever) — காய்ச்சல்","அப்ளை (Apply) — விண்ணப்பித்தல்","டீடெய்ல்ஸ் (Details) — விவரம்","சுவிட்ச் — குளிர்நீர்"],"optionsTa":["பீவர் (Fever) — காய்ச்சல்","அப்ளை (Apply) — விண்ணப்பித்தல்","டீடெய்ல்ஸ் (Details) — விவரம்","சுவிட்ச் — குளிர்நீர்"],"answer":"3"},{"type":"mcq","en":"$\\text{$புரபோசல் (Proposal)} என்ற சொல்லுக்கு இணையான தமிழ்ச்சொல் எது?","ta":"$\\text{$புரபோசல் (Proposal)} என்ற சொல்லுக்கு இணையான தமிழ்ச்சொல் எது?","optionsEn":["கருத்துரு","திரட்சித் தொகை","காண்புச் சீட்டு","சொடுக்கி"],"optionsTa":["கருத்துரு","திரட்சித் தொகை","காண்புச் சீட்டு","சொடுக்கி"],"answer":"0"},{"type":"mcq","en":"\"யாத்திரை\" என்ற பிறமொழிச் சொல்லுக்கு இணையான தமிழ்ச்சொல் ஆவணத்தில் எவ்வாறு குறிப்பிடப்பட்டுள்ளது?","ta":"\"யாத்திரை\" என்ற பிறமொழிச் சொல்லுக்கு இணையான தமிழ்ச்சொல் ஆவணத்தில் எவ்வாறு குறிப்பிடப்பட்டுள்ளது?","optionsEn":["இவ்வழி","புனிதபயணம்","வறட்சி","உடைமை"],"optionsTa":["இவ்வழி","புனிதபயணம்","வறட்சி","உடைமை"],"answer":"1"},{"type":"mcq","en":"\"பாதம்\" மற்றும் \"நாமம்\" ஆகிய பிறமொழிச் சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"பாதம்\" மற்றும் \"நாமம்\" ஆகிய பிறமொழிச் சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["தாள், பெயர்","பெயர், தாள்","ஆறு, வழி","வியப்பு, மகிழ்ச்சி"],"optionsTa":["தாள், பெயர்","பெயர், தாள்","ஆறு, வழி","வியப்பு, மகிழ்ச்சி"],"answer":"0"},{"type":"mcq","en":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. பஞ்சம் — வறட்சி<br>2. சேமம் — நலம்<br>3. ஆசை — உடைமை<br>4. சொத்து — அவா","ta":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. பஞ்சம் — வறட்சி<br>2. சேமம் — நலம்<br>3. ஆசை — உடைமை<br>4. சொத்து — அவா","optionsEn":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"optionsTa":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"answer":"0"},{"type":"mcq","en":"\"மார்க்கம்\" என்ற பிறமொழிச் சொல்லுக்கு ஆவணத்தில் தரப்பட்டுள்ள தமிழ்ச்சொற்கள் யாவை?","ta":"\"மார்க்கம்\" என்ற பிறமொழிச் சொல்லுக்கு ஆவணத்தில் தரப்பட்டுள்ள தமிழ்ச்சொற்கள் யாவை?","optionsEn":["உலகம், நாடு","வழி, பாதை","அறிவுரை, நலம்","படிக்கும், கேட்கும்"],"optionsTa":["உலகம், நாடு","வழி, பாதை","அறிவுரை, நலம்","படிக்கும், கேட்கும்"],"answer":"1"},{"type":"mcq","en":"தவறான இணையைக் கண்டறிக:","ta":"தவறான இணையைக் கண்டறிக:","optionsEn":["நதி — ஆறு","அகிலம் — உலகம்","அதிசயம் — வியப்பு","சகோதரன் — உடல்நலம்"],"optionsTa":["நதி — ஆறு","அகிலம் — உலகம்","அதிசயம் — வியப்பு","சகோதரன் — உடல்நலம்"],"answer":"3"},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. ஆசை || 1. மகிழ்ச்சி || <br> B. உபதேசங்கள் || 2. அவா || <br> C. ஆனந்தம் || 3. படிக்கும் || <br> D. வாசிக்கும் || 4. அறிவுரை || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. ஆசை || 1. மகிழ்ச்சி || <br> B. உபதேசங்கள் || 2. அவா || <br> C. ஆனந்தம் || 3. படிக்கும் || <br> D. வாசிக்கும் || 4. அறிவுரை || <br> ","optionsEn":["$A-2, B-4, C-1, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-1, C-4, D-3$","$A-1, B-4, C-2, D-3$"],"optionsTa":["$A-2, B-4, C-1, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-1, C-4, D-3$","$A-1, B-4, C-2, D-3$"],"answer":"0"},{"type":"mcq","en":"\"இம்மார்க்கத்தில்\" என்ற பிறமொழிச் சொல்லுக்கு இணையான தமிழ்ச்சொல் எது?","ta":"\"இம்மார்க்கத்தில்\" என்ற பிறமொழிச் சொல்லுக்கு இணையான தமிழ்ச்சொல் எது?","optionsEn":["இவ்வழி","இப்பாதை","இவ்வுலகம்","இந்நலம்"],"optionsTa":["இவ்வழி","இப்பாதை","இவ்வுலகம்","இந்நலம்"],"answer":"0"},{"type":"mcq","en":"\"ஆரோக்கியம்\" மற்றும் \"சகோதரன்\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"ஆரோக்கியம்\" மற்றும் \"சகோதரன்\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["உடன் பிறந்தவன், உடல்நலம்","உடல்நலம், உடன் பிறந்தவன்","வியப்பு, அறிவுரை","நலம், வறட்சி"],"optionsTa":["உடன் பிறந்தவன், உடல்நலம்","உடல்நலம், உடன் பிறந்தவன்","வியப்பு, அறிவுரை","நலம், வறட்சி"],"answer":"1"},{"type":"mcq","en":"பின்வரும் இணைகளில் எது சரியானது?","ta":"பின்வரும் இணைகளில் எது சரியானது?","optionsEn":["சொத்து — அவா","ஆசை — உடைமை","வாசிக்கும் — படிக்கும்","நாமம் — ஆறு"],"optionsTa":["சொத்து — அவா","ஆசை — உடைமை","வாசிக்கும் — படிக்கும்","நாமம் — ஆறு"],"answer":"2"},{"type":"mcq","en":"\"உடைமை\" மற்றும் \"மகிழ்ச்சி\" ஆகிய தமிழ்ச்சொற்களுக்கு இணையான பிறமொழிச் சொற்கள் ஆவணத்தில் எவை?","ta":"\"உடைமை\" மற்றும் \"மகிழ்ச்சி\" ஆகிய தமிழ்ச்சொற்களுக்கு இணையான பிறமொழிச் சொற்கள் ஆவணத்தில் எவை?","optionsEn":["சொத்து, ஆனந்தம்","நாமம், நதி","யாத்திரை, பஞ்சம்","மார்க்கம், அகிலம்"],"optionsTa":["சொத்து, ஆனந்தம்","நாமம், நதி","யாத்திரை, பஞ்சம்","மார்க்கம், அகிலம்"],"answer":"0"},{"type":"mcq","en":"\"Etymological dictionary\" என்பதற்கு இணையான சரியான தமிழ்ச்சொல் எது?","ta":"\"Etymological dictionary\" என்பதற்கு இணையான சரியான தமிழ்ச்சொல் எது?","optionsEn":["வேர்ச்சொல் அகராதி","நீதிக்கதை","மிகுபுனைவு","நாட்டாரியல்"],"optionsTa":["வேர்ச்சொல் அகராதி","நீதிக்கதை","மிகுபுனைவு","நாட்டாரியல்"],"answer":"0"},{"type":"mcq","en":"\"Fantasy\" மற்றும் \"Folklore\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"Fantasy\" மற்றும் \"Folklore\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["நாட்டாரியல், மிகுபுனைவு","மிகுபுனைவு, நாட்டாரியல்","குவியம், சட்டகம்","கோப்புறை, கோப்பு"],"optionsTa":["நாட்டாரியல், மிகுபுனைவு","மிகுபுனைவு, நாட்டாரியல்","குவியம், சட்டகம்","கோப்புறை, கோப்பு"],"answer":"1"},{"type":"mcq","en":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. Echo — எதிரொலி<br>2. Flash News — விரைவுச் செய்தி<br>3. File — கோப்புறை<br>4. Folder — கோப்பு","ta":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. Echo — எதிரொலி<br>2. Flash News — விரைவுச் செய்தி<br>3. File — கோப்புறை<br>4. Folder — கோப்பு","optionsEn":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"optionsTa":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"answer":"0"},{"type":"mcq","en":"தவறான இணையைக் கண்டறிக:","ta":"தவறான இணையைக் கண்டறிக:","optionsEn":["Electronic effects — மின்னணு உத்திகள்","Electronic Media — மின்னணு ஊடகம்","Fable — நீதிக்கதை","Focus — மிகை நவிற்சி"],"optionsTa":["Electronic effects — மின்னணு உத்திகள்","Electronic Media — மின்னணு ஊடகம்","Fable — நீதிக்கதை","Focus — மிகை நவிற்சி"],"answer":"3"},{"type":"mcq","en":"\"Frequency\" என்ற ஆங்கிலச் சொல்லுக்கு ஆவணத்தில் கொடுக்கப்பட்டுள்ள தமிழ்ச்சொல் எது?","ta":"\"Frequency\" என்ற ஆங்கிலச் சொல்லுக்கு ஆவணத்தில் கொடுக்கப்பட்டுள்ள தமிழ்ச்சொல் எது?","optionsEn":["அலைவரிசை","குவியம்","சட்டகம்","பொதுமைப்பாடு"],"optionsTa":["அலைவரிசை","குவியம்","சட்டகம்","பொதுமைப்பாடு"],"answer":"0"},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Frame || 1. வரைகலை || <br> B. Generalization || 2. சட்டகம் || <br> C. Graphics || 3. அடுக்கதிகாரம் || <br> D. Hierarchy || 4. பொதுமைப்பாடு || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Frame || 1. வரைகலை || <br> B. Generalization || 2. சட்டகம் || <br> C. Graphics || 3. அடுக்கதிகாரம் || <br> D. Hierarchy || 4. பொதுமைப்பாடு || <br> ","optionsEn":["$A-2, B-4, C-1, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-1, C-4, D-3$","$A-1, B-4, C-2, D-3$"],"optionsTa":["$A-2, B-4, C-1, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-1, C-4, D-3$","$A-1, B-4, C-2, D-3$"],"answer":"0"},{"type":"mcq","en":"\"Gender - Human\" மற்றும் \"Gender - Non Human\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"Gender - Human\" மற்றும் \"Gender - Non Human\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["பால்-அஃறிணை, பால்-உயர்திணை","பால்-உயர்திணை, பால்-அஃறிணை","இலக்கணப்பொருள், இலக்கண உறவுகள்","கோப்புறை, கோப்பு"],"optionsTa":["பால்-அஃறிணை, பால்-உயர்திணை","பால்-உயர்திணை, பால்-அஃறிணை","இலக்கணப்பொருள், இலக்கண உறவுகள்","கோப்புறை, கோப்பு"],"answer":"1"},{"type":"mcq","en":"\"Grammatical relations\" என்ற ஆங்கிலச் சொல்லுக்கு இணையான தமிழ்ச்சொல் ஆவணத்தில் எவ்வாறு குறிப்பிடப்பட்டுள்ளது?","ta":"\"Grammatical relations\" என்ற ஆங்கிலச் சொல்லுக்கு இணையான தமிழ்ச்சொல் ஆவணத்தில் எவ்வாறு குறிப்பிடப்பட்டுள்ளது?","optionsEn":["இலக்கணப்பொருள்","இலக்கண உறவுகள்","அடுக்கதிகாரம்","மிகை நவிற்சி"],"optionsTa":["இலக்கணப்பொருள்","இலக்கண உறவுகள்","அடுக்கதிகாரம்","மிகை நவிற்சி"],"answer":"1"},{"type":"mcq","en":"பின்வரும் இணைகளில் எது சரியானது?","ta":"பின்வரும் இணைகளில் எது சரியானது?","optionsEn":["File — கோப்புறை","Folder — கோப்பு","Hyperbole — மிகை நவிற்சி","Grammatical — இலக்கண உறவுகள்"],"optionsTa":["File — கோப்புறை","Folder — கோப்பு","Hyperbole — மிகை நவிற்சி","Grammatical — இலக்கண உறவுகள்"],"answer":"2"},{"type":"mcq","en":"\"Grammatical\" என்ற சொல்லுக்கு இணையான தமிழ்ச்சொல் எது?","ta":"\"Grammatical\" என்ற சொல்லுக்கு இணையான தமிழ்ச்சொல் எது?","optionsEn":["இலக்கணப்பொருள்","பொதுமைப்பாடு","நாட்டாரியல்","எதிரொலி"],"optionsTa":["இலக்கணப்பொருள்","பொதுமைப்பாடு","நாட்டாரியல்","எதிரொலி"],"answer":"0"},{"type":"mcq","en":"\"Interchange of Active and Passive\" என்பதற்கு இணையான சரியான தமிழ்ச்சொல் எது?","ta":"\"Interchange of Active and Passive\" என்பதற்கு இணையான சரியான தமிழ்ச்சொல் எது?","optionsEn":["செய்வினை செயப்பாட்டு வினை மாற்றம்","செயப்படுபொருள் குன்றிய வினை","முதன்மைத் தொடர்","எதிர்மறைத் தொடர்"],"optionsTa":["செய்வினை செயப்பாட்டு வினை மாற்றம்","செயப்படுபொருள் குன்றிய வினை","முதன்மைத் தொடர்","எதிர்மறைத் தொடர்"],"answer":"0"},{"type":"mcq","en":"\"Signified\" மற்றும் \"Signifier\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"Signified\" மற்றும் \"Signifier\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["குறிப்பான், குறிபடுபொருள்","குறிபடுபொருள், குறிப்பான்","பொருண்மை, அமைப்பியம்","இலக்குமொழி, நுண்முறை"],"optionsTa":["குறிப்பான், குறிபடுபொருள்","குறிபடுபொருள், குறிப்பான்","பொருண்மை, அமைப்பியம்","இலக்குமொழி, நுண்முறை"],"answer":"1"},{"type":"mcq","en":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. Intransitive Verb — செயப்படுபொருள் குன்றிய வினை<br>2. Object — செயப்படுபொருள்<br>3. Plural — ஒருமை<br>4. Singular — பன்மை","ta":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. Intransitive Verb — செயப்படுபொருள் குன்றிய வினை<br>2. Object — செயப்படுபொருள்<br>3. Plural — ஒருமை<br>4. Singular — பன்மை","optionsEn":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"optionsTa":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"answer":"0"},{"type":"mcq","en":"தவறான இணையைக் கண்டறிக:","ta":"தவறான இணையைக் கண்டறிக:","optionsEn":["Main Clause — முதன்மைத் தொடர்","Negative Sentence — எதிர்மறைத் தொடர்","Order of Words — சொல்முறை","Predicate — நிறுத்தக்குறி"],"optionsTa":["Main Clause — முதன்மைத் தொடர்","Negative Sentence — எதிர்மறைத் தொடர்","Order of Words — சொல்முறை","Predicate — நிறுத்தக்குறி"],"answer":"3"},{"type":"mcq","en":"\"Source books\" என்ற ஆங்கிலத் தொடருக்கு ஆவணத்தில் கொடுக்கப்பட்டுள்ள தமிழ்ச்சொற்கள் எவை?","ta":"\"Source books\" என்ற ஆங்கிலத் தொடருக்கு ஆவணத்தில் கொடுக்கப்பட்டுள்ள தமிழ்ச்சொற்கள் எவை?","optionsEn":["மூலநூல்/வளநூல்","இலக்குமொழி","நுண்முறை","சமூக உறவுக்கோலம்"],"optionsTa":["மூலநூல்/வளநூல்","இலக்குமொழி","நுண்முறை","சமூக உறவுக்கோலம்"],"answer":"0"},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Simple Sentence || 1. பயனிலை || <br> B. Predicate || 2. தனித்தொடர் || <br> C. Structuralism || 3. நுண்முறை || <br> D. Technique || 4. அமைப்பியம் || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Simple Sentence || 1. பயனிலை || <br> B. Predicate || 2. தனித்தொடர் || <br> C. Structuralism || 3. நுண்முறை || <br> D. Technique || 4. அமைப்பியம் || <br> ","optionsEn":["$A-2, B-1, C-4, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-4, C-1, D-3$","$A-1, B-4, C-2, D-3$"],"optionsTa":["$A-2, B-1, C-4, D-3$","$A-4, B-2, C-3, D-1$","$A-2, B-4, C-1, D-3$","$A-1, B-4, C-2, D-3$"],"answer":"0"},{"type":"mcq","en":"\"Art Editor\" மற்றும் \"Anchor\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"Art Editor\" மற்றும் \"Anchor\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["நெறியாளர், கலைப்பகுதி ஆசிரியர்","கலைப்பகுதி ஆசிரியர், நெறியாளர்","செய்திக்கள நிருபர், நெறியாளர்","நெறியாளர், செய்திக்கள நிருபர்"],"optionsTa":["நெறியாளர், கலைப்பகுதி ஆசிரியர்","கலைப்பகுதி ஆசிரியர், நெறியாளர்","செய்திக்கள நிருபர், நெறியாளர்","நெறியாளர், செய்திக்கள நிருபர்"],"answer":"1"},{"type":"mcq","en":"\"Surface Level\" என்ற ஆங்கிலத் தொடருக்கு இணையான தமிழ்ச்சொல் எது?","ta":"\"Surface Level\" என்ற ஆங்கிலத் தொடருக்கு இணையான தமிழ்ச்சொல் எது?","optionsEn":["மரபுவழி மாதிரியுரு","மேற்பரப்பு மட்டம்","தொடர் இலக்கணக் கூறுகள்","பொருண்மை"],"optionsTa":["மரபுவழி மாதிரியுரு","மேற்பரப்பு மட்டம்","தொடர் இலக்கணக் கூறுகள்","பொருண்மை"],"answer":"1"},{"type":"mcq","en":"பின்வரும் இணைகளில் எது சரியானது?","ta":"பின்வரும் இணைகளில் எது சரியானது?","optionsEn":["Beat Reporter — நெறியாளர்","Anchor — செய்திக்கள நிருபர்","Beat Reporter — செய்திக்கள நிருபர்","Punctuation — சொல்முறை"],"optionsTa":["Beat Reporter — நெறியாளர்","Anchor — செய்திக்கள நிருபர்","Beat Reporter — செய்திக்கள நிருபர்","Punctuation — சொல்முறை"],"answer":"2"},{"type":"mcq","en":"\"Syntactical elements\" மற்றும் \"Target Language\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"Syntactical elements\" மற்றும் \"Target Language\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["தொடர் இலக்கணக் கூறுகள், இலக்குமொழி","இலக்குமொழி, தொடர் இலக்கணக் கூறுகள்","சமூக உறவுக்கோலம், மரபுவழி மாதிரியுரு","குறிப்பான், பொருண்மை"],"optionsTa":["தொடர் இலக்கணக் கூறுகள், இலக்குமொழி","இலக்குமொழி, தொடர் இலக்கணக் கூறுகள்","சமூக உறவுக்கோலம், மரபுவழி மாதிரியுரு","குறிப்பான், பொருண்மை"],"answer":"0"},{"type":"mcq","en":"\"Empathy\" மற்றும் \"Sympathy\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் ஆவணத்தில் எவ்வாறு தரப்பட்டுள்ளன?","ta":"\"Empathy\" மற்றும் \"Sympathy\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் ஆவணத்தில் எவ்வாறு தரப்பட்டுள்ளன?","optionsEn":["பிறர்மீது இரக்கங்காட்டல், பிறர்நிலையில் தன்னை வைத்துப் பார்த்தல்","பிறர்நிலையில் தன்னை வைத்துப் பார்த்தல், பிறர்மீது இரக்கங்காட்டல்","உளப்போக்கு, மனநிலை","உணர்ச்சிக்கூறு, உள்ளக்கிளர்ச்சி"],"optionsTa":["பிறர்மீது இரக்கங்காட்டல், பிறர்நிலையில் தன்னை வைத்துப் பார்த்தல்","பிறர்நிலையில் தன்னை வைத்துப் பார்த்தல், பிறர்மீது இரக்கங்காட்டல்","உளப்போக்கு, மனநிலை","உணர்ச்சிக்கூறு, உள்ளக்கிளர்ச்சி"],"answer":"1"},{"type":"mcq","en":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. Didactic — அறங்கூறும் கவிதை<br>2. Essence — பிழிவு<br>3. Prosody — உரைநடை<br>4. Prose — யாப்பிலக்கணம்","ta":"பின்வருவனவற்றுள் சரியாகப் பொருந்தியுள்ள இணைகள் எவை?<br>1. Didactic — அறங்கூறும் கவிதை<br>2. Essence — பிழிவு<br>3. Prosody — உரைநடை<br>4. Prose — யாப்பிலக்கணம்","optionsEn":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"optionsTa":["1 மற்றும் 2 மட்டும்","2 மற்றும் 3 மட்டும்","1, 3 மற்றும் 4 மட்டும்","அனைத்தும் சரி"],"answer":"0"},{"type":"mcq","en":"தவறான இணையைக் கண்டறிக:","ta":"தவறான இணையைக் கண்டறிக:","optionsEn":["Diction — சொல்வளம்","Doctrine — கோட்பாடு","Figures of speech — அணிகள்","Hypothesis — பெருங்காப்பியம்"],"optionsTa":["Diction — சொல்வளம்","Doctrine — கோட்பாடு","Figures of speech — அணிகள்","Hypothesis — பெருங்காப்பியம்"],"answer":"3"},{"type":"mcq","en":"\"Subjective\" என்ற ஆங்கிலச் சொல்லுக்கு ஆவணத்தில் கொடுக்கப்பட்டுள்ள தமிழ்ச்சொல் எது?","ta":"\"Subjective\" என்ற ஆங்கிலச் சொல்லுக்கு ஆவணத்தில் கொடுக்கப்பட்டுள்ள தமிழ்ச்சொல் எது?","optionsEn":["அகப்பொருள் கவிதை","செய்யுள்","குறியீடு","எண்ணம்"],"optionsTa":["அகப்பொருள் கவிதை","செய்யுள்","குறியீடு","எண்ணம்"],"answer":"0"},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Rhythm || 1. பொருளாற்றல் || <br> B. Semantic Power || 2. புலன் உணர்வு || <br> C. Sensation || 3. பற்று, சுவை || <br> D. Sentiment || 4. ஒலிநயம் || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> A. Rhythm || 1. பொருளாற்றல் || <br> B. Semantic Power || 2. புலன் உணர்வு || <br> C. Sensation || 3. பற்று, சுவை || <br> D. Sentiment || 4. ஒலிநயம் || <br> ","optionsEn":["$A-4, B-1, C-2, D-3$","$A-1, B-4, C-3, D-2$","$A-4, B-2, C-1, D-3$","$A-2, B-1, C-4, D-3$"],"optionsTa":["$A-4, B-1, C-2, D-3$","$A-1, B-4, C-3, D-2$","$A-4, B-2, C-1, D-3$","$A-2, B-1, C-4, D-3$"],"answer":"0"},{"type":"mcq","en":"\"Stanza\" மற்றும் \"Verse\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"Stanza\" மற்றும் \"Verse\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["செய்யுள், பாசுரம் / செய்யுள் பத்தி","பாசுரம் / செய்யுள் பத்தி, செய்யுள்","வசனகவிதை, உரைநடை","குறிக்கோள் நிலை, கருதுகோள்"],"optionsTa":["செய்யுள், பாசுரம் / செய்யுள் பத்தி","பாசுரம் / செய்யுள் பத்தி, செய்யுள்","வசனகவிதை, உரைநடை","குறிக்கோள் நிலை, கருதுகோள்"],"answer":"1"},{"type":"mcq","en":"\"Hyperbole\" என்ற சொல்லுக்கு ஆவணத்தில் குறிப்பிடப்பட்டுள்ள தமிழ்ச்சொல் எது?","ta":"\"Hyperbole\" என்ற சொல்லுக்கு ஆவணத்தில் குறிப்பிடப்பட்டுள்ள தமிழ்ச்சொல் எது?","optionsEn":["உயர்வு நவிற்சி","படிமம், உருக்காட்சி","போலச் செய்தல்","விளக்கமுறை"],"optionsTa":["உயர்வு நவிற்சி","படிமம், உருக்காட்சி","போலச் செய்தல்","விளக்கமுறை"],"answer":"0"},{"type":"mcq","en":"பின்வரும் இணைகளில் எது சரியானது?","ta":"பின்வரும் இணைகளில் எது சரியானது?","optionsEn":["Imitative — குறிக்கோள் நிலை","Ideal level — போலச் செய்தல்","Image — படிமம், உருக்காட்சி","Stimulus — உளப்போக்கு"],"optionsTa":["Imitative — குறிக்கோள் நிலை","Ideal level — போலச் செய்தல்","Image — படிமம், உருக்காட்சி","Stimulus — உளப்போக்கு"],"answer":"2"},{"type":"mcq","en":"\"Theory\" மற்றும் \"Tendency\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","ta":"\"Theory\" மற்றும் \"Tendency\" ஆகிய சொற்களுக்குரிய தமிழ்ச்சொற்கள் முறையே:","optionsEn":["உளப்போக்கு, கொள்கை","கொள்கை, உளப்போக்கு","மதிப்பு, எண்ணம்","தூண்டல், முயற்சிக்கூறு"],"optionsTa":["உளப்போக்கு, கொள்கை","கொள்கை, உளப்போக்கு","மதிப்பு, எண்ணம்","தூண்டல், முயற்சிக்கூறு"],"answer":"1"},{"type":"mcq","en":"\"Willing\" மற்றும் \"Stimulus\" ஆகிய சொற்களுக்கு இணையான தமிழ்ச்சொற்கள் ஆவணத்தில் எவை?","ta":"\"Willing\" மற்றும் \"Stimulus\" ஆகிய சொற்களுக்கு இணையான தமிழ்ச்சொற்கள் ஆவணத்தில் எவை?","optionsEn":["முயற்சிக்கூறு, தூண்டல்","தூண்டல், முயற்சிக்கூறு","புரிந்துகொள்ளுதல், மதிப்பு","திறனாய்வாளர், படைப்பாற்றல்"],"optionsTa":["முயற்சிக்கூறு, தூண்டல்","தூண்டல், முயற்சிக்கூறு","புரிந்துகொள்ளுதல், மதிப்பு","திறனாய்வாளர், படைப்பாற்றல்"],"answer":"0"}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? q.en : q.ta; }
+    function getCurrentOptions(q) { return currentLanguage === "en" ? q.optionsEn : q.optionsTa; }
+    function qbFixUnpairedDollar(s){ if(!s || s.indexOf(String.fromCharCode(36)) < 0) return s; var str = String(s), count = 0, lastIdx = -1; for(var i = 0; i < str.length; i++){ if(str[i] === String.fromCharCode(36) && (i === 0 || str[i-1] !== String.fromCharCode(92))){ count++; lastIdx = i; } } if(count % 2 === 1 && lastIdx >= 0){ var tail = str.slice(lastIdx + 1, lastIdx + 13); if(/[<>=+\-*/^\\]/.test(tail)) str = str.slice(0, lastIdx) + str.slice(lastIdx + 1); } return str; } // V196: lone $ never renders as maths - drop it
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/\s+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br><br>';
+        out += "<table style='width:100%; border-collapse:collapse;'>";
+        out += "<tr><td style='width:68%; padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td style='width:32%; padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) out += "<tr><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + rows[ri][0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + rows[ri][1] + "</td></tr>";
+        out += '</table>';
+        return out;
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(qbFixUnpairedDollar(txt)); // V196
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const dirText = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(txt);
+            if (_tbl) { displayTxt = _tbl; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${qbHighlightHtml(qbFixUnpairedDollar(opt))}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        if (userAnswers[currentIndex] === optIndex) {
+            userAnswers[currentIndex] = null;
+        } else {
+            userAnswers[currentIndex] = optIndex;
+        }
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${optsArray[idx]}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const dirTextR = currentLanguage === "en" ? (q.directionEn || q.direction || "") : (q.directionTa || q.directionEn || q.direction || ""); // V101
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${q.directionRange ? 'Directions (' + q.directionRange + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(txt) || txt) : txt;
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${displayTxtR}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers)) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
