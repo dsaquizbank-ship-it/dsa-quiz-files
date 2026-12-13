@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>UGZ-16 - TYPES OF FOREST (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        html { font-size: 15px; }
+        .institute-name { font-size: calc(15px * 1.8) !important; }
+        .qb-sec-chip { font-size: calc(15px * 0.8) !important; }
+        .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .question-text { font-size: calc(15px * 1.15) !important; }
+        .review-card .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .option-item .marker { font-size: calc(16px * 0.875) !important; }
+        .review-card .your-answer, .review-card .correct-answer { font-size: calc(15px * 0.8125); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-line; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-line !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> UGZ-16 - UGTRB ZOOLOGY</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "UGTRB ZOOLOGY",
+        testNo: "UGZ-16",
+        date: "14/12/2026",
+        subject: "UGTRB ZOOLOGY",
+        topic: "TYPES OF FOREST",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"In which forest type would you expect to find the highest stratification (canopy layers) and biodiversity?","ta":"மிக உயர்ந்த அடுக்கு அமைப்பு (விதான அடுக்குகள்) மற்றும் பல்லுயிர்ப் பெருக்கத்தை எந்தக் காட்டு வகைகளில் காண முடியும் என எதிர்பார்க்கலாம்?","optionsEn":["Tropical Thorn","Tropical Wet Evergreen","Alpine Scrub","Dry Deciduous"],"optionsTa":["வெப்பமண்டல முட்புதர்க் காடு","வெப்பமண்டல ஈரப் பசுமைமாறாக் காடு","ஆல்பைன் புதர்க் காடு","வறண்ட இலையுதிர்க் காடு"],"answer":1},{"type":"mcq","en":"Which forest type is often referred to as \"Monsoon Forests\"?","ta":"\"பருவமழைக் காடுகள்\" என்று பெரும்பாலும் அழைக்கப்படும் காட்டு வகை எது?","optionsEn":["Tropical Deciduous Forests","Tropical Evergreen Forests","Thorn Forests","Alpine Forests"],"optionsTa":["வெப்பமண்டல இலையுதிர்க் காடுகள்","வெப்பமண்டலப் பசுமைமாறாக் காடுகள்","முட்புதர்க் காடுகள்","ஆல்பைன் காடுகள்"],"answer":0},{"type":"mcq","en":"Which of the following states has the largest area under Tropical Thorn Forest?","ta":"பின்வரும் மாநிலங்களுள் எதில் வெப்பமண்டல முட்புதர்க் காடுகளின் பரப்பளவு மிக அதிகமாக உள்ளது?","optionsEn":["Kerala","Rajasthan","Meghalaya","West Bengal"],"optionsTa":["கேரளா","ராஜஸ்தான்","மேகாலயா","மேற்கு வங்காளம்"],"answer":1},{"type":"mcq","en":"Which forest type is characterized by the presence of Rhododendron (Burans) and Oak (Quercus)?","ta":"ரொடோடென்ட்ரான் (பூரான்ஸ்) மற்றும் ஓக் (குவெர்கஸ்) ஆகிய தாவரங்களின் இருப்பால் வகைப்படுத்தப்படும் காட்டு வகை எது?","optionsEn":["Tropical Thorn","Montane Forest","Mangrove","Tropical Dry Deciduous"],"optionsTa":["வெப்பமண்டல முட்புதர்க் காடு","மலைக் காடு (Montane Forest)","சதுப்புநிலக் காடு (Mangrove)","வெப்பமண்டல வறண்ட இலையுதிர்க் காடு"],"answer":1},{"type":"mcq","en":"In Tropical Dry Deciduous forests, what is the primary limiting factor for faunal distribution?","ta":"வெப்பமண்டல வறண்ட இலையுதிர்க் காடுகளில், விலங்குகளின் பரவலுக்கு முதன்மையான கட்டுப்படுத்தும் காரணி எது?","optionsEn":["Extreme cold","Water availability (seasonal drought)","High humidity","Lack of soil nutrients"],"optionsTa":["கடுங்குளிர்","நீர் இருப்பு (பருவகால வறட்சி)","அதிக ஈரப்பதம்","மண் ஊட்டச்சத்துப் பற்றாக்குறை"],"answer":1},{"type":"mcq","en":"Which of the following is NOT a type of forest classified by Champion & Seth?","ta":"சாம்பியன் மற்றும் சேத் வகைப்பாட்டின்படி, கீழ்க்காணும் எது காட்டு வகை அல்ல?","optionsEn":["Tropical Semi-Evergreen","Sub-Alpine","Tropical Monsoon Savanna","Littoral and Swamp"],"optionsTa":["வெப்பமண்டல அரைப் பசுமைமாறாக் காடு","துணை-ஆல்பைன் (Sub-Alpine)","வெப்பமண்டலப் பருவமழைப் புல்வெளி (Tropical Monsoon Savanna)","கடலோர மற்றும் சதுப்புநிலக் காடு (Littoral and Swamp)"],"answer":2},{"type":"mcq","en":"Which tree species is known as the \"Flame of the Forest\" and is associated with Dry Deciduous forests?","ta":"\"காட்டின் சுடர்\" (Flame of the Forest) என்று அழைக்கப்படும் மற்றும் வறண்ட இலையுதிர்க் காடுகளுடன் தொடர்புடைய மர இனம் எது?","optionsEn":["Butea monosperma (Palash)","Ficus benghalensis (Banyan)","Azadirachta indica (Neem)","Santalum album (Sandalwood)"],"optionsTa":["பியூட்டியா மோனோஸ்பெர்மா (பலாஷ் / முருக்கு)","பைகஸ் பெங்கலென்சிஸ் (ஆலமரம்)","அசாடிராக்டா இண்டிகா (வேம்பு)","சாண்டலம் ஆல்பம் (சந்தனமரம்)"],"answer":0},{"type":"mcq","en":"The \"Lion-tailed Macaque\" is a flagship species of which forest type?","ta":"\"சிங்கவால் குரங்கு\" (Lion-tailed Macaque) எந்தக் காட்டு வகையின் முதன்மைச் சிறப்பினமாகும் (flagship species)?","optionsEn":["Tropical Dry Evergreen","Tropical Wet Evergreen","Thorn Forest","Mangrove"],"optionsTa":["வெப்பமண்டல வறண்ட பசுமைமாறாக் காடு","வெப்பமண்டல ஈரப் பசுமைமாறாக் காடு","முட்புதர்க் காடு","சதுப்புநிலக் காடு"],"answer":1},{"type":"mcq","en":"The \"Hoolock Gibbon\" is the only ape in India, found primarily in:","ta":"இந்தியாவில் காணப்படும் ஒரே குரங்கினமான (ape) \"ஹூலாக் கிப்பன்\" (Hoolock Gibbon) முதன்மையாக எங்கு காணப்படுகிறது?","optionsEn":["Tropical Wet Evergreen Forests of Northeast India","Thorn Forests of Rajasthan","Mangroves of Sundarbans","Alpine Meadows"],"optionsTa":["வடகிழக்கு இந்தியாவின் வெப்பமண்டல ஈரப் பசுமைமாறாக் காடுகள்","ராஜஸ்தானின் முட்புதர்க் காடுகள்","சுந்தரவனச் சதுப்புநிலக் காடுகள்","ஆல்பைன் புல்வெளிகள்"],"answer":0},{"type":"mcq","en":"The \"Great Hornbill\" (Buceros bicornis) is a large bird that requires large nesting trees, typically found in:","ta":"பெரிய கூடு கட்டும் மரங்கள் தேவைப்படும் \"பெரிய இருவாய்ச்சி\" (Great Hornbill - Buceros bicornis) என்ற பெரிய பறவை பொதுவாக எங்கு காணப்படுகிறது?","optionsEn":["Thorn Scrub","Tall Evergreen and Moist Deciduous Forests","Alpine Scrub","Reed beds"],"optionsTa":["முட்புதர்க் காடு","உயரமான பசுமைமாறா மற்றும் ஈர இலையுதிர்க் காடுகள்","ஆல்பைன் புதர்க் காடு","நாணல் படுக்கைகள்"],"answer":1},{"type":"mcq","en":"Which of the following is a major threat to the Tropical Evergreen forests of the Western Ghats affecting arboreal fauna?","ta":"மேற்குத் தொடர்ச்சி மலையின் வெப்பமண்டலப் பசுமைமாறாக் காடுகளில் மரவாழ் விலங்குகளைப் பாதிக்கும் முக்கிய அச்சுறுத்தல் எது?","optionsEn":["Overgrazing by camels","Habitat fragmentation due to plantations","Avalanches","High salinity"],"optionsTa":["ஒட்டகங்களால் அதிகப்படியான மேய்ச்சல்","தோட்டங்களால் ஏற்படும் வாழிடத் துண்டாடல்","பனிச்சரிவுகள்","அதிக உப்புத்தன்மை"],"answer":1},{"type":"mcq","en":"Which forest type has the least vertical stratification due to sparse tree cover?","ta":"குறைவான மர அடர்த்தி காரணமாக மிகக் குறைந்த செங்குத்து அடுக்கு அமைப்பைக் கொண்டுள்ள காட்டு வகை எது?","optionsEn":["Tropical Thorn Forest","Tropical Wet Evergreen","Montane Temperate","Semi-evergreen"],"optionsTa":["வெப்பமண்டல முட்புதர்க் காடு","வெப்பமண்டல ஈரப் பசுமைமாறாக் காடு","மலை மிதவெப்பக் காடு","அரைப் பசுமைமாறாக் காடு"],"answer":0},{"type":"mcq","en":"The \"Grizzled Squirrel\" (Ratufa macroura) is endemic to the:","ta":"\"சாம்பல்-வெள்ளை மலை அணில்\" (Grizzled Squirrel - Ratufa macroura) எந்தப் பகுதிக்குரிய அகணிய உயிரியாகும்?","optionsEn":["Southern Western Ghats $(Evergreen/Moist Deciduous)$","Himalayan Alpine","Rajasthan Desert","Andaman Mangroves"],"optionsTa":["தெற்கு மேற்குத் தொடர்ச்சி மலை (பசுமைமாறா / ஈர இலையுதிர்)","இமயமலை ஆல்பைன்","ராஜஸ்தான் பாலைவனம்","அந்தமான் சதுப்புநிலக் காடுகள்"],"answer":0},{"type":"mcq","en":"\"Anogeissus latifolia\" (Axlewood) is a typical species of:","ta":"\"அனோஜெய்ஸஸ் லேடிபோலியா\" (Anogeissus latifolia - அச்சுமரம்) எந்தக் காட்டு வகையின் பொதுவான சிறப்பினமாகும்?","optionsEn":["Tropical Dry Deciduous Forests","Wet Evergreen","Mangrove","Alpine"],"optionsTa":["வெப்பமண்டல வறண்ட இலையுதிர்க் காடுகள்","ஈரப் பசுமைமாறா","சதுப்புநிலக் காடு","ஆல்பைன்"],"answer":0},{"type":"mcq","en":"The \"Nicobar Megapode\" (a bird that builds nest mounds) is found in:","ta":"கூடு மேடுகளைக் கட்டும் \"நிகோபார் மெகாபோட்\" (Nicobar Megapode) என்ற பறவை எங்கு காணப்படுகிறது?","optionsEn":["Littoral and Swamp forests of Nicobar Islands","Himalayan Pine forests","Desert thorn","Freshwater lakes"],"optionsTa":["நிகோபார் தீவுகளின் கடலோர மற்றும் சதுப்புநிலக் காடுகள்","இமயமலை பைன் காடுகள்","பாலைவன முட்புதர்","நன்னீர் ஏரிகள்"],"answer":0},{"type":"mcq","en":"The \"Sloth Bear\" (Melursus ursinus) primarily inhabits:","ta":"$\\text{$கரடி / சோம்பல் கரடி} (Sloth Bear - Melursus ursinus) முதன்மையாக எங்கு வாழ்கிறது?","optionsEn":["Tropical Dry and Moist Deciduous Forests","Alpine Meadows","Mangrove Swamps","Thorn Desert"],"optionsTa":["வெப்பமண்டல வறண்ட மற்றும் ஈர இலையுதிர்க் காடுகள்","ஆல்பைன் புல்வெளிகள்","சதுப்புநிலச் சதுப்புகள்","முட்புதர் பாலைவனம்"],"answer":0},{"type":"mcq","en":"The \"Indian Chevrotain\" (Mouse Deer) is a shy, nocturnal species found in:","ta":"நாணமும் இரவாடும் இயல்பும் கொண்ட \"இந்தியச் செவ்ரோடைன்\" (எலி மான் - Indian Chevrotain) எங்கு காணப்படுகிறது?","optionsEn":["Dense undergrowth of Tropical $Evergreen/Deciduous$ forests","Open Thorn scrub","Alpine rocks","Mangrove roots"],"optionsTa":["வெப்பமண்டலப் பசுமைமாறா / இலையுதிர்க் காடுகளின் அடர்ந்த அடித்தாவரப் பகுதி","திறந்த முட்புதர்க் காடு","ஆல்பைன் பாறைகள்","சதுப்புநில வேர்கள்"],"answer":0},{"type":"mcq","en":"The African antelope Oryx is a successful desert mammal primarily because it:","ta":"ஆப்பிரிக்க மானினமான ஓரிக்ஸ் (Oryx) வெற்றிகரமான பாலைவனப் பாலூட்டியாகத் திகழ்வதற்கு முதன்மைக் காரணம் எது?","optionsEn":["Has highly active sweat glands to cool down","Drinks water constantly from desert oases","Reduces its metabolic rate and stores heat in its body during the day","Migrates to cooler climates daily"],"optionsTa":["குளிர்விக்க அதிகச் செயல்பாடு கொண்ட வியர்வைச் சுரப்பிகளைக் கொண்டுள்ளது","பாலைவனச் சோலைகளிலிருந்து தொடர்ந்து தண்ணீர் குடிக்கிறது","பகலில் வளர்சிதை மாற்ற விகிதத்தைக் குறைத்து உடலில் வெப்பத்தைச் சேமிக்கிறது","தினமும் குளிர்ச்சியான பகுதிகளுக்கு இடம் பெயர்கிறது"],"answer":2},{"type":"mcq","en":"How do desert animals like rabbits and turtles primarily obtain water?","ta":"முயல்கள் மற்றும் ஆமைகள் போன்ற பாலைவன விலங்குகள் முதன்மையாக எவ்வாறு நீரைப் பெறுகின்றன?","optionsEn":["From metabolic water produced in mitochondria","From the blood of their prey","From succulent plants","By absorbing atmospheric moisture through the skin"],"optionsTa":["மைட்டோகாண்ட்ரியாவில் உற்பத்தியாகும் வளர்சிதை மாற்ற நீரிலிருந்து","தங்கள் இரையின் இரத்தத்திலிருந்து","சதைப்பற்றுள்ள தாவரங்களிலிருந்து","தோலின் வழியே வளிமண்டல ஈரப்பதத்தை உறிஞ்சுவதன் மூலம்"],"answer":2},{"type":"mcq","en":"The rodent Jerboas can survive without drinking water by relying solely on water obtained from:","ta":"ஜெர்போவா (Jerboas) என்ற கொறிக்கும் விலங்கு தண்ணீர் குடிக்காமல், எதிலிருந்து பெறப்படும் நீரை மட்டுமே நம்பி வாழ முடியும்?","optionsEn":["Succulent plants","Dry seeds","Insect blood","Water holes"],"optionsTa":["சதைப்பற்றுள்ள தாவரங்கள்","உலர்ந்த விதைகள்","பூச்சிகளின் இரத்தம்","நீர் நிலைகள் / குட்டைகள்"],"answer":1},{"type":"mcq","en":"The skin of the spiny lizard Moloch horridus is characterized as \"hygroscopic,\" meaning it:","ta":"முள்ளெலிப் பல்லியான மோலோக் ஹாரிடஸின் (Moloch horridus) தோல் \"ஹைக்ரோஸ்கோபிக்\" (நீர் உறிஞ்சும் தன்மை கொண்டது) எனக் குறிப்பிடப்படுவதன் பொருள்:","optionsEn":["Secretes excess water","Absorbs water from the atmosphere like blotting paper","Stores water in the intestines","Reflects sunlight to prevent heat absorption"],"optionsTa":["அதிகப்படியான நீரை வெளியேற்றுகிறது","மை ஒற்றும் தாள் போல வளிமண்டலத்திலிருந்து நீரை உறிஞ்சுகிறது","குடலில் நீரைச் சேமிக்கிறது","வெப்பத்தை உறிஞ்சுவதைத் தடுக்க சூரிய ஒளியை எதிரொளிக்கிறது"],"answer":1},{"type":"mcq","en":"In a camel's stomach, water is stored in specialized structures called:","ta":"ஒட்டகத்தின் வயிற்றில், நீர் எந்தச் சிறப்பு அமைப்புகளில் சேமிக்கப்படுகிறது?","optionsEn":["Hygroscopic cells","Water cells in the rumen","Intestinal diverticula","Metabolic vacuoles"],"optionsTa":["ஹைக்ரோஸ்கோபிக் செல்கள்","ருமன் பகுதியில் உள்ள நீர்ச் செல்கள் (Water cells in the rumen)","குடல் டைவர்டிகுலா","வளர்சிதை மாற்ற நுண்குமிழ்கள்"],"answer":1},{"type":"mcq","en":"Desert birds like the zebra finch and lark survive indefinitely without drinking water. This is an example of:","ta":"ஜீப்ரா பின்ச் மற்றும் லார்க் போன்ற பாலைவனப் பறவைகள் தண்ணீர் குடிக்காமல் காலவரையின்றி வாழ்கின்றன. இது எதற்கு எடுத்துக்காட்டு?","optionsEn":["Hygroscopic adaptation","Intestinal storage","\"No drinks\" adaptation","Hyperthermia"],"optionsTa":["ஹைக்ரோஸ்கோபிக் தகவமைப்பு","குடல் சேமிப்பு","\"குடிக்காத\" தகவமைப்பு (\"No drinks\" adaptation)","ஹைப்பர்தெர்மியா (Hyperthermia)"],"answer":2},{"type":"mcq","en":"Carnivorous desert animals primarily solve their water problem by:","ta":"ஊன்உண்ணிப் பாலைவன விலங்குகள் தங்கள் நீர் தேவையை முதன்மையாக எவ்வாறு பூர்த்தி செய்கின்றன?","optionsEn":["Eating dry seeds","Getting water from the blood of their prey","Absorbing atmospheric moisture","Storing water in their water cells"],"optionsTa":["உலர்ந்த விதைகளை உண்பதன் மூலம்","தங்கள் இரையின் இரத்தத்திலிருந்து நீரைப் பெறுவதன் மூலம்","வளிமண்டல ஈரப்பதத்தை உறிஞ்சுவதன் மூலம்","தங்கள் நீர்ச் செல்களில் நீரைச் சேமிப்பதன் மூலம்"],"answer":1},{"type":"mcq","en":"At night, a camel's body temperature can drop to which level to conserve water?","ta":"நீரைச் சேமிப்பதற்காக இரவில் ஒட்டகத்தின் உடல் வெப்பநிலை எந்த அளவுக்குக் குறையலாம்?","optionsEn":["33.8^$\\circ C$","36.5^$\\circ C$","40.6^$\\circ C$","25.0^$\\circ C$"],"optionsTa":["$33.8^\\circC$","$36.5^\\circC$","$40.6^\\circC$","$25.0^\\circC$"],"answer":0},{"type":"mcq","en":"The term \"hyperthermia,\" as used in the text regarding the Oryx, refers to:","ta":"ஓரிக்ஸ் தொடர்பாகப் பாடத்தில் பயன்படுத்தப்பட்டுள்ள \"ஹைப்பர்தெர்மியா\" (hyperthermia) என்ற சொல் எதைக் குறிக்கிறது?","optionsEn":["A dangerously low body temperature","A substantial rise in body temperature during the day","The ability to absorb water through the skin","The production of metabolic water"],"optionsTa":["ஆபத்தான அளவு குறைந்த உடல் வெப்பநிலை","பகலில் உடல் வெப்பநிலையில் ஏற்படும் குறிப்பிடத்தக்க உயர்வு","தோலின் வழியே நீரை உறிஞ்சும் திறன்","வளர்சிதை மாற்ற நீரின் உற்பத்தி"],"answer":1},{"type":"mcq","en":"Which of the following animals is explicitly mentioned as depending on metabolic water?","ta":"கீழ்க்காணும் விலங்குகளுள் எது வளர்சிதை மாற்ற நீரைச் சார்ந்திருப்பதாகத் தெளிவாகக் குறிப்பிடப்பட்டுள்ளது?","optionsEn":["Moloch horridus","Uromastyx","Kangaroo rats","Jerboas"],"optionsTa":["மோலோக் ஹாரிடஸ்","யூரோமாஸ்டிக்ஸ்","கங்காரு எலிகள் (Kangaroo rats)","ஜெர்போவாக்கள்"],"answer":2},{"type":"mcq","en":"The primary reason desert rodents have no sweat glands is to:","ta":"பாலைவனக் கொறிக்கும் விலங்குகளுக்கு வியர்வைச் சுரப்பிகள் இல்லாததற்கான முதன்மைக் காரணம்:","optionsEn":["Prevent evaporation and conserve water","Increase their metabolic rate","Allow for hyperthermia","Absorb water from the atmosphere"],"optionsTa":["ஆவியாதலைத் தடுத்து நீரைச் சேமிக்க","வளர்சிதை மாற்ற விகிதத்தை அதிகரிக்க","ஹைப்பர்தெர்மியாவை அனுமதிக்க","வளிமண்டலத்திலிருந்து நீரை உறிஞ்ச"],"answer":0},{"type":"mcq","en":"What is the specific function of the water cells in the camel's stomach?","ta":"ஒட்டகத்தின் வயிற்றில் உள்ள நீர்ச் செல்களின் குறிப்பிட்ட செயல்பாடு என்ன?","optionsEn":["To digest tough desert vegetation","To store water","To produce metabolic water","To absorb heat"],"optionsTa":["கடினமான பாலைவனத் தாவரங்களைச் செரிக்க","நீரைச் சேமிக்க","வளர்சிதை மாற்ற நீரை உற்பத்தி செய்ய","வெப்பத்தை உறிஞ்ச"],"answer":1},{"type":"mcq","en":"Which desert animal is known to store water in its intestine?","ta":"தன் குடலில் நீரைச் சேமித்து வைக்கும் பாலைவன விலங்கு எது என அறியப்படுகிறது?","optionsEn":["Camel","Kangaroo rat","Uromastyx lizard","Jerboas"],"optionsTa":["ஒட்டகம்","கங்காரு எலி","யூரோமாஸ்டிக்ஸ் பல்லி (Uromastyx lizard)","ஜெர்போவா"],"answer":2},{"type":"mcq","en":"Which of the following statements about the camel's water intake is true according to the text?","ta":"ஒட்டகத்தின் நீர் உட்கொள்ளல் குறித்த கீழ்க்காணும் கூற்றுகளுள் பாடத்தின்படி எது உண்மை?","optionsEn":["It drinks only small amounts of water frequently","It can drink 40 liters of water in 10 minutes","It cannot drink water if it is salty","It gets all its water from metabolic processes"],"optionsTa":["அது அடிக்கடி சிறிய அளவு நீரை மட்டுமே குடிக்கிறது","அதனால் 10 நிமிடங்களில் 40 லிட்டர் தண்ணீர் குடிக்க முடியும்","தண்ணீர் உப்பாக இருந்தால் அதனால் குடிக்க முடியாது","அதற்குத் தேவையான அனைத்து நீரும் வளர்சிதை மாற்றச் செயல்முறைகளிலிருந்து கிடைக்கிறது"],"answer":1},{"type":"mcq","en":"What happens to the body temperature of the Oryx during the day?","ta":"பகல் நேரத்தில் ஓரிக்ஸின் உடல் வெப்பநிலைக்கு என்ன நிகழ்கிறது?","optionsEn":["It drops to 33.8^$\\circ C$","It remains constant","It undergoes a substantial rise (hyperthermia)","It fluctuates wildly every hour"],"optionsTa":["அது $33.8^\\circC$-ஆகக் குறைகிறது","அது சீராக உள்ளது","அதில் குறிப்பிடத்தக்க உயர்வு ஏற்படுகிறது (hyperthermia)","ஒவ்வொரு மணி நேரமும் கடுமையாக மாறுபடுகிறது"],"answer":2},{"type":"mcq","en":"The desert animals get water from \"water holes.\" This is an example of:","ta":"பாலைவன விலங்குகள் \"நீர் நிலைகளிலிருந்து\" (water holes) நீரைப் பெறுகின்றன. இது எதற்கு எடுத்துக்காட்டு?","optionsEn":["Metabolic water","Water getting adaptation","Water conservation adaptation","Heat tolerance adaptation"],"optionsTa":["வளர்சிதை மாற்ற நீர்","நீர் பெறும் தகவமைப்பு (Water getting adaptation)","நீர் சேமிப்புத் தகவமைப்பு","வெப்பத் தாங்கும் தகவமைப்பு"],"answer":1},{"type":"mcq","en":"Which of the following pairs of animal and water adaptation is INCORRECT based on the text?","ta":"பாடத்தின் அடிப்படையில், விலங்கு மற்றும் நீர் தகவமைப்பு ஆகியவற்றின் கீழ்க்காணும் இணைகளுள் எது தவறானது?","optionsEn":["Kangaroo rat – Metabolic water","Uromastyx – Intestinal storage","Moloch horridus – Hygroscopic skin","Camel – Hygroscopic skin"],"optionsTa":["கங்காரு எலி – வளர்சிதை மாற்ற நீர்","யூரோமாஸ்டிக்ஸ் – குடல் சேமிப்பு","மோலோக் ஹாரிடஸ் – ஹைக்ரோஸ்கோபிக் தோல்","ஒட்டகம் – ஹைக்ரோஸ்கோபிக் தோல்"],"answer":3},{"type":"mcq","en":"Which of the following physiological features is absent in desert rodents and ruminants?","ta":"பாலைவனக் கொறிக்கும் விலங்குகள் மற்றும் அசைபோடும் விலங்குகளில் (ruminants) இல்லாத உடலியல் பண்பு எது?","optionsEn":["Metabolic water production","Intestinal storage","Sweat glands","Water cells"],"optionsTa":["வளர்சிதை மாற்ற நீர் உற்பத்தி","குடல் சேமிப்பு","வியர்வைச் சுரப்பிகள்","நீர்ச் செல்கள்"],"answer":2},{"type":"mcq","en":"The African antelope Oryx conserves water by adopting which specific physiological strategy?","ta":"ஆப்பிரிக்க மானினமான ஓரிக்ஸ் எந்தக் குறிப்பிட்ட உடலியல் உத்தியைப் பின்பற்றி நீரைச் சேமிக்கிறது?","optionsEn":["Storing water in its rumen","Reducing its metabolic rate","Absorbing water through hygroscopic skin","Sealing its burrow during the day"],"optionsTa":["தன் ருமனில் நீரைச் சேமித்தல்","தன் வளர்சிதை மாற்ற விகிதத்தைக் குறைத்தல்","ஹைக்ரோஸ்கோபிக் தோலின் வழியே நீரை உறிஞ்சுதல்","பகலில் தன் வளைக்குள் அடைத்துக்கொள்ளுதல்"],"answer":1},{"type":"mcq","en":"Which of the following is NOT listed in the text as a method of \"Water Getting\" for desert animals?","ta":"பாலைவன விலங்குகளுக்கான \"நீர் பெறும்\" (Water Getting) முறையாகப் பாடத்தில் பட்டியலிடப்படாதது எது?","optionsEn":["Water from blood","Water from seeds","Water from metabolic by-products","Water synthesis via protein breakdown"],"optionsTa":["இரத்தத்திலிருந்து நீர்","விதைகளிலிருந்து நீர்","வளர்சிதை மாற்றத் துணைப் பொருட்களிலிருந்து நீர்","புரதச் சிதைவின் மூலம் நீர் தொகுப்பு"],"answer":3},{"type":"mcq","en":"The water present in succulent plants is a primary source of water for which animals?","ta":"சதைப்பற்றுள்ள தாவரங்களில் உள்ள நீர் எந்த விலங்குகளுக்கு முதன்மை நீர் ஆதாரமாக உள்ளது?","optionsEn":["Rabbits and turtles","Jerboas and ants","Camels and Oryx","Moloch horridus and Uromastyx"],"optionsTa":["முயல்கள் மற்றும் ஆமைகள்","ஜெர்போவாக்கள் மற்றும் எறும்புகள்","ஒட்டகங்கள் மற்றும் ஓரிக்ஸ்","மோலோக் ஹாரிடஸ் மற்றும் யூரோமாஸ்டிக்ஸ்"],"answer":0},{"type":"mcq","en":"Carnivorous desert animals primarily satisfy their water requirements by:","ta":"ஊன்உண்ணிப் பாலைவன விலங்குகள் தங்கள் நீர் தேவைகளை முதன்மையாக எவ்வாறு பூர்த்தி செய்கின்றன?","optionsEn":["Drinking from water holes","Consuming dry seeds","Getting water from the blood of their prey","Producing metabolic water"],"optionsTa":["நீர் நிலைகளிலிருந்து குடிப்பதன் மூலம்","உலர்ந்த விதைகளை உட்கொள்வதன் மூலம்","தங்கள் இரையின் இரத்தத்திலிருந்து நீரைப் பெறுவதன் மூலம்","வளர்சிதை மாற்ற நீரை உற்பத்தி செய்வதன் மூலம்"],"answer":2},{"type":"mcq","en":"The skin of the spiny lizard Moloch horridus is described as hygroscopic. This means the skin functions like a blotting paper to:","ta":"முள்ளெலிப் பல்லியான மோலோக் ஹாரிடஸின் தோல் ஹைக்ரோஸ்கோபிக் என விவரிக்கப்படுகிறது. இதன் பொருள், தோல் எதற்கு மை ஒற்றும் தாள் போலச் செயல்படுகிறது?","optionsEn":["Prevent water loss","Absorb water from the atmosphere","Store water for long periods","Reflect intense heat"],"optionsTa":["நீர் இழப்பைத் தடுக்க","வளிமண்டலத்திலிருந்து நீரை உறிஞ்ச","நீண்ட காலத்திற்கு நீரைச் சேமிக்க","கடுமையான வெப்பத்தை எதிரொலிக்க"],"answer":1},{"type":"mcq","en":"Where does a camel store the large quantities of water it drinks?","ta":"ஒட்டகம் தான் குடிக்கும் அதிக அளவு நீரை எங்கு சேமித்து வைக்கிறது?","optionsEn":["In the intestine","In the reticulum","In the 'water cells' in the rumen","In its sweat glands"],"optionsTa":["குடலில்","ரெட்டிகுலத்தில்","ருமனில் உள்ள 'நீர்ச் செல்களில்' ('water cells' in the rumen)","தன் வியர்வைச் சுரப்பிகளில்"],"answer":2},{"type":"mcq","en":"The text notes that a camel can drink how much water in a span of 10 minutes?","ta":"ஒட்டகம் 10 நிமிட இடைவெளியில் எவ்வளவு தண்ணீர் குடிக்க முடியும் எனப் பாடம் குறிப்பிடுகிறது?","optionsEn":["10 litres","20 litres","30 litres","40 litres"],"optionsTa":["10 லிட்டர்","20 லிட்டர்","30 லிட்டர்","40 லிட்டர்"],"answer":3},{"type":"mcq","en":"How does the kangaroo rat manage to live throughout the year without drinking water?","ta":"கங்காரு எலி தண்ணீர் குடிக்காமல் ஆண்டு முழுவதும் எவ்வாறு வாழ முடிகிறது?","optionsEn":["By migrating to water holes","By sealing its burrow by day to keep the chamber moist","By storing water in its intestine","By absorbing water through hygroscopic skin"],"optionsTa":["நீர் நிலைகளுக்கு இடம் பெயர்வதன் மூலம்","அறையை ஈரப்பதமாக வைத்திருக்க பகலில் தன் வளையை மூடிக்கொள்வதன் மூலம்","தன் குடலில் நீரைச் சேமிப்பதன் மூலம்","ஹைக்ரோஸ்கோபிக் தோலின் வழியே நீரை உறிஞ்சுவதன் மூலம்"],"answer":1},{"type":"mcq","en":"During the day, a camel can allow its body temperature to rise to what level without sweating?","ta":"பகல் நேரத்தில், வியர்க்காமல் ஒட்டகத்தின் உடல் வெப்பநிலையை எந்த அளவு வரை உயர அனுமதிக்க முடியும்?","optionsEn":["33.8^$\\circ C$","37.0^$\\circ C$","40.6^$\\circ C$","45.2^$\\circ C$"],"optionsTa":["$33.8^\\circC$","$37.0^\\circC$","$40.6^\\circC$","$45.2^\\circC$"],"answer":2},{"type":"mcq","en":"The ability of the Oryx to store heat in its body during the day, causing a substantial rise in body temperature, is termed:","ta":"பகலில் தன் உடலில் வெப்பத்தைச் சேமித்து, உடல் வெப்பநிலையில் குறிப்பிடத்தக்க உயர்வை ஏற்படுத்தும் ஓரிக்ஸின் திறன் எவ்வாறு அழைக்கப்படுகிறது?","optionsEn":["Hypothermia","Hyperthermia","Homeostasis","Hygroscopy"],"optionsTa":["ஹைப்போதெர்மியா (Hypothermia)","ஹைப்பர்தெர்மியா (Hyperthermia)","ஹோமியோஸ்டாசிஸ் (Homeostasis)","ஹைக்ரோஸ்கோபி (Hygroscopy)"],"answer":1},{"type":"mcq","en":"Which animals depend on the small amount of water arising as a by-product of metabolism?","ta":"வளர்சிதை மாற்றத்தின் துணைப் பொருளாக உருவாகும் சிறிய அளவு நீரைச் சார்ந்திருக்கும் விலங்குகள் எவை?","optionsEn":["Ants and kangaroo rats","Rabbits and turtles","Camels and Oryx","Uromastyx and Moloch horridus"],"optionsTa":["எறும்புகள் மற்றும் கங்காரு எலிகள்","முயல்கள் மற்றும் ஆமைகள்","ஒட்டகங்கள் மற்றும் ஓரிக்ஸ்","யூரோமாஸ்டிக்ஸ் மற்றும் மோலோக் ஹாரிடஸ்"],"answer":0},{"type":"mcq","en":"Which part of the camel's stomach is just before the duodenum?","ta":"ஒட்டகத்தின் வயிற்றில் முன்சிறுகுடலுக்கு (duodenum) உடனடியாக முன்பு உள்ள பகுதி எது?","optionsEn":["Rumen","Reticulum","Abomasum","Oesophagus"],"optionsTa":["ருமன் (Rumen)","ரெட்டிகுலம் (Reticulum)","அபோமாசம் (Abomasum)","உணவுக்குழாய் (Oesophagus)"],"answer":2},{"type":"mcq","en":"According to the text, the water cells in the camel's stomach are used to:","ta":"பாடத்தின்படி, ஒட்டகத்தின் வயிற்றில் உள்ள நீர்ச் செல்கள் எதற்காகப் பயன்படுத்தப்படுகின்றன?","optionsEn":["Digest cellulose","Absorb heat","Store water","Produce metabolic water"],"optionsTa":["செல்லுலோஸைச் செரிக்க","வெப்பத்தை உறிஞ்ச","நீரைச் சேமிக்க","வளர்சிதை மாற்ற நீரை உற்பத்தி செய்ய"],"answer":2},{"type":"mcq","en":"Which of the following statements about the camel's water intake is true?","ta":"ஒட்டகத்தின் நீர் உட்கொள்ளல் குறித்த கீழ்க்காணும் கூற்றுகளுள் எது உண்மை?","optionsEn":["It drinks only small amounts of water frequently","It can drink 40 liters of water in 10 minutes","It cannot drink water if it is salty","It gets all its water from metabolic processes"],"optionsTa":["அது அடிக்கடி சிறிய அளவு நீரை மட்டுமே குடிக்கிறது","அதனால் 10 நிமிடங்களில் 40 லிட்டர் தண்ணீர் குடிக்க முடியும்","தண்ணீர் உப்பாக இருந்தால் அதனால் குடிக்க முடியாது","அதற்குத் தேவையான அனைத்து நீரும் வளர்சிதை மாற்றச் செயல்முறைகளிலிருந்து கிடைக்கிறது"],"answer":1},{"type":"mcq","en":"The Oryx can store heat in its body during the day. This causes:","ta":"ஓரிக்ஸ் பகல் நேரத்தில் தன் உடலில் வெப்பத்தைச் சேமிக்க முடியும். இது எதை ஏற்படுத்துகிறது?","optionsEn":["A drop in metabolic rate","A substantial rise in body temperature","An increase in sweat production","Water to be stored in the intestine"],"optionsTa":["வளர்சிதை மாற்ற விகிதத்தில் குறைவு","உடல் வெப்பநிலையில் குறிப்பிடத்தக்க உயர்வு","வியர்வை உற்பத்தியில் அதிகரிப்பு","குடலில் நீர் சேமிக்கப்படுதல்"],"answer":1}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() { if (typeof mediumZoom !== "undefined") { mediumZoom(".img-zoom-wrapper img, .review-question-img", { background: "rgba(0,0,0,0.9)", margin: 20 }); } }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? (q.en || q.ta) : (q.ta || q.en); }
+    function getCurrentOptions(q) { var a = currentLanguage === "en" ? q.optionsEn : q.optionsTa; var b = currentLanguage === "en" ? q.optionsTa : q.optionsEn; var arr = (a && a.some(function(o){ return o; })) ? a.slice() : (b || []).slice(); while(arr.length && !String(arr[arr.length-1] || '').trim()) arr.pop(); return arr.map(function(o){ return String(o || '').replace(/\s*\(correc?t+\)\s*$/i, '').replace(/\s+correc?t\s*$/i, ''); }); }
+        // V216: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        // V217: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        function qbDirectionFor(idx){ var n = idx + 1; function dirOf(o){ return currentLanguage === "en" ? (o.directionEn || o.direction || "") : (o.directionTa || o.directionEn || o.direction || ""); } var own = dirOf(QUESTIONS[idx] || {}); if(own) return { text: own, range: (QUESTIONS[idx]||{}).directionRange || "" }; for(var j=0;j<QUESTIONS.length;j++){ var o = QUESTIONS[j] || {}; var txt = dirOf(o); if(!txt) continue; var m = String(o.directionRange || "").match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(!m) m = String(txt).match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(m && n >= parseInt(m[1],10) && n <= parseInt(m[2],10)) return { text: txt, range: o.directionRange || ("Q"+m[1]+"-Q"+m[2]) }; } return { text: "", range: "" }; }
+        function qbFixMangledTextDollar(s){ if(!s || s.indexOf(String.fromCharCode(36))<0) return s; var out=String(s); var cmd='(?:text|mathrm|textbf|textit|emph|mathbf)'; var BS=String.fromCharCode(92); var re1=new RegExp(BS+String.fromCharCode(36)+' *'+BS+BS+cmd+BS+String.fromCharCode(123)+BS+String.fromCharCode(36)+' *([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re1,'$1'); var re2=new RegExp(BS+String.fromCharCode(36)+BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125)+BS+String.fromCharCode(36),'g'); out=out.replace(re2,'$1'); var re3=new RegExp(BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re3,'$1'); return out; }
+        // V218: $...$ with NO maths character inside is not maths (Match: $m - 1.$ , $A-4, B-1, C-2, D-3$). Unwrap to plain text.
+        function qbIsFakeMath(inner){ var s=String(inner||String.fromCharCode(39)+String.fromCharCode(39)).trim(); if(!s) return true; if(s.indexOf(String.fromCharCode(92))>=0) return false; var MATH=String.fromCharCode(94)+String.fromCharCode(95)+String.fromCharCode(61)+String.fromCharCode(43)+String.fromCharCode(42)+String.fromCharCode(47)+String.fromCharCode(60)+String.fromCharCode(62)+String.fromCharCode(124)+String.fromCharCode(123)+String.fromCharCode(125)+String.fromCharCode(91)+String.fromCharCode(93); for(var k=0;k<s.length;k++){ if(MATH.indexOf(s.charAt(k))>=0) return false; } return true; }
+        function qbUnwrapFakeMath(s){ s = qbFixMangledTextDollar(s); if(!s || s.indexOf(String.fromCharCode(36))<0) return s; return String(s).replace(/\$[^$\n]+\$/g, function(m){ var inner=m.slice(1,-1); if(qbIsFakeMath(inner)) return inner; return m; }); }
+    function qbFixUnpairedDollar(s){ if(!s || s.indexOf(String.fromCharCode(36)) < 0) return s; var str = String(s), count = 0, lastIdx = -1; for(var i = 0; i < str.length; i++){ if(str[i] === String.fromCharCode(36) && (i === 0 || str[i-1] !== String.fromCharCode(92))){ count++; lastIdx = i; } } if(count % 2 === 1 && lastIdx >= 0){ var tail = str.slice(lastIdx + 1, lastIdx + 13); if(/[<>=+\-*/^\\]/.test(tail)) str = str.slice(0, lastIdx) + str.slice(lastIdx + 1); } return str; } // V196: lone $ never renders as maths - drop it
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        // V210: ### = line break in question text too (letters).
+        out = out.replace(/\s*###\s*/g, '<br>').replace(/\s*\[PARA\]\s*/g, '<br><br>');
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/\s+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 4) rows.push([(cells[0] + ' ' + cells[1]).trim(), (cells[2] + ' ' + cells[3]).trim()]); // V226: stored table row is [marker, text, marker, text] — keep BOTH pairs
+                else if (cells.length === 3 && cells[1] === '') rows.push([cells[0], cells[2]]); // old spacer table
+                else if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        function qbSplitMatchMarker(c){ var s=String(c || '').trim(); var sp=s.indexOf(' '); if(sp<=0) return ['',s]; var tok=s.slice(0,sp); var core=tok; if(core.charAt(0)==='(') core=core.slice(1); var last=core.charAt(core.length-1); if(last===')' || last==='.') core=core.slice(0,-1); if(!core) return ['',s]; var isNum=true; for(var k=0;k<core.length;k++){ if(core.charAt(k)<'0' || core.charAt(k)>'9'){ isNum=false; break; } } if(isNum) return [tok,s.slice(sp+1).trim()]; if(core.length===1){ var code=core.charCodeAt(0); if((code>=65 && code<=69) || (code>=97 && code<=101) || (code>=2949 && code<=2952)) return [tok,s.slice(sp+1).trim()]; } var low=core.toLowerCase(); if(low==='i' || low==='ii' || low==='iii' || low==='iv' || low==='v') return [tok,s.slice(sp+1).trim()]; return ['',s]; }
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br><br>';
+        out += "<table style='width:100%; border-collapse:collapse; table-layout:fixed;'>";
+        out += "<colgroup><col style='width:2.4em'><col style='width:46%'><col style='width:2.4em'><col></colgroup>";
+        out += "<tr><td colspan='2' style='padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td colspan='2' style='padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) { var L = qbSplitMatchMarker(rows[ri][0]); var R = qbSplitMatchMarker(rows[ri][1]); out += "<tr><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + L[0] + "</td><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + L[1] + "</td><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + R[0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + R[1] + "</td></tr>"; }
+        out += '</table>';
+        return out;
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(txt))); // V218
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const _qbDir = qbDirectionFor(currentIndex); const dirText = _qbDir.text; const dirRange = _qbDir.range; // V216
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${dirRange ? 'Directions (' + dirRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(qbUnwrapFakeMath(txt));
+            if (_tbl) { displayTxt = _tbl; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(opt)))}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        // V202: re-tapping the selected option KEEPS it selected (see selectOption).
+        userAnswers[currentIndex] = optIndex;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${qbUnwrapFakeMath(optsArray[idx])}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const _qbDirR = qbDirectionFor(i); const dirTextR = _qbDirR.text; const dirRangeR = _qbDirR.range; // V216
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${dirRangeR ? 'Directions (' + dirRangeR + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(qbUnwrapFakeMath(txt)) || qbUnwrapFakeMath(txt)) : qbUnwrapFakeMath(txt);
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-line;">Q${i+1}. ${displayTxtR}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        // V202: save the per-question answers so a later review open (?review=true)
+        // can restore them. This key was read by checkForReview but NEVER saved.
+        try { localStorage.setItem("reviewAnswers", JSON.stringify(userAnswers)); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++; // V200: -1/undefined are skipped, not wrong (same as confirmLeaveResult)
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    // V202: the review path was defined but never called, so ?review=true never restored answers.
+    if (new URLSearchParams(window.location.search).get("review") === "true") { checkForReview(); }
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        // V202: an empty injected array must NOT wipe good in-memory answers.
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers) && injectedAnswers.length > 0) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
