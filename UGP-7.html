@@ -29,14 +29,14 @@
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
     <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
     <style>
-        html { font-size: 15px; }
-        .institute-name { font-size: calc(15px * 1.8) !important; }
-        .qb-sec-chip { font-size: calc(15px * 0.8) !important; }
-        .option-item { font-size: calc(13px * 0.95) !important; }
-        .review-card .question-text { font-size: calc(15px * 1.15) !important; }
-        .review-card .option-item { font-size: calc(13px * 0.95) !important; }
-        .review-card .option-item .marker { font-size: calc(13px * 0.875) !important; }
-        .review-card .your-answer, .review-card .correct-answer { font-size: calc(15px * 0.8125); }
+        html { font-size: 16px; }
+        .institute-name { font-size: calc(16px * 1.8) !important; }
+        .qb-sec-chip { font-size: calc(16px * 0.8) !important; }
+        .option-item { font-size: calc(19px * 0.95) !important; }
+        .review-card .question-text { font-size: calc(16px * 1.15) !important; }
+        .review-card .option-item { font-size: calc(19px * 0.95) !important; }
+        .review-card .option-item .marker { font-size: calc(19px * 0.875) !important; }
+        .review-card .your-answer, .review-card .correct-answer { font-size: calc(16px * 0.8125); }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
         body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
@@ -139,7 +139,7 @@
     <div id="quizContainer" style="display: none;">
         <div class="header-bar">
             <div class="candidate-badge" id="quizCandidateName">Candidate</div>
-            <div class="timer-box" id="timerDisplay">15:00</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
             <div class="top-buttons">
                 <div id="topClearBtnContainer"></div>
                 <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="display: none;">தமிழ்</button>
@@ -221,7 +221,7 @@
         date: "14/12/2026",
         subject: "UGTRB PHYSICS",
         topic: "8–OPTICS & SPECTROSCOPY",
-        duration: "15",
+        duration: "30",
         totalMarks: "0",
         negativeMark: 0,
     };
