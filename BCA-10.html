@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>BCA-10 - 8-15 DEC CA (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        html { font-size: 15px; }
+        .institute-name { font-size: calc(15px * 1.8) !important; }
+        .qb-sec-chip { font-size: calc(15px * 0.8) !important; }
+        .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .question-text { font-size: calc(15px * 1.15) !important; }
+        .review-card .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .option-item .marker { font-size: calc(16px * 0.875) !important; }
+        .review-card .your-answer, .review-card .correct-answer { font-size: calc(15px * 0.8125); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-wrap; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; }
+        .qb-match-table td, .qb-match-table th { white-space: pre-wrap; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: pre-wrap !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-wrap !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        #qbZoomOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 100000; display: none; flex-direction: column; align-items: center; justify-content: center; }
+        .qb-zoom-bar { display: flex; gap: 10px; align-items: center; padding: 10px; }
+        .qb-zoom-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-light); background: #0f2b1f; color: var(--text-primary); font-size: 20px; font-weight: 800; cursor: pointer; }
+        .qb-zoom-pct { color: #fcd34d; font-weight: 800; min-width: 56px; text-align: center; }
+        .qb-zoom-stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+        .qb-zoom-img { max-width: 94vw; max-height: 80vh; object-fit: contain; cursor: grab; will-change: transform; }
+        .qb-zoom-hint { color: #a7f3d0; font-size: 12px; padding: 8px 10px; text-align: center; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">15:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="display: none;">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> BCA-10 - CURRENT AFFAIRS</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "CURRENT AFFAIRS",
+        testNo: "BCA-10",
+        date: "18/12/2026",
+        subject: "CURRENT AFFAIRS",
+        topic: "8-15 DEC CA",
+        duration: "15",
+        totalMarks: "0",
+        negativeMark: 0.25,
+    };
+let QUESTIONS = [{"type":"mcq","en":"Name India's first fully electric hydrofoil passenger vessel, inaugurated by Maharashtra Chief Minister Devendra Fadnavis on 5 December 2026 at the Gateway of India, Mumbai.","ta":"5 டிசம்பர் 2026 அன்று மும்பை கேட்வே ஆஃப் இந்தியா பகுதியில் மகாராஷ்டிர முதலமைச்சர் தேவேந்திர ஃபட்னாவிஸால் தொடங்கி வைக்கப்பட்ட, இந்தியாவின் முதல் முழு மின்சார ஹைட்ரோஃபாயில் பயணிகள் கப்பலின் பெயர் என்ன?","optionsEn":["Jalyaan","Sagaryaan","Urjayaan","Neeryaan","Devyaan"],"optionsTa":["ஜல்யான் (Jalyaan)","சாகர்யான் (Sagaryaan)","உர்ஜாயான் (Urjayaan)","நீர்யான் (Neeryaan)","தேவ்யான் (Devyaan)"],"answer":4},{"type":"mcq","en":"Which of the following is NOT included in the United Nations Educational, Scientific and Cultural Organization (UNESCO)'s Representative List of the Intangible Cultural Heritage of Humanity from India?","ta":"இந்தியாவிலிருந்து யுனெஸ்கோவின் (UNESCO) மனிதகுலத்தின் அருவமான கலாச்சாரப் பாரம்பரியப் பிரதிநிதித்துவப் பட்டியலில் (Representative List of the Intangible Cultural Heritage of Humanity) பின்வருவனவற்றுள் எது சேர்க்கப்படவில்லை?","optionsEn":["Yoga","Garba of Gujarat","Durga Puja in Kolkata","Bharatanatyam","Kumbh Mela"],"optionsTa":["யோகா (Yoga)","குஜராத்தின் கர்பா (Garba of Gujarat)","கொல்கத்தாவின் துர்கா பூஜை (Durga Puja in Kolkata)","பரதநாட்டியம் (Bharatanatyam)","கும்பமேளா (Kumbh Mela)"],"answer":3},{"type":"mcq","en":"In December 2026, the Bank of Maharashtra (BoM) introduced which account specifically designed for pet parents to manage daily expenses, build emergency savings and grow long-term wealth for their pets?","ta":"டிசம்பர் 2026-இல், செல்லப்பிராணிகளின் அன்றாடச் செலவுகளை நிர்வகிக்கவும், அவசரகாலச் சேமிப்பை உருவாக்கவும், நீண்டகாலச் செல்வத்தை வளர்க்கவும் செல்லப்பிராணிகளை வளர்ப்பவர்களுக்காக பிரத்யேகமாக வடிவமைக்கப்பட்ட எந்தக் கணக்கை பேங்க் ஆஃப் மகாராஷ்டிரா (BoM) அறிமுகப்படுத்தியது?","optionsEn":["PetCare Account","PawSecure Account","FurEver Account","PetNest Account","PawPlus Account"],"optionsTa":["பெட்கேர் கணக்கு (PetCare Account)","பாசெக்யூர் கணக்கு (PawSecure Account)","ஃபர்எவர் கணக்கு (FurEver Account)","பெட்நெஸ்ட் கணக்கு (PetNest Account)","பாபிளஸ் கணக்கு (PawPlus Account)"],"answer":2},{"type":"mcq","en":"Name the former Managing Director of the International Monetary Fund (IMF) and current President of the European Central Bank (ECB) who was selected as the new Chair of the World Economic Forum (WEF) in December 2026.","ta":"டிசம்பர் 2026-இல் உலகப் பொருளாதார மன்றத்தின் (WEF) புதிய தலைவராகத் தேர்ந்தெடுக்கப்பட்ட, சர்வதேச நாணய நிதியத்தின் (IMF) முன்னாள் நிர்வாக இயக்குநரும் ஐரோப்பிய மத்திய வங்கியின் (ECB) தற்போதைய தலைவருமானவர் யார்?","optionsEn":["Kristalina Georgieva","Ngozi Okonjo-Iweala","Janet Yellen","Christine Lagarde","Ursula von der Leyen"],"optionsTa":["கிறிஸ்டலினா ஜார்ஜீவா (Kristalina Georgieva)","ந்கோசி ஒகோன்ஜோ-இவியாலா (Ngozi Okonjo-Iweala)","ஜேனட் யெலன் (Janet Yellen)","கிறிஸ்டின் லகார்ட் (Christine Lagarde)","உர்சுலா வான் டெர் லேயன் (Ursula von der Leyen)"],"answer":3},{"type":"mcq","en":"How many member nations does the United Nations Educational, Scientific and Cultural Organization (UNESCO) have, as of December 2026?","ta":"டிசம்பர் 2026 நிலவரப்படி, ஐக்கிய நாடுகளின் கல்வி, அறிவியல் மற்றும் கலாச்சார அமைப்பில் (UNESCO) எத்தனை உறுப்பு நாடுகள் உள்ளன?","optionsEn":["189","194","192","190","188"],"optionsTa":["189","194","192","190","188"],"answer":1},{"type":"mcq","en":"Name the Union Health Minister who launched the \"Swasthya Sangam\" digital platform for Allied and Healthcare Professionals on 7 December 2026.","ta":"7 டிசம்பர் 2026 அன்று துணை மற்றும் சுகாதாரப் பணியாளர்களுக்காக \"ஸ்வஸ்த்ய சங்கம்\" (Swasthya Sangam) டிஜிட்டல் தளத்தைத் தொடங்கி வைத்த மத்திய சுகாதார அமைச்சர் யார்?","optionsEn":["Mansukh Mandaviya","Jagat Prakash (J.P.) Nadda","Ashwini Vaishnaw","Dharmendra Pradhan","Piyush Goyal"],"optionsTa":["மன்சுக் மாண்டவியா (Mansukh Mandaviya)","ஜெகத் பிரகாஷ் (ஜே.பி.) நட்டா (Jagat Prakash (J.P.) Nadda)","அஸ்வினி வைஷ்ணவ் (Ashwini Vaishnaw)","தர்மேந்திர பிரதான் (Dharmendra Pradhan)","பியூஷ் கோயல் (Piyush Goyal)"],"answer":1},{"type":"mcq","en":"Mention the country that declared itself Ebola-free on 7 December 2026 after recording 42 consecutive days without new infections of the Bundibugyo Ebola virus.","ta":"புண்டிபுக்யோ எபோலா வைரஸின் புதிய தொற்றுகள் ஏதுமின்றி தொடர்ந்து 42 நாட்கள் பதிவானதைத் தொடர்ந்து, 7 டிசம்பர் 2026 அன்று தன்னை எபோலா இல்லாத நாடாக அறிவித்த நாடு எது?","optionsEn":["Uganda","Nigeria","Switzerland","Democratic Republic of the Congo","South Sudan"],"optionsTa":["உகாண்டா (Uganda)","நைஜீரியா (Nigeria)","சுவிட்சர்லாந்து (Switzerland)","காங்கோ ஜனநாயகக் குடியரசு (Democratic Republic of the Congo)","தெற்கு சூடான் (South Sudan)"],"answer":1},{"type":"mcq","en":"Which of the following financial institutions was NOT included among the seven Indian institutions that signed financing agreements worth USD 1.25 billion with the Asian Infrastructure Investment Bank (AIIB) on 7 December 2026 under the India Climate Mitigation On-Lending Program?","ta":"இந்தியா காலநிலை தணிப்பு மறுகடன் திட்டத்தின் (India Climate Mitigation On-Lending Program) கீழ், 7 டிசம்பர் 2026 அன்று ஆசிய உள்கட்டமைப்பு முதலீட்டு வங்கியுடன் (AIIB) 1.25 பில்லியன் அமெரிக்க டாலர் மதிப்பிலான நிதியுதவி ஒப்பந்தங்களில் கையெழுத்திட்ட ஏழு இந்திய நிறுவனங்களில் பின்வருவனவற்றுள் எது இடம்பெறவில்லை?","optionsEn":["AU Small Finance Bank","National Bank for Agriculture and Rural Development (NABARD)","Small Industries Development Bank of India (SIDBI)","National Bank for Financing Infrastructure and Development (NaBFID)","India Infrastructure Finance Company Limited (IIFCL)"],"optionsTa":["ஏயு ஸ்மால் ஃபைனான்ஸ் வங்கி (AU Small Finance Bank)","தேசிய வேளாண்மை மற்றும் ஊரக வளர்ச்சி வங்கி (NABARD)","இந்தியச் சிறுதொழில் மேம்பாட்டு வங்கி (SIDBI)","தேசிய உள்கட்டமைப்பு மற்றும் மேம்பாட்டு நிதி வங்கி (NaBFID)","இந்திய உள்கட்டமைப்பு நிதி நிறுவனம் லிமிடெட் (IIFCL)"],"answer":2},{"type":"mcq","en":"On 7 December 2026, the Ministry of Defence (MoD) announced that Wing Commander Khushboo Gupta created history by becoming the first woman officer in the Indian Air Force (IAF) to __________.","ta":"7 டிசம்பர் 2026 அன்று, இந்திய விமானப்படையின் (IAF) முதல் பெண் அதிகாரியாக __________ சாதனை படைத்து விங் கமாண்டர் குஷ்பூ குப்தா வரலாறு படைத்ததாகப் பாதுகாப்பு அமைச்சகம் (MoD) அறிவித்தது.","optionsEn":["Command an Air Force Station","Lead an Overseas Military Exercise","Command an Operational Flying Unit","Head a Flying Training Academy","Command an Air Defence Missile Unit"],"optionsTa":["விமானப்படைத் தளத்திற்குத் தலைமை தாங்குதல் (Command an Air Force Station)","வெளிநாட்டு இராணுவப் பயிற்சிக்குத் தலைமை தாங்குதல் (Lead an Overseas Military Exercise)","செயல்பாட்டுப் பறக்கும் பிரிவுக்குத் தலைமை தாங்குதல் (Command an Operational Flying Unit)","பறக்கும் பயிற்சி அகாடமிக்குத் தலைமை தாங்குதல் (Head a Flying Training Academy)","வான் பாதுகாப்பு ஏவுகணைப் பிரிவுக்குத் தலைமை தாங்குதல் (Command an Air Defence Missile Unit)"],"answer":2},{"type":"mcq","en":"What is the theme of the 2026–2027 International Anti-Corruption Day campaign observed by the United Nations (UN) on 9 December?","ta":"டிசம்பர் 9 அன்று ஐக்கிய நாடுகள் சபையால் (UN) அனுசரிக்கப்படும் 2026–2027 சர்வதேச ஊழல் எதிர்ப்பு தினப் பிரச்சாரத்தின் கருப்பொருள் என்ன?","optionsEn":["United Against Corruption: Building a Better Future","Connecting the Dots: Exposing the Links Between Corruption and Crime","Promoting Integrity for Sustainable Development","Strengthening Transparency and Accountability in Governance","Recovering Assets and Combating Financial Crimes"],"optionsTa":["United Against Corruption: Building a Better Future","Connecting the Dots: Exposing the Links Between Corruption and Crime","Promoting Integrity for Sustainable Development","Strengthening Transparency and Accountability in Governance","Recovering Assets and Combating Financial Crimes"],"answer":1},{"type":"mcq","en":"Who launched the \"Litigation Management Portal\" on 7 December 2026 to strengthen the monitoring, coordination and resolution of government litigation?","ta":"அரசு வழக்குகளைக் கண்காணித்தல், ஒருங்கிணைத்தல் மற்றும் தீர்ப்பதை வலுப்படுத்த 7 டிசம்பர் 2026 அன்று \"வழக்கு மேலாண்மைப் போர்ட்டலை\" (Litigation Management Portal) தொடங்கி வைத்தவர் யார்?","optionsEn":["Kiren Rijiju – Union Minister, Ministry of Parliamentary Affairs","Dr. Jitendra Singh – Union Minister of State (Independent Charge), Ministry of Science and Technology","Arjun Ram Meghwal – Union Minister of State (Independent Charge), Ministry of Law and Justice","Gajendra Singh Shekhawat – Union Minister, Ministry of Culture","Bhupender Yadav – Union Minister, Ministry of Environment, Forest and Climate Change"],"optionsTa":["கிரண் ரிஜிஜு – மத்திய நாடாளுமன்ற விவகாரங்கள் அமைச்சர்","டாக்டர் ஜிதேந்திர சிங் – மத்திய அறிவியல் மற்றும் தொழில்நுட்ப இணை அமைச்சர் (தனிப் பொறுப்பு)","அர்ஜுன் ராம் மேக்வால் – மத்திய சட்டம் மற்றும் நீதி இணை அமைச்சர் (தனிப் பொறுப்பு)","கஜேந்திர சிங் ஷெகாவத் – மத்திய கலாச்சார அமைச்சர்","பூபேந்தர் யாதவ் – மத்திய சுற்றுச்சூழல், வனம் மற்றும் பருவநிலை மாற்றத் துறை அமைச்சர்"],"answer":2},{"type":"mcq","en":"What is the estimated global population of mature snow leopards (Panthera uncia) in the wild, and their conservation status on the International Union for Conservation of Nature (IUCN) Red List, according to the December 2026 assessment?","ta":"டிசம்பர் 2026 மதிப்பீட்டின்படி, இயற்கைச் சூழலில் உள்ள முதிர்ந்த பனிச்சிறுத்தைகளின் (Panthera uncia) மதிப்பிடப்பட்ட உலகளாவிய எண்ணிக்கை மற்றும் பன்னாட்டு இயற்கைப் பாதுகாப்புச் சங்கத்தின் (IUCN) சிவப்புப் பட்டியலில் அவற்றின் பாதுகாப்பு நிலை என்ன?","optionsEn":["5,118 – Endangered","5,618 – Vulnerable","6,118 – Vulnerable","6,618 – Near Threatened","7,118 – Endangered"],"optionsTa":["5,118 – அருகிவரும் நிலை (Endangered)","5,618 – பாதிக்கப்படக்கூடிய நிலை (Vulnerable)","6,118 – பாதிக்கப்படக்கூடிய நிலை (Vulnerable)","6,618 – அச்சுறுத்தலுக்கு அருகிலுள்ள நிலை (Near Threatened)","7,118 – அருகிவரும் நிலை (Endangered)"],"answer":2},{"type":"mcq","en":"Mention the insurance company that signed a Memorandum of Understanding (MoU) with the Digital India BHASHINI Division (DIBD) in December 2026 to promote artificial intelligence (AI)-powered multilingual solutions in the insurance sector.","ta":"காப்பீட்டுத் துறையில் செயற்கை நுண்ணறிவு (AI) சார்ந்த பலமொழித் தீர்வுகளை ஊக்குவிப்பதற்காக டிசம்பர் 2026-இல் டிஜிட்டல் இந்தியா பாஷினி பிரிவுடன் (DIBD) புரிந்துணர்வு ஒப்பந்தத்தில் (MoU) கையெழுத்திட்ட காப்பீட்டு நிறுவனம் எது?","optionsEn":["General Insurance Corporation of India (GIC Re)","New India Assurance Company Limited","United India Insurance Company Limited","National Insurance Company Limited","Life Insurance Corporation of India (LIC)"],"optionsTa":["இந்தியப் பொதுக் காப்பீட்டுக் கழகம் (GIC Re)","நியூ இந்தியா அஷ்யூரன்ஸ் கம்பெனி லிமிடெட்","யுனைடெட் இந்தியா இன்சூரன்ஸ் கம்பெனி லிமிடெட்","நேஷனல் இன்சூரன்ஸ் கம்பெனி லிமிடெட்","இந்திய ஆயுள் காப்பீட்டுக் கழகம் (LIC)"],"answer":4},{"type":"mcq","en":"Identify the country that re-elected Adama Barrow as its President for a third consecutive five-year term following the presidential election held on 5 December 2026.","ta":"5 டிசம்பர் 2026 அன்று நடைபெற்ற அதிபர் தேர்தலைத் தொடர்ந்து, தொடர்ந்து மூன்றாவது ஐந்தாண்டுப் பதவிக்காலத்திற்கு ஆடமா பரோவை (Adama Barrow) தங்கள் அதிபராக மீண்டும் தேர்ந்தெடுத்த நாட்டைக் கண்டறிக.","optionsEn":["Senegal","The Gambia","Guinea-Bissau","Sierra Leone","Liberia"],"optionsTa":["செனகல் (Senegal)","காம்பியா (The Gambia)","கினி-பிசாவு (Guinea-Bissau)","சியரா லியோன் (Sierra Leone)","லைபீரியா (Liberia)"],"answer":1},{"type":"mcq","en":"As of December 2026, who is the Chairman of the Securities and Exchange Board of India (SEBI)?","ta":"டிசம்பர் 2026 நிலவரப்படி, இந்தியப் பங்கு மற்றும் பரிவர்த்தனை வாரியத்தின் (SEBI) தலைவர் யார்?","optionsEn":["Sanjay Malhotra","Ajay Seth","Tuhin Kanta Pandey","Madhabi Puri Buch","Shaktikanta Das"],"optionsTa":["சஞ்சய் மல்ஹோத்ரா (Sanjay Malhotra)","அஜய் சேத் (Ajay Seth)","துஹின் காந்த பாண்டே (Tuhin Kanta Pandey)","மாதபி புரி புச் (Madhabi Puri Buch)","சக்திகாந்த தாஸ் (Shaktikanta Das)"],"answer":2},{"type":"mcq","en":"Identify the correct statements regarding the Prime Minister's Wi-Fi Access Network Interface (PM-WANI), which completed six years of implementation in December 2026.<br>A. The Union Cabinet, chaired by Prime Minister (PM) Narendra Modi, approved the PM-WANI framework on 9 December 2020.<br>B. The framework comprises four components: Public Data Office (PDO), PDO Aggregator (PDOA), App Provider and Central Registry.<br>C. As of 30 November 2026, Delhi recorded the highest number of PM-WANI hotspots, with 2,27,035 hotspots.","ta":"டிசம்பர் 2026-இல் ஆறு ஆண்டுகள் செயல்படுத்தப்பட்டதை நிறைவு செய்த பிரதமரின் வை-ஃபை அணுகல் பிணைய இடைமுகம் (PM-WANI) தொடர்பான சரியான கூற்றுகளைக் கண்டறிக.<br>A. பிரதமர் நரேந்திர மோடி தலைமையிலான மத்திய அமைச்சரவை 9 டிசம்பர் 2020 அன்று PM-WANI கட்டமைப்பிற்கு ஒப்புதல் அளித்தது.<br>B. இக்கட்டமைப்பு நான்கு கூறுகளைக் கொண்டுள்ளது: பொதுத் தரவு அலுவலகம் (PDO), PDO திரட்டி (PDOA), செயலி வழங்குநர் (App Provider) மற்றும் மையப் பதிவேடு (Central Registry).<br>C. 30 நவம்பர் 2026 நிலவரப்படி, தில்லி 2,27,035 ஹாட்ஸ்பாட்களுடன் அதிக எண்ணிக்கையிலான PM-WANI ஹாட்ஸ்பாட்களைப் பதிவு செய்துள்ளது.","optionsEn":["Only A and B","Only A and C","Only B and C","Only C","All A, B and C"],"optionsTa":["A மற்றும் B மட்டும்","A மற்றும் C மட்டும்","B மற்றும் C மட்டும்","C மட்டும்","A, B மற்றும் C அனைத்தும்"],"answer":4},{"type":"mcq","en":"The Financial Action Task Force (FATF) removed several countries from its Grey List: Bulgaria, Côte d'Ivoire, the Democratic Republic of the Congo and Monaco. Which of the following countries was NOT removed?","ta":"நிதி நடவடிக்கை பணிக்குழு (FATF) பல நாடுகளைத் தனது சாம்பல் பட்டியலிலிருந்து (Grey List) நீக்கியது: பல்கேரியா, கோட் டி ஐவரி, காங்கோ ஜனநாயகக் குடியரசு மற்றும் மொனாக்கோ. பின்வரும் நாடுகளில் எது நீக்கப்படவில்லை?","optionsEn":["Bulgaria","Côte d'Ivoire","Democratic Republic of the Congo (DRC)","Monaco","Myanmar"],"optionsTa":["பல்கேரியா (Bulgaria)","கோட் டி ஐவரி (Côte d'Ivoire)","காங்கோ ஜனநாயகக் குடியரசு (DRC)","மொனாக்கோ (Monaco)","மியான்மர் (Myanmar)"],"answer":4},{"type":"mcq","en":"In December 2026, the National Bank for Financing Infrastructure and Development (NaBFID) signed a USD 1 billion clean energy financing partnership with which World Bank Group (WBG) member to support solar power and battery storage projects in India?","ta":"டிசம்பர் 2026-இல், இந்தியாவில் சூரிய மின்சக்தி மற்றும் பேட்டரி சேமிப்புத் திட்டங்களுக்கு ஆதரவளிக்க, உலக வங்கி குழுமத்தின் (WBG) எந்த உறுப்பு அமைப்புடன் தேசிய உள்கட்டமைப்பு மற்றும் மேம்பாட்டு நிதி வங்கி (NaBFID) 1 பில்லியன் அமெரிக்க டாலர் தூய்மையான எரிசக்தி நிதியுதவி கூட்டாண்மையில் கையெழுத்திட்டது?","optionsEn":["International Finance Corporation (IFC)","International Bank for Reconstruction and Development (IBRD)","International Development Association (IDA)","Multilateral Investment Guarantee Agency (MIGA)","International Centre for Settlement of Investment Disputes (ICSID)"],"optionsTa":["சர்வதேச நிதிக் கழகம் (IFC)","சர்வதேச புனரமைப்பு மற்றும் மேம்பாட்டு வங்கி (IBRD)","சர்வதேச மேம்பாட்டுச் சங்கம் (IDA)","பன்முக முதலீட்டு உத்தரவாத நிறுவனம் (MIGA)","முதலீட்டுத் தகராறுகளுக்கான சர்வதேச தீர்வு மையம் (ICSID)"],"answer":3},{"type":"mcq","en":"Name the multilateral development bank that released the \"Asian Development Outlook (ADO) December 2026\", upgrading India's Gross Domestic Product (GDP) growth forecast for Financial Year 2026–27 (FY27) by 10 basis points (bps) to 7.1%.","ta":"2026–27 நிதியாண்டிற்கான (FY27) இந்தியாவின் மொத்த உள்நாட்டு உற்பத்தி (GDP) வளர்ச்சிக் கணிப்பை 10 அடிப்படைப் புள்ளிகள் (bps) உயர்த்தி 7.1% ஆக நிர்ணயித்த $\\text{$ஆசிய வளர்ச்சி முன்னோக்கு டிசம்பர் 2026} (Asian Development Outlook December 2026) அறிக்கையை வெளியிட்ட பலதரப்பு மேம்பாட்டு வங்கியின் பெயர் என்ன?","optionsEn":["World Bank (WB)","International Monetary Fund (IMF)","New Development Bank (NDB)","Asian Infrastructure Investment Bank (AIIB)","Asian Development Bank (ADB)"],"optionsTa":["உலக வங்கி (WB)","சர்வதேச நாணய நிதியம் (IMF)","புதிய மேம்பாட்டு வங்கி (NDB)","ஆசிய உள்கட்டமைப்பு முதலீட்டு வங்கி (AIIB)","ஆசிய வளர்ச்சி வங்கி (ADB)"],"answer":4},{"type":"mcq","en":"As of December 2026, which constituency does Union Minister Jyotiraditya M. Scindia represent in the Lok Sabha?","ta":"டிசம்பர் 2026 நிலவரப்படி, மத்திய அமைச்சர் ஜோதிராதித்ய எம். சிந்தியா மக்களவையில் எந்தத் தொகுதியைப் பிரதிநிதித்துவப்படுத்துகிறார்?","optionsEn":["Guntur, Andhra Pradesh","Vidisha, Madhya Pradesh","Guna, Madhya Pradesh","Porbandar, Gujarat","Agra, Uttar Pradesh"],"optionsTa":["குண்டூர், ஆந்திரப் பிரதேசம்","விதிஷா, மத்தியப் பிரதேசம்","குனா, மத்தியப் பிரதேசம்","போர்பந்தர், குஜராத்","ஆக்ரா, உத்தரப் பிரதேசம்"],"answer":2},{"type":"mcq","en":"In December 2026, the Ministry of Information and Broadcasting (MIB) announced the establishment of two new Regional Offices of the Central Board of Film Certification (CBFC) in which locations?","ta":"டிசம்பர் 2026-இல், மத்திய திரைப்படச் சான்றிதழ் வாரியத்தின் (CBFC) இரண்டு புதிய மண்டல அலுவலகங்களை எந்த இடங்களில் அமைப்பதாகத் தகவல் மற்றும் ஒலிபரப்பு அமைச்சகம் (MIB) அறிவித்தது?","optionsEn":["Jaipur, Rajasthan and Lucknow, Uttar Pradesh","Chandigarh and Ahmedabad, Gujarat","Bhopal, Madhya Pradesh and Patna, Bihar","Dehradun, Uttarakhand and Ranchi, Jharkhand","Shimla, Himachal Pradesh and Panaji, Goa"],"optionsTa":["ஜெய்ப்பூர், ராஜஸ்தான் மற்றும் லக்னோ, உத்தரப் பிரதேசம்","சண்டிகர் மற்றும் அகமதாபாத், குஜராத்","போபால், மத்தியப் பிரதேசம் மற்றும் பாட்னா, பீகார்","டேராடூன், உத்தரகண்ட் மற்றும் ராஞ்சி, ஜார்க்கண்ட்","சிம்லா, இமாச்சலப் பிரதேசம் மற்றும் பனாஜி, கோவா"],"answer":1},{"type":"mcq","en":"In December 2026, the Reserve Bank of India (RBI) issued the Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026, and revised the housing loan limits for Rural Co-operative Banks (RCBs). From which date will the revised RCB norms become effective?","ta":"டிசம்பர் 2026-இல், இந்திய ரிசர்வ் வங்கி (RBI) நிதித் துறையில் செயற்கை நுண்ணறிவின் பொறுப்பான பயன்பாட்டிற்கான வழிகாட்டுதலை (RAAI Guidance) 2026 வெளியிட்டதுடன், ஊரகக் கூட்டுறவு வங்கிகளுக்கான (RCBs) வீட்டுக் கடன் வரம்புகளையும் மாற்றியமைத்தது. மாற்றியமைக்கப்பட்ட RCB விதிமுறைகள் எந்தத் தேதியிலிருந்து நடைமுறைக்கு வரும்?","optionsEn":["1 January 2027","1 February 2027","1 March 2027","1 April 2027","1 July 2027"],"optionsTa":["1 ஜனவரி 2027","1 பிப்ரவரி 2027","1 மார்ச் 2027","1 ஏப்ரல் 2027","1 ஜூலை 2027"],"answer":3},{"type":"mcq","en":"The United Nations Children's Fund (UNICEF) Day is observed annually on 11 December to commemorate the establishment of UNICEF by the United Nations General Assembly (UNGA) in 1946. In which year did UNICEF receive the Nobel Peace Prize for its contributions to children's welfare and international peace?","ta":"1946-இல் ஐக்கிய நாடுகள் பொதுச் சபையால் (UNGA) யுனிசெஃப் (UNICEF) நிறுவப்பட்டதை நினைவுகூரும் வகையில் ஆண்டுதோறும் டிசம்பர் 11 அன்று ஐக்கிய நாடுகளின் சிறுவர் நிதிய தினம் அனுசரிக்கப்படுகிறது. குழந்தைகளின் நலன் மற்றும் சர்வதேச அமைதிக்கான பங்களிப்பிற்காக யுனிசெஃப் எந்த ஆண்டில் அமைதிக்கான நோபல் பரிசைப் பெற்றது?","optionsEn":["1965","1968","1969","1970","1972"],"optionsTa":["1965","1968","1969","1970","1972"],"answer":0},{"type":"mcq","en":"What is the capital of Turkmenistan?","ta":"துர்க்மெனிஸ்தானின் தலைநகரம் எது?","optionsEn":["Tashkent","Dushanbe","Ashgabat","Bishkek","Astana"],"optionsTa":["தாஷ்கண்ட் (Tashkent)","துஷான்பே (Dushanbe)","அஷ்காபாத் (Ashgabat)","பிஷ்கெக் (Bishkek)","அஸ்தானா (Astana)"],"answer":2},{"type":"mcq","en":"In December 2026, President Droupadi Murmu gave assent to which of the following Bills related to delimitation and women's reservation?<br>A. Constitution (132nd Amendment) Bill, 2026<br>B. Delimitation (Second) Bill, 2026<br>C. Union Territories Laws (Amendment) Second Bill, 2026<br>D. Representation of the People (Amendment) Bill, 2026<br>E. Constitution (131st Amendment) Bill, 2026","ta":"டிசம்பர் 2026-இல், தொகுதி மறுவரையறை மற்றும் பெண்கள் இடஒதுக்கீடு தொடர்பான பின்வரும் மசோதாக்களில் எவற்றிற்குக் குடியரசுத் தலைவர் திரௌபதி முர்மு ஒப்புதல் அளித்தார்?<br>A. அரசியலமைப்பு (132-வது திருத்த) மசோதா, 2026<br>B. தொகுதி மறுவரையறை (இரண்டாவது) மசோதா, 2026<br>C. யூனியன் பிரதேசச் சட்டங்கள் (திருத்த) இரண்டாவது மசோதா, 2026<br>D. மக்கள் பிரதிநிதித்துவச் (திருத்த) மசோதா, 2026<br>E. அரசியலமைப்பு (131-வது திருத்த) மசோதா, 2026","optionsEn":["B, D and E only","A, B, C and E only","B, C and E only","A, B, C, D and E","A, B and C only"],"optionsTa":["B, D மற்றும் E மட்டும்","A, B, C மற்றும் E மட்டும்","B, C மற்றும் E மட்டும்","A, B, C, D மற்றும் E","A, B மற்றும் C மட்டும்"],"answer":4},{"type":"mcq","en":"Mark the correct statements regarding Prime Minister Narendra Modi's visit to the Czech Republic from 10 to 11 December 2026.<br>A. India and the Czech Republic set a target of doubling annual bilateral trade from USD 4 billion to USD 8 billion by 2030.<br>B. Both countries signed seven cooperation documents, comprising three Memoranda of Understanding (MoUs), three Letters of Intent (LoIs) and one declaration, covering various sectors.<br>C. Prime Minister Narendra Modi gifted the Czech Prime Minister a book on the Indian footwear brand Bata, honey from the Sundarbans (West Bengal) and a special letter written by Rabindranath Tagore.","ta":"10 முதல் 11 டிசம்பர் 2026 வரை பிரதமர் நரேந்திர மோடி செக் குடியரசிற்கு மேற்கொண்ட பயணம் தொடர்பான சரியான கூற்றுகளைக் குறிக்கவும்.<br>A. இந்தியா மற்றும் செக் குடியரசு ஆகியவை 2030-க்குள் இருதரப்பு வருடாந்திர வர்த்தகத்தை 4 பில்லியன் அமெரிக்க டாலரிலிருந்து 8 பில்லியன் அமெரிக்க டாலராக இரட்டிப்பாக்க இலக்கு நிர்ணயித்துள்ளன.<br>B. பல்வேறு துறைகளை உள்ளடக்கிய மூன்று புரிந்துணர்வு ஒப்பந்தங்கள் (MoUs), மூன்று விருப்பக் கடிதங்கள் (LoIs) மற்றும் ஒரு பிரகடனம் ஆகியவற்றைக் கொண்ட ஏழு ஒத்துழைப்பு ஆவணங்களில் இரு நாடுகளும் கையெழுத்திட்டன.<br>C. இந்தியக் காலணி பிராண்டான பாட்டா (Bata) குறித்த புத்தகம், சுந்தரவனக் காடுகளின் (மேற்கு வங்கம்) தேன் மற்றும் ரவீந்திரநாத் தாகூர் எழுதிய சிறப்புக் கடிதம் ஆகியவற்றைச் செக் பிரதமருக்குப் பிரதமர் நரேந்திர மோடி பரிசளித்தார்.","optionsEn":["Only A and C","Only B and C","Only A and B","Only C","All A, B and C"],"optionsTa":["A மற்றும் C மட்டும்","B மற்றும் C மட்டும்","A மற்றும் B மட்டும்","C மட்டும்","A, B மற்றும் C அனைத்தும்"],"answer":4},{"type":"mcq","en":"In December 2026, Coal India Limited (CIL) signed a non-binding Memorandum of Understanding (MoU) with Canada-based Kinterra Capital Corp. to explore potential equity investment in __________ in Canada, along with a long-term offtake arrangement for concentrate and processing opportunities in India.","ta":"டிசம்பர் 2026-இல், கனடாவில் உள்ள __________ திட்டத்தில் சாத்தியமான பங்கு முதலீட்டை ஆராய்வதற்கும், இந்தியாவில் செறிவூட்டப்பட்ட தாது மற்றும் பதப்படுத்தும் வாய்ப்புகளுக்கான நீண்டகால கொள்முதல் ஒப்பந்தத்திற்கும் கோல் இந்தியா லிமிடெட் (CIL), கனடாவைச் சேர்ந்த கின்டெர்ரா கேபிடல் கார்ப் (Kinterra Capital Corp.) நிறுவனத்துடன் பிணைப்பற்ற புரிந்துணர்வு ஒப்பந்தத்தில் கையெழுத்திட்டது.","optionsEn":["Lithium Mining Project","Cobalt Mining Project","Nickel Mining Project","Copper Mining Project","Graphite Mining Project"],"optionsTa":["லித்தியம் சுரங்கத் திட்டம் (Lithium Mining Project)","கோபால்ட் சுரங்கத் திட்டம் (Cobalt Mining Project)","நிக்கல் சுரங்கத் திட்டம் (Nickel Mining Project)","தாமிரச் சுரங்கத் திட்டம் (Copper Mining Project)","கிராஃபைட் சுரங்கத் திட்டம் (Graphite Mining Project)"],"answer":2},{"type":"mcq","en":"In December 2026, India won both the men's and women's titles at the inaugural Fédération Internationale de Hockey (FIH) Youth Hockey5s World Cup 2026 by defeating which countries in the respective finals?","ta":"டிசம்பர் 2026-இல் நடைபெற்ற தொடக்கநிலை FIH யூத் ஹாக்கி5s உலகக் கோப்பை 2026-இல், அந்தந்த இறுதிப் போட்டிகளில் எந்த நாடுகளைத் தோற்கடித்து இந்தியா ஆடவர் மற்றும் மகளிர் ஆகிய இரு பட்டங்களையும் வென்றது?","optionsEn":["Australia and Germany","Netherlands and Argentina","South Africa and Ukraine","Belgium and England","Egypt and Poland"],"optionsTa":["ஆஸ்திரேலியா மற்றும் ஜெர்மனி","நெதர்லாந்து மற்றும் அர்ஜென்டினா","தென்னாப்பிரிக்கா மற்றும் உக்ரைன்","பெல்ஜியம் மற்றும் இங்கிலாந்து","எகிப்து மற்றும் போலந்து"],"answer":2},{"type":"mcq","en":"As of December 2026, which constituency does the Union Minister of Defence, Rajnath Singh, represent?","ta":"டிசம்பர் 2026 நிலவரப்படி, மத்திய பாதுகாப்பு அமைச்சர் ராஜ்நாத் சிங் எந்தத் தொகுதியைப் பிரதிநிதித்துவப்படுத்துகிறார்?","optionsEn":["Ranchi, Jharkhand","Varanasi, Uttar Pradesh","Lucknow, Uttar Pradesh","Bhopal, Madhya Pradesh","Jaipur, Rajasthan"],"optionsTa":["ராஞ்சி, ஜார்க்கண்ட்","வாரணாசி, உத்தரப் பிரதேசம்","லக்னோ, உத்தரப் பிரதேசம்","போபால், மத்தியப் பிரதேசம்","ஜெய்ப்பூர், ராஜஸ்தான்"],"answer":2},{"type":"mcq","en":"Identify the portal launched by Union Minister Annpurna Devi on 10 December 2026 to facilitate mediation and amicable resolution of cross-border parental disputes involving children.","ta":"குழந்தைகள் சம்பந்தப்பட்ட எல்லை தாண்டிய பெற்றோர் தகராறுகளில் மத்தியஸ்தம் மற்றும் சுமுகமான தீர்வை எளிதாக்குவதற்காக 10 டிசம்பர் 2026 அன்று மத்திய அமைச்சர் அன்னபூர்ணா தேவி தொடங்கி வைத்த போர்ட்டலைக் கண்டறிக.","optionsEn":["CHILDLINE Portal","BAL RAKSHA Portal","MAITRI Portal","SAMVAD Portal","VATSALYA Portal"],"optionsTa":["சில்ட்லைன் போர்ட்டல் (CHILDLINE Portal)","பால் ரக்ஷா போர்ட்டல் (BAL RAKSHA Portal)","மைத்ரி போர்ட்டல் (MAITRI Portal)","சம்வாத் போர்ட்டல் (SAMVAD Portal)","வாத்ஸல்யா போர்ட்டல் (VATSALYA Portal)"],"answer":2}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() {
+        // V240: medium-zoom only scales an image to FIT the screen. A pasted
+        // arrangement strip already fills the full width, so fit-to-screen
+        // scale was ~1x and tapping looked like nothing happened. This
+        // replaces it with a real zoom overlay that actually enlarges.
+        if (window.__qbZoomBound) return; window.__qbZoomBound = true;
+        document.addEventListener('click', function(e) {
+            var img = (e.target && e.target.closest) ? e.target.closest('.img-zoom-wrapper img, .review-question-img') : null;
+            if (img) { e.preventDefault(); e.stopPropagation(); qbOpenImgZoom(img.src, img.alt || 'Question image'); }
+        });
+    }
+    var qbZoom = { scale: 1, x: 0, y: 0, startX: 0, startY: 0, dragging: false, pinchD: 0 };
+    function qbZoomApply() {
+        var im = document.getElementById('qbZoomImg'); if (!im) return;
+        im.style.transform = 'translate(' + qbZoom.x + 'px,' + qbZoom.y + 'px) scale(' + qbZoom.scale + ')';
+        var lb = document.getElementById('qbZoomLabel'); if (lb) lb.textContent = Math.round(qbZoom.scale * 100) + '%';
+    }
+    function qbZoomSet(s) { qbZoom.scale = Math.max(1, Math.min(5, s)); qbZoomApply(); }
+    function qbOpenImgZoom(src, alt) {
+        var ov = document.getElementById('qbZoomOverlay');
+        if (!ov) {
+            ov = document.createElement('div'); ov.id = 'qbZoomOverlay';
+            ov.innerHTML = '<div class="qb-zoom-bar"><button type="button" class="qb-zoom-btn" data-z="out">-</button><span class="qb-zoom-pct" id="qbZoomLabel">200%</span><button type="button" class="qb-zoom-btn" data-z="in">+</button><button type="button" class="qb-zoom-btn qb-zoom-close" data-z="close">X</button></div><div class="qb-zoom-stage" id="qbZoomStage"><img id="qbZoomImg" alt=""></div><div class="qb-zoom-hint">Drag to move - Pinch / scroll / + - to zoom - Tap outside image to close</div>';
+            document.body.appendChild(ov);
+            ov.addEventListener('click', function(e) {
+                var b = (e.target && e.target.closest) ? e.target.closest('[data-z]') : null;
+                if (b) { var a = b.getAttribute('data-z'); if (a === 'close') qbZoomClose(); else if (a === 'in') qbZoomSet(qbZoom.scale * 1.4); else if (a === 'out') qbZoomSet(qbZoom.scale / 1.4); return; }
+                if (e.target.id === 'qbZoomStage' || e.target.id === 'qbZoomOverlay') qbZoomClose();
+            });
+            var stage = ov.querySelector('#qbZoomStage');
+            var im = ov.querySelector('#qbZoomImg');
+            im.addEventListener('dblclick', function() { qbZoom.x = 0; qbZoom.y = 0; qbZoomSet(qbZoom.scale > 1.6 ? 1 : 2.5); });
+            ov.addEventListener('wheel', function(e) { e.preventDefault(); qbZoomSet(qbZoom.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+            stage.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 1) { qbZoom.dragging = true; qbZoom.startX = e.touches[0].clientX - qbZoom.x; qbZoom.startY = e.touches[0].clientY - qbZoom.y; }
+                else if (e.touches.length === 2) { qbZoom.dragging = false; qbZoom.pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+            }, { passive: true });
+            stage.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 1 && qbZoom.dragging) { e.preventDefault(); qbZoom.x = e.touches[0].clientX - qbZoom.startX; qbZoom.y = e.touches[0].clientY - qbZoom.startY; qbZoomApply(); }
+                else if (e.touches.length === 2) { e.preventDefault(); var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (qbZoom.pinchD > 0) qbZoomSet(qbZoom.scale * (d / qbZoom.pinchD)); qbZoom.pinchD = d; }
+            }, { passive: false });
+            stage.addEventListener('touchend', function() { qbZoom.dragging = false; qbZoom.pinchD = 0; });
+            var md = false, mx = 0, my = 0;
+            stage.addEventListener('mousedown', function(e) { md = true; mx = e.clientX - qbZoom.x; my = e.clientY - qbZoom.y; });
+            document.addEventListener('mousemove', function(e) { if (md) { qbZoom.x = e.clientX - mx; qbZoom.y = e.clientY - my; qbZoomApply(); } });
+            document.addEventListener('mouseup', function() { md = false; });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') qbZoomClose(); });
+        }
+        var im2 = document.getElementById('qbZoomImg');
+        im2.src = src; im2.alt = alt || '';
+        qbZoom.scale = 2; qbZoom.x = 0; qbZoom.y = 0;
+        ov.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        qbZoomApply();
+    }
+    function qbZoomClose() {
+        var ov = document.getElementById('qbZoomOverlay'); if (ov) ov.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? (q.en || q.ta) : (q.ta || q.en); }
+    function getCurrentOptions(q) { var a = currentLanguage === "en" ? q.optionsEn : q.optionsTa; var b = currentLanguage === "en" ? q.optionsTa : q.optionsEn; var arr = (a && a.some(function(o){ return o; })) ? a.slice() : (b || []).slice(); while(arr.length && !String(arr[arr.length-1] || '').trim()) arr.pop(); return arr.map(function(o){ return String(o || '').replace(/\s*\(correc?t+\)\s*$/i, '').replace(/\s+correc?t\s*$/i, ''); }); }
+        // V216: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        // V217: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        function qbDirectionFor(idx){ var n = idx + 1; function dirOf(o){ return currentLanguage === "en" ? (o.directionEn || o.direction || "") : (o.directionTa || o.directionEn || o.direction || ""); } var own = dirOf(QUESTIONS[idx] || {}); if(own) return { text: own, range: (QUESTIONS[idx]||{}).directionRange || "" }; for(var j=0;j<QUESTIONS.length;j++){ var o = QUESTIONS[j] || {}; var txt = dirOf(o); if(!txt) continue; var m = String(o.directionRange || "").match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(!m) m = String(txt).match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(m && n >= parseInt(m[1],10) && n <= parseInt(m[2],10)) return { text: txt, range: o.directionRange || ("Q"+m[1]+"-Q"+m[2]) }; } return { text: "", range: "" }; }
+        function qbFixMangledTextDollar(s){ if(!s || s.indexOf(String.fromCharCode(36))<0) return s; var out=String(s); var cmd='(?:text|mathrm|textbf|textit|emph|mathbf)'; var BS=String.fromCharCode(92); var re1=new RegExp(BS+String.fromCharCode(36)+' *'+BS+BS+cmd+BS+String.fromCharCode(123)+BS+String.fromCharCode(36)+' *([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re1,'$1'); var re2=new RegExp(BS+String.fromCharCode(36)+BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125)+BS+String.fromCharCode(36),'g'); out=out.replace(re2,'$1'); var re3=new RegExp(BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re3,'$1'); return out; }
+        // V218: $...$ with NO maths character inside is not maths (Match: $m - 1.$ , $A-4, B-1, C-2, D-3$). Unwrap to plain text.
+        function qbIsFakeMath(inner){ var s=String(inner||String.fromCharCode(39)+String.fromCharCode(39)).trim(); if(!s) return true; if(s.indexOf(String.fromCharCode(92))>=0) return false; var MATH=String.fromCharCode(94)+String.fromCharCode(95)+String.fromCharCode(61)+String.fromCharCode(43)+String.fromCharCode(42)+String.fromCharCode(47)+String.fromCharCode(60)+String.fromCharCode(62)+String.fromCharCode(124)+String.fromCharCode(123)+String.fromCharCode(125)+String.fromCharCode(91)+String.fromCharCode(93); for(var k=0;k<s.length;k++){ if(MATH.indexOf(s.charAt(k))>=0) return false; } return true; }
+        function qbUnwrapFakeMath(s){ s = qbFixMangledTextDollar(s); if(!s || s.indexOf(String.fromCharCode(36))<0) return s; return String(s).replace(/\$[^$\n]+\$/g, function(m){ var inner=m.slice(1,-1); if(qbIsFakeMath(inner)) return inner; return m; }); }
+    function qbFixUnpairedDollar(s){ if(!s || s.indexOf(String.fromCharCode(36)) < 0) return s; var str = String(s), count = 0, lastIdx = -1; for(var i = 0; i < str.length; i++){ if(str[i] === String.fromCharCode(36) && (i === 0 || str[i-1] !== String.fromCharCode(92))){ count++; lastIdx = i; } } if(count % 2 === 1 && lastIdx >= 0){ var tail = str.slice(lastIdx + 1, lastIdx + 13); if(/[<>=+\-*/^\\]/.test(tail)) str = str.slice(0, lastIdx) + str.slice(lastIdx + 1); } return str; } // V196: lone $ never renders as maths - drop it
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        // V210: ### = line break in question text too (letters).
+        out = out.replace(/\s*###\s*/g, '<br>').replace(/\s*\[PARA\]\s*/g, '<br><br>');
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/[\t\r\n]+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/[\t\r\n]+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 4) rows.push([(cells[0] + ' ' + cells[1]).trim(), (cells[2] + ' ' + cells[3]).trim()]); // V226: stored table row is [marker, text, marker, text] — keep BOTH pairs
+                else if (cells.length === 3 && cells[1] === '') rows.push([cells[0], cells[2]]); // old spacer table
+                else if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        function qbSplitMatchMarker(c){ var s=String(c || '').trim(); var sp=s.indexOf(' '); if(sp<=0) return ['',s]; var tok=s.slice(0,sp); var core=tok; if(core.charAt(0)==='(') core=core.slice(1); var last=core.charAt(core.length-1); if(last===')' || last==='.') core=core.slice(0,-1); if(!core) return ['',s]; var isNum=true; for(var k=0;k<core.length;k++){ if(core.charAt(k)<'0' || core.charAt(k)>'9'){ isNum=false; break; } } if(isNum) return [tok,s.slice(sp+1).trim()]; if(core.length===1){ var code=core.charCodeAt(0); if((code>=65 && code<=69) || (code>=97 && code<=101) || (code>=2949 && code<=2952)) return [tok,s.slice(sp+1).trim()]; } var low=core.toLowerCase(); if(low==='i' || low==='ii' || low==='iii' || low==='iv' || low==='v') return [tok,s.slice(sp+1).trim()]; return ['',s]; }
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br><br>';
+        out += "<table style='width:100%; border-collapse:collapse; table-layout:fixed;'>";
+        out += "<colgroup><col style='width:2.4em'><col style='width:46%'><col style='width:2.4em'><col></colgroup>";
+        out += "<tr><td colspan='2' style='padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td colspan='2' style='padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) { var L = qbSplitMatchMarker(rows[ri][0]); var R = qbSplitMatchMarker(rows[ri][1]); out += "<tr><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + L[0] + "</td><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + L[1] + "</td><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + R[0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + R[1] + "</td></tr>"; }
+        out += '</table>';
+        return out;
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(txt))); // V218
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const _qbDir = qbDirectionFor(currentIndex); const dirText = _qbDir.text; const dirRange = _qbDir.range; // V216
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${dirRange ? 'Directions (' + dirRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(qbUnwrapFakeMath(txt));
+            if (_tbl) { displayTxt = _tbl; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(opt)))}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        // V202: re-tapping the selected option KEEPS it selected (see selectOption).
+        userAnswers[currentIndex] = optIndex;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${qbUnwrapFakeMath(optsArray[idx])}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const _qbDirR = qbDirectionFor(i); const dirTextR = _qbDirR.text; const dirRangeR = _qbDirR.range; // V216
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${dirRangeR ? 'Directions (' + dirRangeR + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(qbUnwrapFakeMath(txt)) || qbUnwrapFakeMath(txt)) : qbUnwrapFakeMath(txt);
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-wrap;">Q${i+1}. ${displayTxtR}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        // V202: save the per-question answers so a later review open (?review=true)
+        // can restore them. This key was read by checkForReview but NEVER saved.
+        try { localStorage.setItem("reviewAnswers", JSON.stringify(userAnswers)); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++; // V200: -1/undefined are skipped, not wrong (same as confirmLeaveResult)
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    // V202: the review path was defined but never called, so ?review=true never restored answers.
+    if (new URLSearchParams(window.location.search).get("review") === "true") { checkForReview(); }
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        // V202: an empty injected array must NOT wipe good in-memory answers.
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers) && injectedAnswers.length > 0) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
