@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>TTA-7 - UNIT-7 (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        html { font-size: 15px; }
+        .institute-name { font-size: calc(15px * 1.8) !important; }
+        .qb-sec-chip { font-size: calc(15px * 0.8) !important; }
+        .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .question-text { font-size: calc(15px * 1.15) !important; }
+        .review-card .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .option-item .marker { font-size: calc(16px * 0.875) !important; }
+        .review-card .your-answer, .review-card .correct-answer { font-size: calc(15px * 0.8125); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-wrap; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; }
+        .qb-match-table td, .qb-match-table th { white-space: pre-wrap; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card, .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: pre-wrap !important; max-width: 100% !important; }
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-wrap !important; word-wrap: break-word !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        #qbZoomOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 100000; display: none; flex-direction: column; align-items: center; justify-content: center; }
+        .qb-zoom-bar { display: flex; gap: 10px; align-items: center; padding: 10px; }
+        .qb-zoom-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-light); background: #0f2b1f; color: var(--text-primary); font-size: 20px; font-weight: 800; cursor: pointer; }
+        .qb-zoom-pct { color: #fcd34d; font-weight: 800; min-width: 56px; text-align: center; }
+        .qb-zoom-stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+        .qb-zoom-img { max-width: 94vw; max-height: 80vh; object-fit: contain; cursor: grab; will-change: transform; }
+        .qb-zoom-hint { color: #a7f3d0; font-size: 12px; padding: 8px 10px; text-align: center; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">60:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="display: none;">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> TTA-7 - TAMIL</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "ta";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "TAMIL",
+        testNo: "TTA-7",
+        date: "18/12/2026",
+        subject: "TAMIL",
+        topic: "UNIT-7",
+        duration: "60",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"வழக்குரைஞராகப் பணியாற்றிய தமிழ்க் கவிஞர் யார்?","ta":"வழக்குரைஞராகப் பணியாற்றிய தமிழ்க் கவிஞர் யார்?","optionsEn":["சிற்பி","மு.மேத்தா","ந. பிச்சமூர்த்தி","சுரதா"],"optionsTa":["சிற்பி","மு.மேத்தா","ந. பிச்சமூர்த்தி","சுரதா"],"answer":2},{"type":"mcq","en":"தமது தமிழ்க் கட்டுரையின் வழியாகத் தமிழை 'உயர்தனிச் செம்மொழி' என்று பெருமைப்படுத்தியவர் யார்?","ta":"தமது தமிழ்க் கட்டுரையின் வழியாகத் தமிழை 'உயர்தனிச் செம்மொழி' என்று பெருமைப்படுத்தியவர் யார்?","optionsEn":["வ.சுப.மாணிக்கனார்","தேவநேயப் பாவாணர்","மா. இராசமாணிக்கனார்","பரிதிமாற் கலைஞர்"],"optionsTa":["வ.சுப.மாணிக்கனார்","தேவநேயப் பாவாணர்","மா. இராசமாணிக்கனார்","பரிதிமாற் கலைஞர்"],"answer":3},{"type":"mcq","en":"உ.வே.சா அவர்கள் தனது வாழ்க்கை வரலாற்றைத் தொடராக எழுதிய இதழ் எது?","ta":"உ.வே.சா அவர்கள் தனது வாழ்க்கை வரலாற்றைத் தொடராக எழுதிய இதழ் எது?","optionsEn":["கணையாழி","குமுதம்","கல்கி","ஆனந்த விகடன்"],"optionsTa":["கணையாழி","குமுதம்","கல்கி","ஆனந்த விகடன்"],"answer":3},{"type":"mcq","en":"தமிழ்ச் சொல்லாராய்ச்சியில் உச்சம் தொட்டவர் யார்?","ta":"தமிழ்ச் சொல்லாராய்ச்சியில் உச்சம் தொட்டவர் யார்?","optionsEn":["கால்டுவெல்","தேவநேயப் பாவாணர்","ம.பொ.சி.","உ.வே.சா"],"optionsTa":["கால்டுவெல்","தேவநேயப் பாவாணர்","ம.பொ.சி.","உ.வே.சா"],"answer":1},{"type":"mcq","en":"ஜெயகாந்தன் இயற்றாத சிறுகதை எது?","ta":"ஜெயகாந்தன் இயற்றாத சிறுகதை எது?","optionsEn":["குருபீடம்","அறம்","யுகசந்தி","புதிய வார்ப்புகள்"],"optionsTa":["குருபீடம்","அறம்","யுகசந்தி","புதிய வார்ப்புகள்"],"answer":1},{"type":"mcq","en":"சென்ரியூ மற்றும் லிமரைக்கூ என்ற புதிய வடிவங்களில் கவிதைகள் தந்தவர் யார்?","ta":"சென்ரியூ மற்றும் லிமரைக்கூ என்ற புதிய வடிவங்களில் கவிதைகள் தந்தவர் யார்?","optionsEn":["கவிக்கோ அப்துல் ரகுமான்","கவிவேந்தர் மு.மேத்தா","கவிஞர் ஈரோடு தமிழன்பன்","இரவீந்திரநாத் தாகூர்"],"optionsTa":["கவிக்கோ அப்துல் ரகுமான்","கவிவேந்தர் மு.மேத்தா","கவிஞர் ஈரோடு தமிழன்பன்","இரவீந்திரநாத் தாகூர்"],"answer":2},{"type":"mcq","en":"\"இன்று நாம் உணர்கின்றோம் தம்பி! எத்தனை இன்னலுக்கிடையிலே தள்ளப்பட்டிருப்பினும், இந்தப் பொங்கற் புதுநாளில் மட்டும் நமக்கு ஒரு மகிழ்வு\" என்று உரையாற்றியவர் யார்?","ta":"\"இன்று நாம் உணர்கின்றோம் தம்பி! எத்தனை இன்னலுக்கிடையிலே தள்ளப்பட்டிருப்பினும், இந்தப் பொங்கற் புதுநாளில் மட்டும் நமக்கு ஒரு மகிழ்வு\" என்று உரையாற்றியவர் யார்?","optionsEn":["பேரறிஞர் அண்ணா","ரா.பி. சேதுப்பிள்ளை","மகாத்மா காந்தியடிகள்","மு. வரதராசனார்"],"optionsTa":["பேரறிஞர் அண்ணா","ரா.பி. சேதுப்பிள்ளை","மகாத்மா காந்தியடிகள்","மு. வரதராசனார்"],"answer":0},{"type":"mcq","en":"\"புனலிடை மூழ்கிப் பொழிலிடை உலவிப் பொன்னின் இழையும் துகிலும் பூண்டு...\" என்று தம்பிக்குக் கடிதம் எழுதியவர் யார்?","ta":"\"புனலிடை மூழ்கிப் பொழிலிடை உலவிப் பொன்னின் இழையும் துகிலும் பூண்டு...\" என்று தம்பிக்குக் கடிதம் எழுதியவர் யார்?","optionsEn":["முத்தமிழறிஞர் கலைஞர்","பேரறிஞர் அண்ணா","மூதறிஞர் இராஜாஜி","மு.வரதராசனார்"],"optionsTa":["முத்தமிழறிஞர் கலைஞர்","பேரறிஞர் அண்ணா","மூதறிஞர் இராஜாஜி","மு.வரதராசனார்"],"answer":1},{"type":"match","en":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> a. தமிழ்த்தூதர் || 1. திருஞானசம்பந்தர் || <br> b. பாலறாவாயன் || 2. அப்பாதுரையார் || <br> c. பன்மொழிப் புலவர் || 3. ரா. பி. சேதுப்பிள்ளை || <br> d. சொல்லின் செல்வர் || 4. தனிநாயகம் அடிகள் || <br> ","ta":"பொருத்துக:<br><br> பட்டியல் I || பட்டியல் II || <br> a. தமிழ்த்தூதர் || 1. திருஞானசம்பந்தர் || <br> b. பாலறாவாயன் || 2. அப்பாதுரையார் || <br> c. பன்மொழிப் புலவர் || 3. ரா. பி. சேதுப்பிள்ளை || <br> d. சொல்லின் செல்வர் || 4. தனிநாயகம் அடிகள் || <br> ","optionsEn":["$a-4, b-1, c-2, d-3$","$a-4, b-2, c-3, d-1$","$a-2, b-1, c-4, d-3$","$a-3, b-4, c-1, d-2$"],"optionsTa":["$a-4, b-1, c-2, d-3$","$a-4, b-2, c-3, d-1$","$a-2, b-1, c-4, d-3$","$a-3, b-4, c-1, d-2$"],"answer":0},{"type":"mcq","en":"ஹைக்கூ எனப்படுவது எந்தக் கவிதை வகைகளுள் ஒன்றாகும்?","ta":"ஹைக்கூ எனப்படுவது எந்தக் கவிதை வகைகளுள் ஒன்றாகும்?","optionsEn":["மரபுக் கவிதை","புதுக்கவிதை","சிந்துப் பாடல்","கலிப்பா"],"optionsTa":["மரபுக் கவிதை","புதுக்கவிதை","சிந்துப் பாடல்","கலிப்பா"],"answer":1},{"type":"mcq","en":"புலம்பெயர்ந்த தமிழர்கள் பற்றிய முதல் புதினம் எது?","ta":"புலம்பெயர்ந்த தமிழர்கள் பற்றிய முதல் புதினம் எது?","optionsEn":["மண்ணும் மக்களும்","புயலிலே ஒரு தோணி","கடற்புரத்தில்","தீவுக்கரை"],"optionsTa":["மண்ணும் மக்களும்","புயலிலே ஒரு தோணி","கடற்புரத்தில்","தீவுக்கரை"],"answer":1},{"type":"mcq","en":"கீழ்க்கண்டவற்றுள் திரு. வி. க. எழுதாத நூல் எது?","ta":"கீழ்க்கண்டவற்றுள் திரு. வி. க. எழுதாத நூல் எது?","optionsEn":["சைவத்திறவு","நாயன்மார் வரலாறு","மனுமுறை கண்ட வாசகம்","தமிழ்ச்சோலை"],"optionsTa":["சைவத்திறவு","நாயன்மார் வரலாறு","மனுமுறை கண்ட வாசகம்","தமிழ்ச்சோலை"],"answer":2},{"type":"mcq","en":"\"சோழநாட்டை ஊட்டி வளர்ப்பது காவிரியாறு, அந்நதியின் பெருமையாலேயே சோழவள நாடு சோறுடைத்து என்று கவிகள் புகழ்வாராயினர்\" என்று உரை நிகழ்த்தியவர் யார்?","ta":"\"சோழநாட்டை ஊட்டி வளர்ப்பது காவிரியாறு, அந்நதியின் பெருமையாலேயே சோழவள நாடு சோறுடைத்து என்று கவிகள் புகழ்வாராயினர்\" என்று உரை நிகழ்த்தியவர் யார்?","optionsEn":["திரு. வி. கல்யாணசுந்தரனார்","பேரறிஞர் அண்ணா","தேவநேயப் பாவாணர்","ரா.பி. சேதுப்பிள்ளை"],"optionsTa":["திரு. வி. கல்யாணசுந்தரனார்","பேரறிஞர் அண்ணா","தேவநேயப் பாவாணர்","ரா.பி. சேதுப்பிள்ளை"],"answer":3},{"type":"mcq","en":"\"மாந்தன் தோற்றமும் தமிழர் மரபும்\" என்னும் தலைப்பில் உலகத் தமிழ் மாநாட்டில் சொற்பொழிவாற்றியவர் யார்?","ta":"\"மாந்தன் தோற்றமும் தமிழர் மரபும்\" என்னும் தலைப்பில் உலகத் தமிழ் மாநாட்டில் சொற்பொழிவாற்றியவர் யார்?","optionsEn":["பாவலரேறு பெருஞ்சித்திரனார்","பரிதிமாற் கலைஞர்","தேவநேயப் பாவாணர்","சோமசுந்தர பாரதியார்"],"optionsTa":["பாவலரேறு பெருஞ்சித்திரனார்","பரிதிமாற் கலைஞர்","தேவநேயப் பாவாணர்","சோமசுந்தர பாரதியார்"],"answer":2},{"type":"mcq","en":"தமிழ்ச் சிறுகதையில் மணிக்கொடிக் காலம் எந்தத் தலைமுறையைச் சார்ந்தது?","ta":"தமிழ்ச் சிறுகதையில் மணிக்கொடிக் காலம் எந்தத் தலைமுறையைச் சார்ந்தது?","optionsEn":["முதல் தலைமுறை","இரண்டாம் தலைமுறை","மூன்றாம் தலைமுறை","நான்காம் தலைமுறை"],"optionsTa":["முதல் தலைமுறை","இரண்டாம் தலைமுறை","மூன்றாம் தலைமுறை","நான்காம் தலைமுறை"],"answer":0},{"type":"mcq","en":"\"உணவு, உடை அடிப்படைத் தேவை — அந்தத் தேவையைப் பூர்த்தி செய்தானதும் முதல் இடம் புத்தகச்சாலைக்குத் தரப்பட வேண்டும்\" என்று கூறியவர் யார்?","ta":"\"உணவு, உடை அடிப்படைத் தேவை — அந்தத் தேவையைப் பூர்த்தி செய்தானதும் முதல் இடம் புத்தகச்சாலைக்குத் தரப்பட வேண்டும்\" என்று கூறியவர் யார்?","optionsEn":["ஆபிரகாம் லிங்கன்","அறிஞர் அண்ணா","விவேகானந்தர்","சுதே"],"optionsTa":["ஆபிரகாம் லிங்கன்","அறிஞர் அண்ணா","விவேகானந்தர்","சுதே"],"answer":1},{"type":"mcq","en":"'பிசிராந்தையார்' எனும் நாடக நூலுக்காக சாகித்திய அகாதெமி விருது பெற்றவர் யார்?","ta":"'பிசிராந்தையார்' எனும் நாடக நூலுக்காக சாகித்திய அகாதெமி விருது பெற்றவர் யார்?","optionsEn":["பாவேந்தர் பாரதிதாசன்","கவிஞர் வாணிதாசன்","கவியரசர் கண்ணதாசன்","கவிஞர் முடியரசன்"],"optionsTa":["பாவேந்தர் பாரதிதாசன்","கவிஞர் வாணிதாசன்","கவியரசர் கண்ணதாசன்","கவிஞர் முடியரசன்"],"answer":0},{"type":"match","en":"பொருத்துக (சிறப்புப் பெயர் - கவிஞர்கள்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. காந்தியக் கவிஞர் || 1. சுரதா || <br> b. உவமைக் கவிஞர் || 2. நாமக்கல் கவிஞர் || <br> c. மக்கள் கவிஞர் || 3. வாணிதாசன் || <br> d. கவிஞரேறு || 4. பட்டுக்கோட்டையார் || <br> ","ta":"பொருத்துக (சிறப்புப் பெயர் - கவிஞர்கள்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. காந்தியக் கவிஞர் || 1. சுரதா || <br> b. உவமைக் கவிஞர் || 2. நாமக்கல் கவிஞர் || <br> c. மக்கள் கவிஞர் || 3. வாணிதாசன் || <br> d. கவிஞரேறு || 4. பட்டுக்கோட்டையார் || <br> ","optionsEn":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-2, b-1, c-4, d-3$"],"optionsTa":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-2, b-1, c-4, d-3$"],"answer":3},{"type":"mcq","en":"பொருளறிதல்: 'புயலிலே ஒரு தோணி' புதினத்தின் ஆசிரியர் யார்?","ta":"பொருளறிதல்: 'புயலிலே ஒரு தோணி' புதினத்தின் ஆசிரியர் யார்?","optionsEn":["புதுமைப்பித்தன்","ப. சிங்காரம்","சுந்தர ராமசாமி","அசோகமித்திரன்"],"optionsTa":["புதுமைப்பித்தன்","ப. சிங்காரம்","சுந்தர ராமசாமி","அசோகமித்திரன்"],"answer":1},{"type":"mcq","en":"மதுரையில் நடைபெற்ற ஐந்தாவது உலகத் தமிழ் மாநாடு எந்த ஆண்டு நடைபெற்றது?","ta":"மதுரையில் நடைபெற்ற ஐந்தாவது உலகத் தமிழ் மாநாடு எந்த ஆண்டு நடைபெற்றது?","optionsEn":["1968","1974","1981","1995"],"optionsTa":["1968","1974","1981","1995"],"answer":2},{"type":"mcq","en":"திரு. வி. க. அவர்கள் பிறந்த துள்ளம் என்ற ஊர் தற்பொழுது எவ்வாறு அழைக்கப்படுகிறது?","ta":"திரு. வி. க. அவர்கள் பிறந்த துள்ளம் என்ற ஊர் தற்பொழுது எவ்வாறு அழைக்கப்படுகிறது?","optionsEn":["பல்லவபுரம்","இலட்சுமிபுரம்","தண்டலம்","இராமவரம்"],"optionsTa":["பல்லவபுரம்","இலட்சுமிபுரம்","தண்டலம்","இராமவரம்"],"answer":2},{"type":"mcq","en":"திரு. வி. க. அவர்கள் இயற்றிய 'பொதுமை வேட்டல்' என்ற நூலில் உள்ள பாக்களின் எண்ணிக்கை எத்தனை?","ta":"திரு. வி. க. அவர்கள் இயற்றிய 'பொதுமை வேட்டல்' என்ற நூலில் உள்ள பாக்களின் எண்ணிக்கை எத்தனை?","optionsEn":["நானூற்று முப்பது","இருநூற்று ஒன்று","முந்நூற்று ஆறு","நானூற்று எழுபது"],"optionsTa":["நானூற்று முப்பது","இருநூற்று ஒன்று","முந்நூற்று ஆறு","நானூற்று எழுபது"],"answer":0},{"type":"mcq","en":"துரை. மாணிக்கம் என்ற இயற்பெயரைக் கொண்டவர் யார்?","ta":"துரை. மாணிக்கம் என்ற இயற்பெயரைக் கொண்டவர் யார்?","optionsEn":["மீரா","முடியரசன்","கண்ணதாசன்","பெருஞ்சித்திரனார்"],"optionsTa":["மீரா","முடியரசன்","கண்ணதாசன்","பெருஞ்சித்திரனார்"],"answer":3},{"type":"mcq","en":"'மருமக்கள் வழி மான்மியம்' என்ற நூலின் ஆசிரியர் யார்?","ta":"'மருமக்கள் வழி மான்மியம்' என்ற நூலின் ஆசிரியர் யார்?","optionsEn":["திரு.வி.க.","கவிமணி","இரசிகமணி","நாமக்கல் கவிஞர்"],"optionsTa":["திரு.வி.க.","கவிமணி","இரசிகமணி","நாமக்கல் கவிஞர்"],"answer":1},{"type":"mcq","en":"உலகத் தமிழரிடையே தமிழுணர்வை உருவாக்கப் பாடுபட்ட பெருஞ்சித்திரனார் நடத்திய இதழின் பெயரைத் தேர்ந்தெடு.","ta":"உலகத் தமிழரிடையே தமிழுணர்வை உருவாக்கப் பாடுபட்ட பெருஞ்சித்திரனார் நடத்திய இதழின் பெயரைத் தேர்ந்தெடு.","optionsEn":["இந்தியா","குயில்","தமிழ்ச்சிட்டு","மணிக்கொடி"],"optionsTa":["இந்தியா","குயில்","தமிழ்ச்சிட்டு","மணிக்கொடி"],"answer":2},{"type":"mcq","en":"'எழுத்து' என்னும் இதழில் புதுக்கவிதைகளைப் படைத்தவர் யார்?","ta":"'எழுத்து' என்னும் இதழில் புதுக்கவிதைகளைப் படைத்தவர் யார்?","optionsEn":["மீரா","இன்குலாப்","தருமு. சிவராமு","ந. பிச்சமூர்த்தி"],"optionsTa":["மீரா","இன்குலாப்","தருமு. சிவராமு","ந. பிச்சமூர்த்தி"],"answer":2},{"type":"mcq","en":"\"திலகர் விதைத்த விதை பாரதியாக முளைத்தது\" என்று கூறியவர் யார்?","ta":"\"திலகர் விதைத்த விதை பாரதியாக முளைத்தது\" என்று கூறியவர் யார்?","optionsEn":["காந்திஜி","நேருஜி","இராஜாஜி","நேதாஜி"],"optionsTa":["காந்திஜி","நேருஜி","இராஜாஜி","நேதாஜி"],"answer":2},{"type":"mcq","en":"திரு. வி. கல்யாண சுந்தரனாரின் பயண இலக்கிய நூல் எது?","ta":"திரு. வி. கல்யாண சுந்தரனாரின் பயண இலக்கிய நூல் எது?","optionsEn":["யான் கண்ட இலங்கை","எனது இலங்கைச் செலவு","யான் கண்ட ஜப்பான்","உலகம் சுற்றிய தமிழன்"],"optionsTa":["யான் கண்ட இலங்கை","எனது இலங்கைச் செலவு","யான் கண்ட ஜப்பான்","உலகம் சுற்றிய தமிழன்"],"answer":1},{"type":"mcq","en":"\"ஷெல்லிதாசன்\" என்று தன்னைக் கூறிக்கொண்டவர் யார்?","ta":"\"ஷெல்லிதாசன்\" என்று தன்னைக் கூறிக்கொண்டவர் யார்?","optionsEn":["சுப்பிரமணிய பாரதியார்","சுத்தானந்த பாரதியார்","சோமசுந்தர பாரதியார்","சுப்பிரமணிய சிவா"],"optionsTa":["சுப்பிரமணிய பாரதியார்","சுத்தானந்த பாரதியார்","சோமசுந்தர பாரதியார்","சுப்பிரமணிய சிவா"],"answer":0},{"type":"mcq","en":"\"ஏழையின் குடிசையில் அடுப்பும் விளக்கும் தவிர எல்லாமே எரிகின்றன\" — இக்கவிதைகளைப் பாடியவர் யார்?","ta":"\"ஏழையின் குடிசையில் அடுப்பும் விளக்கும் தவிர எல்லாமே எரிகின்றன\" — இக்கவிதைகளைப் பாடியவர் யார்?","optionsEn":["இராசேந்திரன்","வல்லிக்கண்ணன்","பட்டுக்கோட்டையார்","மீரா"],"optionsTa":["இராசேந்திரன்","வல்லிக்கண்ணன்","பட்டுக்கோட்டையார்","மீரா"],"answer":1},{"type":"mcq","en":"கீழ்வருவனவற்றுள் கவிஞர் கண்ணதாசன் இயற்றாத நூல் எது?","ta":"கீழ்வருவனவற்றுள் கவிஞர் கண்ணதாசன் இயற்றாத நூல் எது?","optionsEn":["ஆயிரந்தீவு அங்கயற்கண்ணி","இராஜ தண்டனை","மாங்கனி","கொய்யாக்கனி"],"optionsTa":["ஆயிரந்தீவு அங்கயற்கண்ணி","இராஜ தண்டனை","மாங்கனி","கொய்யாக்கனி"],"answer":3},{"type":"mcq","en":"உவமைக் கவிஞர் சுரதா இயற்றிய நூல் எது?","ta":"உவமைக் கவிஞர் சுரதா இயற்றிய நூல் எது?","optionsEn":["நிலவுப் பூ","சூரியகாந்தி","தேன்மழை","பூங்கொடி"],"optionsTa":["நிலவுப் பூ","சூரியகாந்தி","தேன்மழை","பூங்கொடி"],"answer":2},{"type":"mcq","en":"பாரதிக்கு 'மகாகவி' பட்டம் கொடுத்தவர் யார்?","ta":"பாரதிக்கு 'மகாகவி' பட்டம் கொடுத்தவர் யார்?","optionsEn":["வ.ரா.","உ. வே. சா.","கி.ஆ.பெ.வி.","லா. ச. ரா"],"optionsTa":["வ.ரா.","உ. வே. சா.","கி.ஆ.பெ.வி.","லா. ச. ரா"],"answer":0},{"type":"mcq","en":"பின்வருவனவற்றுள் எது அண்ணாவின் படைப்பு அன்று?","ta":"பின்வருவனவற்றுள் எது அண்ணாவின் படைப்பு அன்று?","optionsEn":["வேலைக்காரி","ஓர் இரவு","குறட்டை ஒலி","செவ்வாழை"],"optionsTa":["வேலைக்காரி","ஓர் இரவு","குறட்டை ஒலி","செவ்வாழை"],"answer":2},{"type":"mcq","en":"\"பயணம்\" என்ற சொல்லிற்கு 'செலவு' என்ற சொல்லை முதன்முதலில் பயன்படுத்தியவர் யார்?","ta":"\"பயணம்\" என்ற சொல்லிற்கு 'செலவு' என்ற சொல்லை முதன்முதலில் பயன்படுத்தியவர் யார்?","optionsEn":["மறைமலை அடிகள்","பரிதிமாற் கலைஞர்","திரு. வி. கல்யாணசுந்தரனார்","பண்டிதமணி கதிரேசன் செட்டியார்"],"optionsTa":["மறைமலை அடிகள்","பரிதிமாற் கலைஞர்","திரு. வி. கல்யாணசுந்தரனார்","பண்டிதமணி கதிரேசன் செட்டியார்"],"answer":2},{"type":"mcq","en":"காந்திமதியின் வருகைப் பருவத்துப் பாடலுக்காக வைரக்கடுக்கனைப் பரிசாகப் பெற்ற புலவர் யார்?","ta":"காந்திமதியின் வருகைப் பருவத்துப் பாடலுக்காக வைரக்கடுக்கனைப் பரிசாகப் பெற்ற புலவர் யார்?","optionsEn":["சிவஞான முனிவர்","பலபட்டடைச் சொக்கநாதர்","அழகிய சொக்கநாதர்","மீனாட்சி சுந்தரம் பிள்ளை"],"optionsTa":["சிவஞான முனிவர்","பலபட்டடைச் சொக்கநாதர்","அழகிய சொக்கநாதர்","மீனாட்சி சுந்தரம் பிள்ளை"],"answer":2},{"type":"mcq","en":"பொருந்தாத இணையைத் தேர்க:","ta":"பொருந்தாத இணையைத் தேர்க:","optionsEn":["வீரமாமுனிவர் - பரமார்த்தகுரு கதை","தேவநேயப் பாவாணர் - தமிழர் திருமணம்","திரு. வி. கல்யாணசுந்தரனார் - சைவத்திறவு","பெருஞ்சித்திரனார் - தமிழ்ச்சோலை"],"optionsTa":["வீரமாமுனிவர் - பரமார்த்தகுரு கதை","தேவநேயப் பாவாணர் - தமிழர் திருமணம்","திரு. வி. கல்யாணசுந்தரனார் - சைவத்திறவு","பெருஞ்சித்திரனார் - தமிழ்ச்சோலை"],"answer":3},{"type":"match","en":"பொருத்துக (நூலாசிரியர் - நூல்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. சுரதா || 1. கொடிமுல்லை || <br> b. முடியரசன் || 2. பள்ளிப் பறவைகள் || <br> c. வாணிதாசன் || 3. எச்சில் இரவு || <br> d. பெருஞ்சித்திரனார் || 4. பூங்கொடி || <br> ","ta":"பொருத்துக (நூலாசிரியர் - நூல்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. சுரதா || 1. கொடிமுல்லை || <br> b. முடியரசன் || 2. பள்ளிப் பறவைகள் || <br> c. வாணிதாசன் || 3. எச்சில் இரவு || <br> d. பெருஞ்சித்திரனார் || 4. பூங்கொடி || <br> ","optionsEn":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-3, b-4, c-1, d-2$"],"optionsTa":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-3, b-4, c-1, d-2$"],"answer":3},{"type":"match","en":"பொருத்துக (இயற்பெயர் - சிறப்புப் பெயர்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. திரு. வி. கல்யாண சுந்தரம் || 1. தமிழ்த் தாத்தா || <br> b. மறைமலையடிகள் || 2. தமிழ்த் தென்றல் || <br> c. ரா.பி.சேதுப்பிள்ளை || 3. தனித்தமிழ் வித்தகர் || <br> d. உ.வே.சாமிநாதர் || 4. சொல்லின் செல்வர் || <br> ","ta":"பொருத்துக (இயற்பெயர் - சிறப்புப் பெயர்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. திரு. வி. கல்யாண சுந்தரம் || 1. தமிழ்த் தாத்தா || <br> b. மறைமலையடிகள் || 2. தமிழ்த் தென்றல் || <br> c. ரா.பி.சேதுப்பிள்ளை || 3. தனித்தமிழ் வித்தகர் || <br> d. உ.வே.சாமிநாதர் || 4. சொல்லின் செல்வர் || <br> ","optionsEn":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-2, b-4, c-3, d-1$"],"optionsTa":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-2, b-4, c-3, d-1$"],"answer":3},{"type":"match","en":"பொருத்துக (நூல் - ஆசிரியர்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. விந்தன் || 1. குருதிப்புனல் || <br> b. சு.சமுத்திரம் || 2. பெற்றமனம் || <br> c. இந்திரா பார்த்தசாரதி || 3. சோற்றுப்பட்டாளம் || <br> d. மு. வரதராசனார் || 4. பாலும் பாவையும் || <br> ","ta":"பொருத்துக (நூல் - ஆசிரியர்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. விந்தன் || 1. குருதிப்புனல் || <br> b. சு.சமுத்திரம் || 2. பெற்றமனம் || <br> c. இந்திரா பார்த்தசாரதி || 3. சோற்றுப்பட்டாளம் || <br> d. மு. வரதராசனார் || 4. பாலும் பாவையும் || <br> ","optionsEn":["$a-4, b-1, c-3, d-2$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-2, b-1, c-4, d-3$"],"optionsTa":["$a-4, b-1, c-3, d-2$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-2, b-1, c-4, d-3$"],"answer":0},{"type":"mcq","en":"தமிழுக்குத் தொண்டு செய்வோன் சாவதில்லை — யார் கூற்று?","ta":"தமிழுக்குத் தொண்டு செய்வோன் சாவதில்லை — யார் கூற்று?","optionsEn":["பாரதியார்","பாரதிதாசன்","கண்ணதாசன்","முடியரசன்"],"optionsTa":["பாரதியார்","பாரதிதாசன்","கண்ணதாசன்","முடியரசன்"],"answer":1},{"type":"mcq","en":"மறைமலை அடிகள் தாம் நடத்தி வந்த 'ஞானசாகரம்' இதழைத் தூய தமிழில் எங்ஙனம் பெயர் மாற்றம் செய்தார்?","ta":"மறைமலை அடிகள் தாம் நடத்தி வந்த 'ஞானசாகரம்' இதழைத் தூய தமிழில் எங்ஙனம் பெயர் மாற்றம் செய்தார்?","optionsEn":["ஞானக்கடல்","அறிவுக்கடல்","அறிவு சாகரம்","நாணக்கடல்"],"optionsTa":["ஞானக்கடல்","அறிவுக்கடல்","அறிவு சாகரம்","நாணக்கடல்"],"answer":1},{"type":"mcq","en":"ஜல்லிக்கட்டு என்னும் எருதாட்டத்தை வைத்து 'வாடிவாசல்' எனும் நாவலை எழுதியவர் யார்?","ta":"ஜல்லிக்கட்டு என்னும் எருதாட்டத்தை வைத்து 'வாடிவாசல்' எனும் நாவலை எழுதியவர் யார்?","optionsEn":["சி.சு.செல்லப்பா","பி. எஸ்.ராமையா","திரு. வி. க.","வ.வே.சு ஐயர்"],"optionsTa":["சி.சு.செல்லப்பா","பி. எஸ்.ராமையா","திரு. வி. க.","வ.வே.சு ஐயர்"],"answer":0},{"type":"mcq","en":"கீழ்க்கண்ட நூல்களுள் பாரதிதாசன் இயற்றாத நூல் எது?","ta":"கீழ்க்கண்ட நூல்களுள் பாரதிதாசன் இயற்றாத நூல் எது?","optionsEn":["குடும்ப விளக்கு","பாண்டியன் பரிசு","தேன் மழை","குறிஞ்சித்திட்டு"],"optionsTa":["குடும்ப விளக்கு","பாண்டியன் பரிசு","தேன் மழை","குறிஞ்சித்திட்டு"],"answer":2},{"type":"mcq","en":"தமிழ்மொழித் தூய்மை இயக்கம் தோன்றிய நூற்றாண்டு எது?","ta":"தமிழ்மொழித் தூய்மை இயக்கம் தோன்றிய நூற்றாண்டு எது?","optionsEn":["21-ஆம் நூற்றாண்டின் தொடக்கம்","18-ஆம் நூற்றாண்டின் தொடக்கம்","20-ஆம் நூற்றாண்டின் தொடக்கம்","19-ஆம் நூற்றாண்டின் தொடக்கம்"],"optionsTa":["21-ஆம் நூற்றாண்டின் தொடக்கம்","18-ஆம் நூற்றாண்டின் தொடக்கம்","20-ஆம் நூற்றாண்டின் தொடக்கம்","19-ஆம் நூற்றாண்டின் தொடக்கம்"],"answer":2},{"type":"mcq","en":"பெற்ற தாயும் பிறந்த பொன்னாடும் நற்றவ வானினும் நனி சிறந்தனவே எனும் பாடலடிகள் யாருடையது?","ta":"பெற்ற தாயும் பிறந்த பொன்னாடும் நற்றவ வானினும் நனி சிறந்தனவே எனும் பாடலடிகள் யாருடையது?","optionsEn":["புரட்சிக் கவிஞர்","தேசியக்கவி","காந்தியக்கவி","கவிமணி"],"optionsTa":["புரட்சிக் கவிஞர்","தேசியக்கவி","காந்தியக்கவி","கவிமணி"],"answer":1},{"type":"mcq","en":"உரைநடை எழுதுவது எனது தொழில் என்று கூறியவர் யார்?","ta":"உரைநடை எழுதுவது எனது தொழில் என்று கூறியவர் யார்?","optionsEn":["மு. வரதராசனார்","ரா.பி. சேதுப்பிள்ளை","திரு. வி. கல்யாண சுந்தரனார்","கண்ணதாசன்"],"optionsTa":["மு. வரதராசனார்","ரா.பி. சேதுப்பிள்ளை","திரு. வி. கல்யாண சுந்தரனார்","கண்ணதாசன்"],"answer":2},{"type":"mcq","en":"மரபுக் கவிதையில் வேர் பார்த்தவர்; புதுக்கவிதையில் மலர் பார்த்தவர் என்று பாராட்டப் பெற்றவர் யார்?","ta":"மரபுக் கவிதையில் வேர் பார்த்தவர்; புதுக்கவிதையில் மலர் பார்த்தவர் என்று பாராட்டப் பெற்றவர் யார்?","optionsEn":["முடியரசன்","வாணிதாசன்","சுரதா","அப்துல் ரகுமான்"],"optionsTa":["முடியரசன்","வாணிதாசன்","சுரதா","அப்துல் ரகுமான்"],"answer":3},{"type":"mcq","en":"மு. மேத்தா எழுதிய சாகித்திய அகாதெமி விருது பெற்ற நூல் எது?","ta":"மு. மேத்தா எழுதிய சாகித்திய அகாதெமி விருது பெற்ற நூல் எது?","optionsEn":["தமிழிலக்கிய வரலாறு","தமிழின்பம்","கள்ளர் சரித்திரம்","ஆகாயத்தில் அடுத்த வீடு"],"optionsTa":["தமிழிலக்கிய வரலாறு","தமிழின்பம்","கள்ளர் சரித்திரம்","ஆகாயத்தில் அடுத்த வீடு"],"answer":3},{"type":"mcq","en":"தமிழகத்தின் வேர்ட்ஸ்வொர்த் என்று பாராட்டப்படுபவர் யார்?","ta":"தமிழகத்தின் வேர்ட்ஸ்வொர்த் என்று பாராட்டப்படுபவர் யார்?","optionsEn":["சுரதா","வாணிதாசன்","அப்துல் ரகுமான்","தாராபாரதி"],"optionsTa":["சுரதா","வாணிதாசன்","அப்துல் ரகுமான்","தாராபாரதி"],"answer":1},{"type":"mcq","en":"நேயர் விருப்பம், விலங்குகள் இல்லாத கவிதை ஆகிய நூல்களை இயற்றியவர் யார்?","ta":"நேயர் விருப்பம், விலங்குகள் இல்லாத கவிதை ஆகிய நூல்களை இயற்றியவர் யார்?","optionsEn":["தாராபாரதி","அப்துல் ரகுமான்","ஆலந்தூர் கோ.மோகனரங்கன்","மீரா"],"optionsTa":["தாராபாரதி","அப்துல் ரகுமான்","ஆலந்தூர் கோ.மோகனரங்கன்","மீரா"],"answer":2},{"type":"mcq","en":"பிரெஞ்சுக் குடியரசுத் தலைவரால் 'செவாலியர்' விருது பெற்ற கவிஞர் யார்?","ta":"பிரெஞ்சுக் குடியரசுத் தலைவரால் 'செவாலியர்' விருது பெற்ற கவிஞர் யார்?","optionsEn":["கண்ணதாசன்","வாணிதாசன்","முடியரசன்","மு. மேத்தா"],"optionsTa":["கண்ணதாசன்","வாணிதாசன்","முடியரசன்","மு. மேத்தா"],"answer":1},{"type":"mcq","en":"\"சேதாரம் இல்லாமல் நகை செய்ய முடியாது; சிலரேனும் மடியாமல் பகை வெல்ல முடியாது\" என்னும் உரைவீச்சுக்குச் சொந்தக்காரர் யார்?","ta":"\"சேதாரம் இல்லாமல் நகை செய்ய முடியாது; சிலரேனும் மடியாமல் பகை வெல்ல முடியாது\" என்னும் உரைவீச்சுக்குச் சொந்தக்காரர் யார்?","optionsEn":["மு.மேத்தா","சாலை. இளந்திரையன்","அப்துல் ரகுமான்","ந.பிச்சமூர்த்தி"],"optionsTa":["மு.மேத்தா","சாலை. இளந்திரையன்","அப்துல் ரகுமான்","ந.பிச்சமூர்த்தி"],"answer":1},{"type":"mcq","en":"\"தொண்டுக்கு முந்து, தலைமைக்குப் பிந்து என்பது உன் நெறியாக இருக்கட்டும்\" — யாருடைய கூற்று?","ta":"\"தொண்டுக்கு முந்து, தலைமைக்குப் பிந்து என்பது உன் நெறியாக இருக்கட்டும்\" — யாருடைய கூற்று?","optionsEn":["நேரு","காந்தி","மு.வ.","அண்ணா"],"optionsTa":["நேரு","காந்தி","மு.வ.","அண்ணா"],"answer":3},{"type":"mcq","en":"\"பெண்மைக்குப் பல முகங்கள் உண்டு\" என்று கூறியவர் யார்?","ta":"\"பெண்மைக்குப் பல முகங்கள் உண்டு\" என்று கூறியவர் யார்?","optionsEn":["பாரதியார்","பாரதிதாசன்","வெ. இராமலிங்கனார்","சுரதா"],"optionsTa":["பாரதியார்","பாரதிதாசன்","வெ. இராமலிங்கனார்","சுரதா"],"answer":2},{"type":"mcq","en":"\"தொண்டு செய்த பழுத்த பழம் தூயதாடி மார்பில் விழும்\" — இப்பாடலடிகள் யாரைப் பற்றிப் பாடியது?","ta":"\"தொண்டு செய்த பழுத்த பழம் தூயதாடி மார்பில் விழும்\" — இப்பாடலடிகள் யாரைப் பற்றிப் பாடியது?","optionsEn":["பாரதியார் பெரியாரைப் பற்றி பாடியது","பாரதிதாசன் பெரியாரைப் பற்றி பாடியது","கவிமணி, தாகூரைப் பற்றி பாடியது","நாமக்கல் கவிஞர் தாகூரைப் பற்றி பாடியது"],"optionsTa":["பாரதியார் பெரியாரைப் பற்றி பாடியது","பாரதிதாசன் பெரியாரைப் பற்றி பாடியது","கவிமணி, தாகூரைப் பற்றி பாடியது","நாமக்கல் கவிஞர் தாகூரைப் பற்றி பாடியது"],"answer":1},{"type":"mcq","en":"\"விரல்கள் பத்தும் மூலதனம்\" என்று கூறியவர் யார்? (பாடலடி இடம்பெற்றுள்ள கவிஞர்)","ta":"\"விரல்கள் பத்தும் மூலதனம்\" என்று கூறியவர் யார்? (பாடலடி இடம்பெற்றுள்ள கவிஞர்)","optionsEn":["மருதகாசி","வாணிதாசன்","தாராபாரதி","வைரமுத்து"],"optionsTa":["மருதகாசி","வாணிதாசன்","தாராபாரதி","வைரமுத்து"],"answer":2},{"type":"mcq","en":"ஆட்டனத்தி ஆதிமந்தியின் ஆசிரியர் யார்?","ta":"ஆட்டனத்தி ஆதிமந்தியின் ஆசிரியர் யார்?","optionsEn":["வண்ணதாசன்","வாணிதாசன்","கண்ணதாசன்","சுப்புரத்தினதாசன்"],"optionsTa":["வண்ணதாசன்","வாணிதாசன்","கண்ணதாசன்","சுப்புரத்தினதாசன்"],"answer":2},{"type":"mcq","en":"இந்திய அரசின் ஞானபீட பரிசு பெற்ற முதல் தமிழன் யார்?","ta":"இந்திய அரசின் ஞானபீட பரிசு பெற்ற முதல் தமிழன் யார்?","optionsEn":["அகிலன்","கு. பா.ராஜகோபாலன்","இராஜாஜி","மௌனி"],"optionsTa":["அகிலன்","கு. பா.ராஜகோபாலன்","இராஜாஜி","மௌனி"],"answer":0},{"type":"mcq","en":"கீழ்க்கண்டவற்றுள் திரு. வி. க. எழுதாத நூல் எது?","ta":"கீழ்க்கண்டவற்றுள் திரு. வி. க. எழுதாத நூல் எது?","optionsEn":["முருகன் அல்லது அழகு","சித்திரக்கவி","உரிமை வேட்டல்","தமிழ்ச்சோலை"],"optionsTa":["முருகன் அல்லது அழகு","சித்திரக்கவி","உரிமை வேட்டல்","தமிழ்ச்சோலை"],"answer":1},{"type":"mcq","en":"சுரதா எழுதிய நூல்களுள் தமிழ் வளர்ச்சித்துறைப் பரிசைப் பெற்ற நூல் எது?","ta":"சுரதா எழுதிய நூல்களுள் தமிழ் வளர்ச்சித்துறைப் பரிசைப் பெற்ற நூல் எது?","optionsEn":["சுரதாவின் நூல்கள்","துறைமுகம்","தேன்மழை","சுவரும் சுண்ணாம்பும்"],"optionsTa":["சுரதாவின் நூல்கள்","துறைமுகம்","தேன்மழை","சுவரும் சுண்ணாம்பும்"],"answer":2},{"type":"mcq","en":"ரூபாவதி, கலாவதி ஆகிய நாடகங்களை இயற்றியவர் யார்?","ta":"ரூபாவதி, கலாவதி ஆகிய நாடகங்களை இயற்றியவர் யார்?","optionsEn":["மறைமலையடிகள்","பரிதிமாற் கலைஞர்","சுந்தரம் பிள்ளை","திரு. வி. க."],"optionsTa":["மறைமலையடிகள்","பரிதிமாற் கலைஞர்","சுந்தரம் பிள்ளை","திரு. வி. க."],"answer":1},{"type":"mcq","en":"கீழ்க்கண்டவற்றுள் சுந்தர ராமசாமி எழுதாத நூல் எது?","ta":"கீழ்க்கண்டவற்றுள் சுந்தர ராமசாமி எழுதாத நூல் எது?","optionsEn":["புளியமரத்தின் கதை","பஞ்சும் பசியும்","ஜே. ஜே. சில குறிப்புகள்","குழந்தைகள் ஆண்கள் பெண்கள்"],"optionsTa":["புளியமரத்தின் கதை","பஞ்சும் பசியும்","ஜே. ஜே. சில குறிப்புகள்","குழந்தைகள் ஆண்கள் பெண்கள்"],"answer":1},{"type":"mcq","en":"தமிழ் - பிரெஞ்சு கையகர முதலி என்ற நூலை வெளியிட்டவர் யார்?","ta":"தமிழ் - பிரெஞ்சு கையகர முதலி என்ற நூலை வெளியிட்டவர் யார்?","optionsEn":["சுரதா","வாணிதாசன்","ஆலந்தூர் கோ.மோகனரங்கன்","பாரதிதாசன்"],"optionsTa":["சுரதா","வாணிதாசன்","ஆலந்தூர் கோ.மோகனரங்கன்","பாரதிதாசன்"],"answer":2},{"type":"mcq","en":"\"பலே, பாண்டியா! பிள்ளை நீர் ஒரு புலவன், ஐயமில்லை\" எனப் பாரதியாரால் பாராட்டப் பெற்றவர் யார்?","ta":"\"பலே, பாண்டியா! பிள்ளை நீர் ஒரு புலவன், ஐயமில்லை\" எனப் பாரதியாரால் பாராட்டப் பெற்றவர் யார்?","optionsEn":["நாமக்கல் கவிஞர்","பாரதிதாசன்","கவிமணி","ச.து.சு. யோகியார்"],"optionsTa":["நாமக்கல் கவிஞர்","பாரதிதாசன்","கவிமணி","ச.து.சு. யோகியார்"],"answer":0},{"type":"mcq","en":"நான் தனியாக வாழவில்லை, தமிழோடு வாழ்கிறேன் என்று கூறியவர் யார்?","ta":"நான் தனியாக வாழவில்லை, தமிழோடு வாழ்கிறேன் என்று கூறியவர் யார்?","optionsEn":["நாமக்கல் கவிஞர்","இராமலிங்க அடிகள்","திரு.வி.க.","பேரறிஞர் அண்ணா"],"optionsTa":["நாமக்கல் கவிஞர்","இராமலிங்க அடிகள்","திரு.வி.க.","பேரறிஞர் அண்ணா"],"answer":2},{"type":"match","en":"பொருத்துக (படைப்பாளர்கள்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. புலரி || 1. கலாப்பிரியா || <br> b. சுயம்வரம் || 2. பசுவய்யா || <br> c. மின்னற்பொழுதே தூரம் || 3. கல்யாண்ஜி || <br> d. யாரோ ஒருவனுக்காக || 4. தேவதேவன் || <br> ","ta":"பொருத்துக (படைப்பாளர்கள்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. புலரி || 1. கலாப்பிரியா || <br> b. சுயம்வரம் || 2. பசுவய்யா || <br> c. மின்னற்பொழுதே தூரம் || 3. கல்யாண்ஜி || <br> d. யாரோ ஒருவனுக்காக || 4. தேவதேவன் || <br> ","optionsEn":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-3, b-1, c-4, d-2$"],"optionsTa":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-3, b-1, c-4, d-2$"],"answer":3},{"type":"match","en":"பொருத்துக (காவியங்கள்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. வீரகாவியம் || 1. நா.காமராசன் || <br> b. இயேசு காவியம் || 2. சிற்பி பாலசுப்ரமணியன் || <br> c. ஒளிப்பறவை || 3. கண்ணதாசன் || <br> d. சகாராவைத் தாண்டாத ஒட்டகங்கள் || 4. முடியரசன் || <br> ","ta":"பொருத்துக (காவியங்கள்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. வீரகாவியம் || 1. நா.காமராசன் || <br> b. இயேசு காவியம் || 2. சிற்பி பாலசுப்ரமணியன் || <br> c. ஒளிப்பறவை || 3. கண்ணதாசன் || <br> d. சகாராவைத் தாண்டாத ஒட்டகங்கள் || 4. முடியரசன் || <br> ","optionsEn":["$a-4, b-3, c-2, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-2, b-1, c-4, d-3$"],"optionsTa":["$a-4, b-3, c-2, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-1, d-2$","$a-2, b-1, c-4, d-3$"],"answer":0},{"type":"match","en":"பொருத்துக (நூல்கள்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. புத்தகசாலை || 1. வாணிதாசன் || <br> b. தீக்குச்சிகள் || 2. சுரதா || <br> c. சிக்கனம் || 3. பாரதிதாசன் || <br> d. காடு || 4. அப்துல் ரகுமான் || <br> ","ta":"பொருத்துக (நூல்கள்):<br><br> பட்டியல் I || பட்டியல் II || <br> a. புத்தகசாலை || 1. வாணிதாசன் || <br> b. தீக்குச்சிகள் || 2. சுரதா || <br> c. சிக்கனம் || 3. பாரதிதாசன் || <br> d. காடு || 4. அப்துல் ரகுமான் || <br> ","optionsEn":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-2, d-1$","$a-2, b-1, c-4, d-3$"],"optionsTa":["$a-4, b-2, c-3, d-1$","$a-1, b-2, c-4, d-3$","$a-3, b-4, c-2, d-1$","$a-2, b-1, c-4, d-3$"],"answer":2},{"type":"mcq","en":"கீழ்க்காணும் கூற்றுகளில் தவறானவற்றைத் தேர்க:<br>1. திருவாரூர் விருத்தாசலனார் மகனார் கல்யாண சுந்தரனார் என்பதன் சுருக்கமே திரு. வி. க. என்பது.<br>2. திருவாரூர் மாவட்டத்தில் உள்ள துள்ளம் என்ற ஊரில் திரு.வி.க. பிறந்தார். இவ்வூர் தண்டலம் என்றழைக்கப்படுகிறது.<br>3. மனித வாழ்க்கையும் இளங்கோ அடிகளும், முருகன் அல்லது அழகு, பெண்ணின் பெருமை, பொதுமை வேட்டல் ஆகியவை திரு. வி. க. இயற்றியவை.<br>4. தமிழ்நடையில் எளிமையைப் புகுத்திய இவர், தமிழ்த்தென்றல் என்று சிறப்பிக்கப்படுகிறார்.","ta":"கீழ்க்காணும் கூற்றுகளில் தவறானவற்றைத் தேர்க:<br>1. திருவாரூர் விருத்தாசலனார் மகனார் கல்யாண சுந்தரனார் என்பதன் சுருக்கமே திரு. வி. க. என்பது.<br>2. திருவாரூர் மாவட்டத்தில் உள்ள துள்ளம் என்ற ஊரில் திரு.வி.க. பிறந்தார். இவ்வூர் தண்டலம் என்றழைக்கப்படுகிறது.<br>3. மனித வாழ்க்கையும் இளங்கோ அடிகளும், முருகன் அல்லது அழகு, பெண்ணின் பெருமை, பொதுமை வேட்டல் ஆகியவை திரு. வி. க. இயற்றியவை.<br>4. தமிழ்நடையில் எளிமையைப் புகுத்திய இவர், தமிழ்த்தென்றல் என்று சிறப்பிக்கப்படுகிறார்.","optionsEn":["1 மற்றும் 4 தவறானவை","2 மற்றும் 4 தவறானவை","4 மற்றும் 3 தவறானவை","2 மற்றும் 3 தவறானவை"],"optionsTa":["1 மற்றும் 4 தவறானவை","2 மற்றும் 4 தவறானவை","4 மற்றும் 3 தவறானவை","2 மற்றும் 3 தவறானவை"],"answer":3},{"type":"mcq","en":"தமிழ் வடமொழியின் மகளன்று; அது தனிக் குடும்பத்திற்கு உரிய மொழி; சமஸ்கிருதக் கலப்பின்றி அது தனித்தியங்கும் ஆற்றல் பெற்ற மொழி என்று கூறியவர் யார்?","ta":"தமிழ் வடமொழியின் மகளன்று; அது தனிக் குடும்பத்திற்கு உரிய மொழி; சமஸ்கிருதக் கலப்பின்றி அது தனித்தியங்கும் ஆற்றல் பெற்ற மொழி என்று கூறியவர் யார்?","optionsEn":["அகத்தியலிங்கம்","ஹோக்கன்","கால்டுவெல்","பிரான்சிஸ் எல்லீஸ்"],"optionsTa":["அகத்தியலிங்கம்","ஹோக்கன்","கால்டுவெல்","பிரான்சிஸ் எல்லீஸ்"],"answer":2},{"type":"mcq","en":"கீழ்க்கண்டவற்றுள் வீரமாமுனிவர் இயற்றிய நூல் எது?","ta":"கீழ்க்கண்டவற்றுள் வீரமாமுனிவர் இயற்றிய நூல் எது?","optionsEn":["நற்கருணைத் தியான மாலை","தேம்பாவணி","தாமரைத் தடாகம்","மோட்சப் பிரயாணம்"],"optionsTa":["நற்கருணைத் தியான மாலை","தேம்பாவணி","தாமரைத் தடாகம்","மோட்சப் பிரயாணம்"],"answer":1},{"type":"mcq","en":"வீரமாமுனிவர் தமிழ் எழுத்துகளின் எவ்வடிவத்தைத் திருத்தி, எழுத்துச் சீர்திருத்தத்தை மேற்கொண்டார்?","ta":"வீரமாமுனிவர் தமிழ் எழுத்துகளின் எவ்வடிவத்தைத் திருத்தி, எழுத்துச் சீர்திருத்தத்தை மேற்கொண்டார்?","optionsEn":["செய்யுள் வடிவம்","ஒலி வடிவம்","வரி வடிவம்","நாடக வடிவம்"],"optionsTa":["செய்யுள் வடிவம்","ஒலி வடிவம்","வரி வடிவம்","நாடக வடிவம்"],"answer":2},{"type":"mcq","en":"ஜி. யூ. போப் அவர்கள் திருக்குறளை எத்தனை ஆண்டுகள் படித்துச் சுவைத்தார்?","ta":"ஜி. யூ. போப் அவர்கள் திருக்குறளை எத்தனை ஆண்டுகள் படித்துச் சுவைத்தார்?","optionsEn":["முப்பதாண்டுகள்","நாற்பதாண்டுகள்","ஐம்பதாண்டுகள்","அறுபதாண்டுகள்"],"optionsTa":["முப்பதாண்டுகள்","நாற்பதாண்டுகள்","ஐம்பதாண்டுகள்","அறுபதாண்டுகள்"],"answer":1},{"type":"mcq","en":"பிரான்ஸ் தேசிய நூற்கூடத்தில் (Bibliotheque Nationale) மாணிக்கவாசகர் பிள்ளைத் தமிழ், சரளிப் புத்தகம், புதுச்சேரி அம்மன் பிள்ளைத்தமிழ் முதலிய நூல்கள் உள்ளன என்று கூறியவர் யார்?","ta":"பிரான்ஸ் தேசிய நூற்கூடத்தில் (Bibliotheque Nationale) மாணிக்கவாசகர் பிள்ளைத் தமிழ், சரளிப் புத்தகம், புதுச்சேரி அம்மன் பிள்ளைத்தமிழ் முதலிய நூல்கள் உள்ளன என்று கூறியவர் யார்?","optionsEn":["கால்டுவெல்","ஹீராஸ் பாதிரியார்","தனிநாயக அடிகள்","பெர்சிவல் பாதிரியார்"],"optionsTa":["கால்டுவெல்","ஹீராஸ் பாதிரியார்","தனிநாயக அடிகள்","பெர்சிவல் பாதிரியார்"],"answer":2},{"type":"mcq","en":"சதுரகராதி என்னும் நூலை இயற்றியவர் யார்?","ta":"சதுரகராதி என்னும் நூலை இயற்றியவர் யார்?","optionsEn":["ரா.பி. சேதுப்பிள்ளை","சோமசுந்தர பாரதியார்","குன்றக்குடி அடிகளார்","வீரமாமுனிவர்"],"optionsTa":["ரா.பி. சேதுப்பிள்ளை","சோமசுந்தர பாரதியார்","குன்றக்குடி அடிகளார்","வீரமாமுனிவர்"],"answer":3},{"type":"mcq","en":"ஜி.யூ. போப் பாய்மரக்கப்பலில் சென்னை வந்த எட்டுத் திங்களும் எந்தெந்த மொழிகளைக் கற்றறிந்தார்?","ta":"ஜி.யூ. போப் பாய்மரக்கப்பலில் சென்னை வந்த எட்டுத் திங்களும் எந்தெந்த மொழிகளைக் கற்றறிந்தார்?","optionsEn":["தமிழ், வடமொழி, தெலுங்கு","தமிழ், வடமொழி, கன்னடம்","தமிழ், தெலுங்கு, மலையாளம்","தமிழ், வடமொழி, வங்கமொழி"],"optionsTa":["தமிழ், வடமொழி, தெலுங்கு","தமிழ், வடமொழி, கன்னடம்","தமிழ், தெலுங்கு, மலையாளம்","தமிழ், வடமொழி, வங்கமொழி"],"answer":0},{"type":"mcq","en":"வீரமாமுனிவர் தமிழ் முனிவர்களுள் ஒருவராக விளங்குகின்றார் எனப் புகழ்ந்தவர் யார்?","ta":"வீரமாமுனிவர் தமிழ் முனிவர்களுள் ஒருவராக விளங்குகின்றார் எனப் புகழ்ந்தவர் யார்?","optionsEn":["பரிதிமாற் கலைஞர்","ரா.பி. சேதுப்பிள்ளை","ந.மு.வேங்கடசாமி","வையாபுரிப்பிள்ளை"],"optionsTa":["பரிதிமாற் கலைஞர்","ரா.பி. சேதுப்பிள்ளை","ந.மு.வேங்கடசாமி","வையாபுரிப்பிள்ளை"],"answer":1},{"type":"mcq","en":"ஞானக்கண்ணாடி என்ற சமய நூலை எழுதியவர் யார்?","ta":"ஞானக்கண்ணாடி என்ற சமய நூலை எழுதியவர் யார்?","optionsEn":["வீரமாமுனிவர்","கால்டுவெல்","ஜி. யூ. போப்","வேதநாயகம் பிள்ளை"],"optionsTa":["வீரமாமுனிவர்","கால்டுவெல்","ஜி. யூ. போப்","வேதநாயகம் பிள்ளை"],"answer":0},{"type":"mcq","en":"கால்டுவெல் தமிழகத்தில் வாழ்ந்த இடம் எது?","ta":"கால்டுவெல் தமிழகத்தில் வாழ்ந்த இடம் எது?","optionsEn":["புளியங்குடி","சிறுகூடல்பட்டி","மாங்குளம்","இடையன்குடி"],"optionsTa":["புளியங்குடி","சிறுகூடல்பட்டி","மாங்குளம்","இடையன்குடி"],"answer":3},{"type":"mcq","en":"துறைசார்ந்த புதிய சொற்களுக்கு விளக்கம் தருவது எது?","ta":"துறைசார்ந்த புதிய சொற்களுக்கு விளக்கம் தருவது எது?","optionsEn":["கலைக்களஞ்சியம்","கலைச்சொல் அகராதி","சொற்பிறப்பியல் அகரமுதலி","அபிதான சிந்தாமணி"],"optionsTa":["கலைக்களஞ்சியம்","கலைச்சொல் அகராதி","சொற்பிறப்பியல் அகரமுதலி","அபிதான சிந்தாமணி"],"answer":1},{"type":"mcq","en":"இலக்கியம் மற்றும் புராணம் சார்ந்த விளக்கங்களைத் தருவது எது?","ta":"இலக்கியம் மற்றும் புராணம் சார்ந்த விளக்கங்களைத் தருவது எது?","optionsEn":["கலைக் களஞ்சியம்","கலைச்சொல் அகராதி","சதுரகராதி","சொற்பிறப்பியல் அகரமுதலி"],"optionsTa":["கலைக் களஞ்சியம்","கலைச்சொல் அகராதி","சதுரகராதி","சொற்பிறப்பியல் அகரமுதலி"],"answer":0},{"type":"mcq","en":"கலைக் களஞ்சியத்தின் முன்னோடி எது?","ta":"கலைக் களஞ்சியத்தின் முன்னோடி எது?","optionsEn":["அபிதான கோசம்","அபிதான சிந்தாமணி","நாடகக் கலைக் களஞ்சியம்","குழந்தைகள் கலைக் களஞ்சியம்"],"optionsTa":["அபிதான கோசம்","அபிதான சிந்தாமணி","நாடகக் கலைக் களஞ்சியம்","குழந்தைகள் கலைக் களஞ்சியம்"],"answer":1},{"type":"mcq","en":"உளவியல், புவியியல், புள்ளியியல், வரலாறு, வானவியல் முதலிய துறைகளுக்கு அகரமுதலியைத் தொகுத்து வெளியிட்டது எது?","ta":"உளவியல், புவியியல், புள்ளியியல், வரலாறு, வானவியல் முதலிய துறைகளுக்கு அகரமுதலியைத் தொகுத்து வெளியிட்டது எது?","optionsEn":["சென்னைப் பல்கலைக்கழகம்","கலைக்கதிர் நிறுவனம்","தமிழ் வளர்ச்சிக் கழகம்","தமிழ்நாட்டுப் பாடநூல் நிறுவனம்"],"optionsTa":["சென்னைப் பல்கலைக்கழகம்","கலைக்கதிர் நிறுவனம்","தமிழ் வளர்ச்சிக் கழகம்","தமிழ்நாட்டுப் பாடநூல் நிறுவனம்"],"answer":3},{"type":"mcq","en":"அறிவியல் கலைச்சொல் களஞ்சியத்தைத் தொகுத்தவர் யார்?","ta":"அறிவியல் கலைச்சொல் களஞ்சியத்தைத் தொகுத்தவர் யார்?","optionsEn":["மணவை முஸ்தபா","தேவநேயப் பாவாணர்","இராமநாதன்","சிங்காரவேலனார்"],"optionsTa":["மணவை முஸ்தபா","தேவநேயப் பாவாணர்","இராமநாதன்","சிங்காரவேலனார்"],"answer":0},{"type":"mcq","en":"தமிழ் லெக்சிகன் எந்தப் பல்கலைக்கழகத்தால் வெளியிடப்பட்டது?","ta":"தமிழ் லெக்சிகன் எந்தப் பல்கலைக்கழகத்தால் வெளியிடப்பட்டது?","optionsEn":["அண்ணாமலை பல்கலைக்கழகம்","காமராசர் பல்கலைக்கழகம்","சென்னை பல்கலைக்கழகம்","மனோன்மணியம் சுந்தரனார் பல்கலைக்கழகம்"],"optionsTa":["அண்ணாமலை பல்கலைக்கழகம்","காமராசர் பல்கலைக்கழகம்","சென்னை பல்கலைக்கழகம்","மனோன்மணியம் சுந்தரனார் பல்கலைக்கழகம்"],"answer":2},{"type":"mcq","en":"தமிழ் லெக்சிகன் எத்தனை தொகுதிகளாக வெளியிடப்பட்டது?","ta":"தமிழ் லெக்சிகன் எத்தனை தொகுதிகளாக வெளியிடப்பட்டது?","optionsEn":["6","4","3","2"],"optionsTa":["6","4","3","2"],"answer":0},{"type":"mcq","en":"கணினி உதவியுடன் வெளிவந்த முதல் அகரமுதலி எது?","ta":"கணினி உதவியுடன் வெளிவந்த முதல் அகரமுதலி எது?","optionsEn":["கிரியாவின் தற்காலத் தமிழ் அகராதி","அபிதான கோசம்","அபிதான சிந்தாமணி","அறிவியல் கலைச்சொல் களஞ்சியம்"],"optionsTa":["கிரியாவின் தற்காலத் தமிழ் அகராதி","அபிதான கோசம்","அபிதான சிந்தாமணி","அறிவியல் கலைச்சொல் களஞ்சியம்"],"answer":0},{"type":"mcq","en":"நிகண்டு என்ற பொருளைத் தராத சொல் எது?","ta":"நிகண்டு என்ற பொருளைத் தராத சொல் எது?","optionsEn":["தொகுப்பு அகராதி","தொகையகராதி","தமிழ்ப்பா அகராதி","இணைய அகராதி"],"optionsTa":["தொகுப்பு அகராதி","தொகையகராதி","தமிழ்ப்பா அகராதி","இணைய அகராதி"],"answer":3},{"type":"mcq","en":"திராவிடச் சொற்பிறப்பியல் அகராதியைத் தொகுத்தவர்கள் யார்?","ta":"திராவிடச் சொற்பிறப்பியல் அகராதியைத் தொகுத்தவர்கள் யார்?","optionsEn":["வீரமாமுனிவர், எமினோ","ஹீராஸ், பெர்சிவல்","பரோ, எமினோ","பெப்ரீஷியஸ், பரோ"],"optionsTa":["வீரமாமுனிவர், எமினோ","ஹீராஸ், பெர்சிவல்","பரோ, எமினோ","பெப்ரீஷியஸ், பரோ"],"answer":2},{"type":"mcq","en":"தில்லையாடி வள்ளியம்மை எந்த நாட்டில் பிறந்தார்?","ta":"தில்லையாடி வள்ளியம்மை எந்த நாட்டில் பிறந்தார்?","optionsEn":["அமெரிக்கா","இத்தாலி","இந்தியா","தென்னாப்பிரிக்கா"],"optionsTa":["அமெரிக்கா","இத்தாலி","இந்தியா","தென்னாப்பிரிக்கா"],"answer":3},{"type":"mcq","en":"நாயக்கர் மரபில் முடிசூட்டிக் கொண்ட பெண்ணரசி யார்?","ta":"நாயக்கர் மரபில் முடிசூட்டிக் கொண்ட பெண்ணரசி யார்?","optionsEn":["மங்கையர்கரசி","ஜான்ஸி ராணி","இராணி மங்கம்மாள்","தடாதகைப் பிராட்டி"],"optionsTa":["மங்கையர்கரசி","ஜான்ஸி ராணி","இராணி மங்கம்மாள்","தடாதகைப் பிராட்டி"],"answer":2},{"type":"mcq","en":"தில்லையாடி வள்ளியம்மையின் தியாகத்தைப் பற்றி காந்தியடிகள் எந்த இதழில் எழுதியுள்ளார்?","ta":"தில்லையாடி வள்ளியம்மையின் தியாகத்தைப் பற்றி காந்தியடிகள் எந்த இதழில் எழுதியுள்ளார்?","optionsEn":["இந்தியன் போஸ்ட்","தென்னாப்பிரிக்கச் சத்தியாகிரகம்","இந்தியன் ஒப்பீனியன்","இந்தியன் பிரண்ட்"],"optionsTa":["இந்தியன் போஸ்ட்","தென்னாப்பிரிக்கச் சத்தியாகிரகம்","இந்தியன் ஒப்பீனியன்","இந்தியன் பிரண்ட்"],"answer":2},{"type":"mcq","en":"தென்னாப்பிரிக்க வரலாற்றில் யாருடைய பெயர் நிலைத்து நிற்கும் என்று காந்தியடிகள் குறிப்பிட்டுள்ளார்?","ta":"தென்னாப்பிரிக்க வரலாற்றில் யாருடைய பெயர் நிலைத்து நிற்கும் என்று காந்தியடிகள் குறிப்பிட்டுள்ளார்?","optionsEn":["திலகவதி","தில்லையாடி வள்ளியம்மை","ஜான்ஸி ராணி","நாகம்மை"],"optionsTa":["திலகவதி","தில்லையாடி வள்ளியம்மை","ஜான்ஸி ராணி","நாகம்மை"],"answer":1},{"type":"mcq","en":"மூவலூர் இராமாமிர்தம் அம்மையாரின் காலம் எது?","ta":"மூவலூர் இராமாமிர்தம் அம்மையாரின் காலம் எது?","optionsEn":["1886–1968","1883–1962","1870–1960","1858–1922"],"optionsTa":["1886–1968","1883–1962","1870–1960","1858–1922"],"answer":1},{"type":"mcq","en":"\"சிறைத் தண்டனைக்காக நீ வருந்துகிறாயா?\" என்று கேட்டார் காந்தியடிகள். அப்பெண், \"இல்லை இல்லை மீண்டும் சிறை செல்லத் தயார்\" என்று கூறினார். அப்பெண் யார்?","ta":"\"சிறைத் தண்டனைக்காக நீ வருந்துகிறாயா?\" என்று கேட்டார் காந்தியடிகள். அப்பெண், \"இல்லை இல்லை மீண்டும் சிறை செல்லத் தயார்\" என்று கூறினார். அப்பெண் யார்?","optionsEn":["வேலு நாச்சியார்","அஞ்சலை அம்மாள்","தில்லையாடி வள்ளியம்மை","அம்புஜதம்மாள்"],"optionsTa":["வேலு நாச்சியார்","அஞ்சலை அம்மாள்","தில்லையாடி வள்ளியம்மை","அம்புஜதம்மாள்"],"answer":2},{"type":"mcq","en":"தென்னாட்டின் ஜான்ஸிராணி என்று காந்தியடிகள் யாரை அழைத்தார்?","ta":"தென்னாட்டின் ஜான்ஸிராணி என்று காந்தியடிகள் யாரை அழைத்தார்?","optionsEn":["வேலு நாச்சியார்","அஞ்சலையம்மாள்","அம்புஜதம்மாள்","ருக்மணி"],"optionsTa":["வேலு நாச்சியார்","அஞ்சலையம்மாள்","அம்புஜதம்மாள்","ருக்மணி"],"answer":1},{"type":"mcq","en":"தேவதாசி ஒழிப்புச் சட்டத்தை நிறைவேற்றுவதற்கு உறுதுணையாக இருந்தவர் யார்?","ta":"தேவதாசி ஒழிப்புச் சட்டத்தை நிறைவேற்றுவதற்கு உறுதுணையாக இருந்தவர் யார்?","optionsEn":["மூவலூர் இராமாமிர்தம்","பண்டித ரமா பாய்","சாவித்திரிபாய் பூலே","நீலாம்பிகை அம்மையார்"],"optionsTa":["மூவலூர் இராமாமிர்தம்","பண்டித ரமா பாய்","சாவித்திரிபாய் பூலே","நீலாம்பிகை அம்மையார்"],"answer":0},{"type":"mcq","en":"சட்ட மேலவைக்குத் தேர்ந்தெடுக்கப்பட்ட முதல் பெண்மணி யார்?","ta":"சட்ட மேலவைக்குத் தேர்ந்தெடுக்கப்பட்ட முதல் பெண்மணி யார்?","optionsEn":["மூவலூர் இராமாமிர்தம்","டாக்டர் முத்துலெட்சுமி","கடலூர் அஞ்சலையம்மாள்","அம்புஜத்தம்மாள்"],"optionsTa":["மூவலூர் இராமாமிர்தம்","டாக்டர் முத்துலெட்சுமி","கடலூர் அஞ்சலையம்மாள்","அம்புஜத்தம்மாள்"],"answer":1},{"type":"mcq","en":"கீழ்க்கண்ட கூற்றுகளில் சரியானவற்றைக் காண்க:<br>1. தென்னாப்பிரிக்க நாட்டில் இந்தியரின் நலனுக்காகப் போராடிய வீரத் தமிழ் மங்கை வேலு நாச்சியார்.<br>2. தில்லையாடி வள்ளியம்மை நாகப்பட்டினம் மாவட்டத்தில், திருக்கடையூருக்குத் தெற்கே 3 கி.மீ. தொலைவில் உள்ள தில்லையாடி என்ற ஊரில் பிறந்தார்.<br>3. தனது சகோதரியின் மரணத்தை விடவும், வள்ளியம்மையின் மரணம் தனக்குப் பேரிடியாக இருந்ததென்று காந்தியடிகள் வருந்திக் கூறினார்.<br>4. காந்தியடிகள் மேற்கொண்ட சத்தியாக்கிரக வேள்விப் பணிக்கு முதல் களப்பலி ஆகி அவரை மகாத்மா எனும் உயர்நிலைக்கு உயர்த்திய பெருமை வள்ளியம்மைக்கு உண்டு.","ta":"கீழ்க்கண்ட கூற்றுகளில் சரியானவற்றைக் காண்க:<br>1. தென்னாப்பிரிக்க நாட்டில் இந்தியரின் நலனுக்காகப் போராடிய வீரத் தமிழ் மங்கை வேலு நாச்சியார்.<br>2. தில்லையாடி வள்ளியம்மை நாகப்பட்டினம் மாவட்டத்தில், திருக்கடையூருக்குத் தெற்கே 3 கி.மீ. தொலைவில் உள்ள தில்லையாடி என்ற ஊரில் பிறந்தார்.<br>3. தனது சகோதரியின் மரணத்தை விடவும், வள்ளியம்மையின் மரணம் தனக்குப் பேரிடியாக இருந்ததென்று காந்தியடிகள் வருந்திக் கூறினார்.<br>4. காந்தியடிகள் மேற்கொண்ட சத்தியாக்கிரக வேள்விப் பணிக்கு முதல் களப்பலி ஆகி அவரை மகாத்மா எனும் உயர்நிலைக்கு உயர்த்திய பெருமை வள்ளியம்மைக்கு உண்டு.","optionsEn":["1, 3 மற்றும் 4 சரியானவை","1, 2 மற்றும் 4 சரியானவை","2, 3 மற்றும் 4 சரியானவை","2, 1 மற்றும் 3 சரியானவை"],"optionsTa":["1, 3 மற்றும் 4 சரியானவை","1, 2 மற்றும் 4 சரியானவை","2, 3 மற்றும் 4 சரியானவை","2, 1 மற்றும் 3 சரியானவை"],"answer":2}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() {
+        // V240: medium-zoom only scales an image to FIT the screen. A pasted
+        // arrangement strip already fills the full width, so fit-to-screen
+        // scale was ~1x and tapping looked like nothing happened. This
+        // replaces it with a real zoom overlay that actually enlarges.
+        if (window.__qbZoomBound) return; window.__qbZoomBound = true;
+        document.addEventListener('click', function(e) {
+            var img = (e.target && e.target.closest) ? e.target.closest('.img-zoom-wrapper img, .review-question-img') : null;
+            if (img) { e.preventDefault(); e.stopPropagation(); qbOpenImgZoom(img.src, img.alt || 'Question image'); }
+        });
+    }
+    var qbZoom = { scale: 1, x: 0, y: 0, startX: 0, startY: 0, dragging: false, pinchD: 0 };
+    function qbZoomApply() {
+        var im = document.getElementById('qbZoomImg'); if (!im) return;
+        im.style.transform = 'translate(' + qbZoom.x + 'px,' + qbZoom.y + 'px) scale(' + qbZoom.scale + ')';
+        var lb = document.getElementById('qbZoomLabel'); if (lb) lb.textContent = Math.round(qbZoom.scale * 100) + '%';
+    }
+    function qbZoomSet(s) { qbZoom.scale = Math.max(1, Math.min(5, s)); qbZoomApply(); }
+    function qbOpenImgZoom(src, alt) {
+        var ov = document.getElementById('qbZoomOverlay');
+        if (!ov) {
+            ov = document.createElement('div'); ov.id = 'qbZoomOverlay';
+            ov.innerHTML = '<div class="qb-zoom-bar"><button type="button" class="qb-zoom-btn" data-z="out">-</button><span class="qb-zoom-pct" id="qbZoomLabel">200%</span><button type="button" class="qb-zoom-btn" data-z="in">+</button><button type="button" class="qb-zoom-btn qb-zoom-close" data-z="close">X</button></div><div class="qb-zoom-stage" id="qbZoomStage"><img id="qbZoomImg" alt=""></div><div class="qb-zoom-hint">Drag to move - Pinch / scroll / + - to zoom - Tap outside image to close</div>';
+            document.body.appendChild(ov);
+            ov.addEventListener('click', function(e) {
+                var b = (e.target && e.target.closest) ? e.target.closest('[data-z]') : null;
+                if (b) { var a = b.getAttribute('data-z'); if (a === 'close') qbZoomClose(); else if (a === 'in') qbZoomSet(qbZoom.scale * 1.4); else if (a === 'out') qbZoomSet(qbZoom.scale / 1.4); return; }
+                if (e.target.id === 'qbZoomStage' || e.target.id === 'qbZoomOverlay') qbZoomClose();
+            });
+            var stage = ov.querySelector('#qbZoomStage');
+            var im = ov.querySelector('#qbZoomImg');
+            im.addEventListener('dblclick', function() { qbZoom.x = 0; qbZoom.y = 0; qbZoomSet(qbZoom.scale > 1.6 ? 1 : 2.5); });
+            ov.addEventListener('wheel', function(e) { e.preventDefault(); qbZoomSet(qbZoom.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+            stage.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 1) { qbZoom.dragging = true; qbZoom.startX = e.touches[0].clientX - qbZoom.x; qbZoom.startY = e.touches[0].clientY - qbZoom.y; }
+                else if (e.touches.length === 2) { qbZoom.dragging = false; qbZoom.pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+            }, { passive: true });
+            stage.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 1 && qbZoom.dragging) { e.preventDefault(); qbZoom.x = e.touches[0].clientX - qbZoom.startX; qbZoom.y = e.touches[0].clientY - qbZoom.startY; qbZoomApply(); }
+                else if (e.touches.length === 2) { e.preventDefault(); var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (qbZoom.pinchD > 0) qbZoomSet(qbZoom.scale * (d / qbZoom.pinchD)); qbZoom.pinchD = d; }
+            }, { passive: false });
+            stage.addEventListener('touchend', function() { qbZoom.dragging = false; qbZoom.pinchD = 0; });
+            var md = false, mx = 0, my = 0;
+            stage.addEventListener('mousedown', function(e) { md = true; mx = e.clientX - qbZoom.x; my = e.clientY - qbZoom.y; });
+            document.addEventListener('mousemove', function(e) { if (md) { qbZoom.x = e.clientX - mx; qbZoom.y = e.clientY - my; qbZoomApply(); } });
+            document.addEventListener('mouseup', function() { md = false; });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') qbZoomClose(); });
+        }
+        var im2 = document.getElementById('qbZoomImg');
+        im2.src = src; im2.alt = alt || '';
+        qbZoom.scale = 2; qbZoom.x = 0; qbZoom.y = 0;
+        ov.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        qbZoomApply();
+    }
+    function qbZoomClose() {
+        var ov = document.getElementById('qbZoomOverlay'); if (ov) ov.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? (q.en || q.ta) : (q.ta || q.en); }
+    function getCurrentOptions(q) { var a = currentLanguage === "en" ? q.optionsEn : q.optionsTa; var b = currentLanguage === "en" ? q.optionsTa : q.optionsEn; var arr = (a && a.some(function(o){ return o; })) ? a.slice() : (b || []).slice(); while(arr.length && !String(arr[arr.length-1] || '').trim()) arr.pop(); return arr.map(function(o){ return String(o || '').replace(/\s*\(correc?t+\)\s*$/i, '').replace(/\s+correc?t\s*$/i, ''); }); }
+        // V216: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        // V217: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        function qbDirectionFor(idx){ var n = idx + 1; function dirOf(o){ return currentLanguage === "en" ? (o.directionEn || o.direction || "") : (o.directionTa || o.directionEn || o.direction || ""); } var own = dirOf(QUESTIONS[idx] || {}); if(own) return { text: own, range: (QUESTIONS[idx]||{}).directionRange || "" }; for(var j=0;j<QUESTIONS.length;j++){ var o = QUESTIONS[j] || {}; var txt = dirOf(o); if(!txt) continue; var m = String(o.directionRange || "").match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(!m) m = String(txt).match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(m && n >= parseInt(m[1],10) && n <= parseInt(m[2],10)) return { text: txt, range: o.directionRange || ("Q"+m[1]+"-Q"+m[2]) }; } return { text: "", range: "" }; }
+        function qbFixMangledTextDollar(s){ if(!s || s.indexOf(String.fromCharCode(36))<0) return s; var out=String(s); var cmd='(?:text|mathrm|textbf|textit|emph|mathbf)'; var BS=String.fromCharCode(92); var re1=new RegExp(BS+String.fromCharCode(36)+' *'+BS+BS+cmd+BS+String.fromCharCode(123)+BS+String.fromCharCode(36)+' *([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re1,'$1'); var re2=new RegExp(BS+String.fromCharCode(36)+BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125)+BS+String.fromCharCode(36),'g'); out=out.replace(re2,'$1'); var re3=new RegExp(BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re3,'$1'); return out; }
+        // V218: $...$ with NO maths character inside is not maths (Match: $m - 1.$ , $A-4, B-1, C-2, D-3$). Unwrap to plain text.
+        function qbIsFakeMath(inner){ var s=String(inner||String.fromCharCode(39)+String.fromCharCode(39)).trim(); if(!s) return true; if(s.indexOf(String.fromCharCode(92))>=0) return false; var MATH=String.fromCharCode(94)+String.fromCharCode(95)+String.fromCharCode(61)+String.fromCharCode(43)+String.fromCharCode(42)+String.fromCharCode(47)+String.fromCharCode(60)+String.fromCharCode(62)+String.fromCharCode(124)+String.fromCharCode(123)+String.fromCharCode(125)+String.fromCharCode(91)+String.fromCharCode(93); for(var k=0;k<s.length;k++){ if(MATH.indexOf(s.charAt(k))>=0) return false; } return true; }
+        function qbUnwrapFakeMath(s){ s = qbFixMangledTextDollar(s); if(!s || s.indexOf(String.fromCharCode(36))<0) return s; return String(s).replace(/\$[^$\n]+\$/g, function(m){ var inner=m.slice(1,-1); if(qbIsFakeMath(inner)) return inner; return m; }); }
+    function qbFixUnpairedDollar(s){ if(!s || s.indexOf(String.fromCharCode(36)) < 0) return s; var str = String(s), count = 0, lastIdx = -1; for(var i = 0; i < str.length; i++){ if(str[i] === String.fromCharCode(36) && (i === 0 || str[i-1] !== String.fromCharCode(92))){ count++; lastIdx = i; } } if(count % 2 === 1 && lastIdx >= 0){ var tail = str.slice(lastIdx + 1, lastIdx + 13); if(/[<>=+\-*/^\\]/.test(tail)) str = str.slice(0, lastIdx) + str.slice(lastIdx + 1); } return str; } // V196: lone $ never renders as maths - drop it
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        // V210: ### = line break in question text too (letters).
+        out = out.replace(/\s*###\s*/g, '<br>').replace(/\s*\[PARA\]\s*/g, '<br><br>');
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/[\t\r\n]+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/[\t\r\n]+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 4) rows.push([(cells[0] + ' ' + cells[1]).trim(), (cells[2] + ' ' + cells[3]).trim()]); // V226: stored table row is [marker, text, marker, text] — keep BOTH pairs
+                else if (cells.length === 3 && cells[1] === '') rows.push([cells[0], cells[2]]); // old spacer table
+                else if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        function qbSplitMatchMarker(c){ var s=String(c || '').trim(); var sp=s.indexOf(' '); if(sp<=0) return ['',s]; var tok=s.slice(0,sp); var core=tok; if(core.charAt(0)==='(') core=core.slice(1); var last=core.charAt(core.length-1); if(last===')' || last==='.') core=core.slice(0,-1); if(!core) return ['',s]; var isNum=true; for(var k=0;k<core.length;k++){ if(core.charAt(k)<'0' || core.charAt(k)>'9'){ isNum=false; break; } } if(isNum) return [tok,s.slice(sp+1).trim()]; if(core.length===1){ var code=core.charCodeAt(0); if((code>=65 && code<=69) || (code>=97 && code<=101) || (code>=2949 && code<=2952)) return [tok,s.slice(sp+1).trim()]; } var low=core.toLowerCase(); if(low==='i' || low==='ii' || low==='iii' || low==='iv' || low==='v') return [tok,s.slice(sp+1).trim()]; return ['',s]; }
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br><br>';
+        out += "<table style='width:100%; border-collapse:collapse; table-layout:fixed;'>";
+        out += "<colgroup><col style='width:2.4em'><col style='width:46%'><col style='width:2.4em'><col></colgroup>";
+        out += "<tr><td colspan='2' style='padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td colspan='2' style='padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) { var L = qbSplitMatchMarker(rows[ri][0]); var R = qbSplitMatchMarker(rows[ri][1]); out += "<tr><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + L[0] + "</td><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + L[1] + "</td><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + R[0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + R[1] + "</td></tr>"; }
+        out += '</table>';
+        return out;
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(txt))); // V218
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const _qbDir = qbDirectionFor(currentIndex); const dirText = _qbDir.text; const dirRange = _qbDir.range; // V216
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${dirRange ? 'Directions (' + dirRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(qbUnwrapFakeMath(txt));
+            if (_tbl) { displayTxt = _tbl; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(opt)))}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        // V202: re-tapping the selected option KEEPS it selected (see selectOption).
+        userAnswers[currentIndex] = optIndex;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${qbUnwrapFakeMath(optsArray[idx])}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const _qbDirR = qbDirectionFor(i); const dirTextR = _qbDirR.text; const dirRangeR = _qbDirR.range; // V216
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${dirRangeR ? 'Directions (' + dirRangeR + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(qbUnwrapFakeMath(txt)) || qbUnwrapFakeMath(txt)) : qbUnwrapFakeMath(txt);
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-wrap;">Q${i+1}. ${displayTxtR}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        // V202: save the per-question answers so a later review open (?review=true)
+        // can restore them. This key was read by checkForReview but NEVER saved.
+        try { localStorage.setItem("reviewAnswers", JSON.stringify(userAnswers)); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++; // V200: -1/undefined are skipped, not wrong (same as confirmLeaveResult)
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    // V202: the review path was defined but never called, so ?review=true never restored answers.
+    if (new URLSearchParams(window.location.search).get("review") === "true") { checkForReview(); }
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        // V202: an empty injected array must NOT wipe good in-memory answers.
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers) && injectedAnswers.length > 0) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
