@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>SPT-SC-7 - 8TH SCIENCE FULL (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        html { font-size: 15px; }
+        .institute-name { font-size: calc(15px * 1.8) !important; }
+        .qb-sec-chip { font-size: calc(15px * 0.8) !important; }
+        .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .question-text { font-size: calc(15px * 1.15) !important; }
+        .review-card .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .option-item .marker { font-size: calc(16px * 0.875) !important; }
+        .review-card .your-answer, .review-card .correct-answer { font-size: calc(15px * 0.8125); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-wrap; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; }
+        .qb-match-table td, .qb-match-table th { white-space: pre-wrap; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: pre-wrap !important; max-width: 100% !important; } /* V263: card itself NOT pre-wrap - template indentation rendered as large blank gap after question */
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-wrap !important; word-wrap: break-word !important; padding-bottom: 0 !important; line-height: 1.5 !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        #qbZoomOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 100000; display: none; flex-direction: column; align-items: center; justify-content: center; }
+        .qb-zoom-bar { display: flex; gap: 10px; align-items: center; padding: 10px; }
+        .qb-zoom-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-light); background: #0f2b1f; color: var(--text-primary); font-size: 20px; font-weight: 800; cursor: pointer; }
+        .qb-zoom-pct { color: #fcd34d; font-weight: 800; min-width: 56px; text-align: center; }
+        .qb-zoom-stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+        .qb-zoom-img { max-width: 94vw; max-height: 80vh; object-fit: contain; cursor: grab; will-change: transform; }
+        .qb-zoom-hint { color: #a7f3d0; font-size: 12px; padding: 8px 10px; text-align: center; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> SPT-SC-7 - SCIENCE</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "SCIENCE",
+        testNo: "SPT-SC-7",
+        date: "17/12/2026",
+        subject: "SCIENCE",
+        topic: "8TH SCIENCE FULL",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"The need for standard units for physical quantities was recognised at the 11th General Conference on Weights and Measures, Paris, in:","ta":"இயற்பியல் அளவுகளுக்கான தரப்படுத்தப்பட்ட அலகுகளின் தேவை பாரிஸில் நடைபெற்ற 11-வது எடைகள் மற்றும் அளவீடுகள் பொது மாநாட்டில் ஏற்றுக்கொள்ளப்பட்ட ஆண்டு:","optionsEn":["1948","1960","1971","1983"],"optionsTa":["1948","1960","1971","1983"],"answer":1},{"type":"mcq","en":"An atomic clock has an accuracy of one second in every:","ta":"அணுக் கடிகாரத்தின் துல்லியம் ஒவ்வொரு எத்தனை வினாடிகளுக்கு ஒரு வினாடி ஆகும்?","optionsEn":["$10^6 s$","$10^9 s$","$10^{11} s$","$10^{13} s$"],"optionsTa":["$10^6 s$","$10^9 s$","$10^{11} s$","$10^{13} s$"],"answer":3},{"type":"mcq","en":"The barometer was invented by:","ta":"காற்றழுத்தமானியைக் (Barometer) கண்டறிந்தவர்:","optionsEn":["Blaise Pascal","Torricelli","Isaac Newton","Daniel Bernoulli"],"optionsTa":["பிளெய்ஸ் பாஸ்கல்","டாரிசெல்லி","ஐசக் நியூட்டன்","டேனியல் பெர்னௌலி"],"answer":1},{"type":"mcq","en":"A thrust of 600 N acts perpendicularly on a surface of area $0.2 m^2$. The pressure exerted is:","ta":"$0.2 m^2$ பரப்பளவு கொண்ட பரப்பின் மீது 600 N உந்துவிசை செங்குத்தாகச் செயல்படுகிறது எனில், ஏற்படும் அழுத்தம்:","optionsEn":["120 Pa","300 Pa","3000 Pa","12000 Pa"],"optionsTa":["120 Pa","300 Pa","3000 Pa","12000 Pa"],"answer":2},{"type":"mcq","en":"Two plane mirrors are inclined to each other at an angle of $60^\\circ$. The number of images formed is:","ta":"இரு சமதள ஆடிகள் $60^\\circ$ கோணத்தில் சாய்வாக வைக்கப்பட்டுள்ளன எனில், உருவாகும் பிம்பங்களின் எண்ணிக்கை:","optionsEn":["3","4","5","6"],"optionsTa":["3","4","5","6"],"answer":2},{"type":"mcq","en":"The speed of light in air is $3 \\times 10^8 m s^{-1}$ and in a medium it is $1.5 \\times 10^8 m s^{-1}$. The refractive index of the medium is:","ta":"காற்றில் ஒளியின் திசைவேகம் $3 \\times 10^8 m s^{-1}$ மற்றும் ஒரு ஊடகத்தில் அதன் திசைவேகம் $1.5 \\times 10^8 m s^{-1}$ எனில், அவ்வூடகத்தின் ஒளிவிலகல் எண்:","optionsEn":["1.5","2","2.5","3"],"optionsTa":["1.5","2","2.5","3"],"answer":1},{"type":"mcq","en":"The specific heat capacity of water is $4200 J kg^{-1}K^{-1}$. The heat required to raise the temperature o$f^{3} kg$ of water by 5 K is:","ta":"நீரின் தன்வெப்ப ஏற்புத்திறன் $4200 J kg^{-1}K^{-1}$. 3 kg நீரின் வெப்பநிலையை 5 K உயர்த்தத் தேவையான வெப்பம்:","optionsEn":["21000 J","42000 J","63000 J","84000 J"],"optionsTa":["21000 J","42000 J","63000 J","84000 J"],"answer":2},{"type":"mcq","en":"The gold-leaf electroscope was developed in 1787 by:","ta":"பொன் இலை நிலைமின்காட்டியை 1787-இல் உருவாக்கியவர்:","optionsEn":["William Gilbert","Abraham Bennet","Alessandro Volta","Michael Faraday"],"optionsTa":["வில்லியம் கில்பர்ட்","ஆபிரகாம் பென்னட்","அலெஸாண்ட்ரோ வோல்டா","மைக்கேல் ஃபாரடே"],"answer":1},{"type":"mcq","en":"Mangalyaan was successfully placed in the orbit of Mars on:","ta":"மங்கள்யான் செவ்வாய்க் கோளின் சுற்றுப்பாதையில் வெற்றிகரமாக நிலைநிறுத்தப்பட்ட நாள்:","optionsEn":["5 November 2013","24 September 2014","22 October 2008","22 July 2019"],"optionsTa":["5 நவம்பர் 2013","24 செப்டம்பர் 2014","22 அக்டோபர் 2008","22 ஜூலை 2019"],"answer":1},{"type":"mcq","en":"The strongest natural magnet is:","ta":"மிக வலிமையான இயற்கைக் காந்தம் எது?","optionsEn":["Pyrrhotite","Lodestone","Ferrite","Columbite"],"optionsTa":["பைரோடைட்","லோட்ஸ்டோன் (Lodestone)","ஃபெரைட்","கொலம்பைட்"],"answer":1},{"type":"mcq","en":"The symbol of an element is derived from its Latin name Stibium. The element is:","ta":"ஒரு தனிமத்தின் குறியீடு அதன் இலத்தீன் பெயரான ஸ்டிபியம் (Stibium) என்பதிலிருந்து பெறப்பட்டது. அத்தனிமம்:","optionsEn":["Tin","Antimony","Silver","Lead"],"optionsTa":["வெள்ளீயம்","ஆண்டிமனி","வெள்ளி","காரீயம்"],"answer":1},{"type":"mcq","en":"The catalyst used in Haber's process for the manufacture of ammonia is:","ta":"அம்மோனியா தயாரிப்பில் ஹேபர் முறையில் பயன்படுத்தப்படும் வினையூக்கி:","optionsEn":["Nickel","Iron","Platinum","Copper"],"optionsTa":["நிக்கல்","இரும்பு","பிளாட்டினம்","தாமிரம்"],"answer":1},{"type":"mcq","en":"Who gave the name \"oxygen\" to the gas?","ta":"வாயுவிற்கு \"ஆக்ஸிஜன்\" என்று பெயரிட்டவர் யார்?","optionsEn":["W. Scheele","Joseph Priestley","Lavoisier","Daniel Rutherford"],"optionsTa":["சி. டபிள்யூ. ஷீலே","ஜோசப் பிரீஸ்ட்லி","லவாய்சியர்","டேனியல் ரூதர்ஃபோர்ட்"],"answer":2},{"type":"mcq","en":"The neutron was discovered in 1932 by:","ta":"நியூட்ரானை 1932-இல் கண்டறிந்தவர்:","optionsEn":["Goldstein","James Chadwick","William Crookes","Thomson"],"optionsTa":["கோல்ட்ஸ்டீன்","ஜேம்ஸ் சாட்விக்","வில்லியம் குரூக்ஸ்","ஜே. ஜே. தாம்சன்"],"answer":1},{"type":"mcq","en":"The latent heat of fusion of ice is:","ta":"பனிக்கட்டியின் உருகுதலின் உள்ளுறை வெப்பம்:","optionsEn":["$80 cal/g$","$540 cal/g$","$1 cal/g$","$100 cal/g$"],"optionsTa":["$80 cal/g$","$540 cal/g$","$1 cal/g$","$100 cal/g$"],"answer":0},{"type":"mcq","en":"Which acid is known as the \"king of chemicals\"?","ta":"\"வேதிப் பொருட்களின் அரசன்\" என்று அழைக்கப்படும் அமிலம் எது?","optionsEn":["Hydrochloric acid","Nitric acid","Sulphuric acid","Acetic acid"],"optionsTa":["ஹைட்ரோகுளோரிக் அமிலம்","நைட்ரிக் அமிலம்","சல்பூரிக் அமிலம்","அசிட்டிக் அமிலம்"],"answer":2},{"type":"mcq","en":"Which by-product of the destructive distillation of coal contains about 98% carbon?","ta":"நிலக்கரியின் சிதைவு காய்ச்சி வடித்தலில் கிடைக்கும் துணைப் பொருட்களில் சுமார் 98% கார்பனைக் கொண்டது எது?","optionsEn":["Coal tar","Coke","Coal gas","Ammonia"],"optionsTa":["நிலக்கரித் தார்","கல்கரி (Coke)","நிலக்கரி வாயு","அம்மோனியா"],"answer":1},{"type":"mcq","en":"Who discovered the smallpox vaccine and coined the term \"vaccination\"?","ta":"பெரியம்மை தடுப்பூசியைக் கண்டறிந்து \"தடுப்பூசி போடுதல்\" (Vaccination) என்ற சொல்லை உருவாக்கியவர் யார்?","optionsEn":["Louis Pasteur","Alexander Fleming","Edward Jenner","Robert Koch"],"optionsTa":["லூயி பாஸ்டர்","அலெக்சாண்டர் ஃபிளமிங்","எட்வர்ட் ஜென்னர்","ராபர்ட் கோச்"],"answer":2},{"type":"mcq","en":"Choose the correct pair.","ta":"சரியான இணையைத் தேர்வு செய்க.","optionsEn":["Phaeophyceae – Phycoerythrin","Rhodophyceae – Fucoxanthin","Cyanophyceae – Phycocyanin","Chlorophyceae – Phycocyanin"],"optionsTa":["பழுப்புக் கடற்பாசி (Phaeophyceae) – பைக்கோஎரித்ரின்","சிவப்புக் கடற்பாசி (Rhodophyceae) – ஃபியூகோசாந்தின்","நீலப்பச்சைப் பாசி (Cyanophyceae) – பைக்கோசயனின்","பச்சைப் பாசி (Chlorophyceae) – பைக்கோசயனின்"],"answer":2},{"type":"mcq","en":"Choose the correct pair.","ta":"சரியான இணையைத் தேர்வு செய்க.","optionsEn":["Shoulder – Hinge joint","Elbow – Hinge joint","Atlas and axis – Ball and socket joint","Thumb – Pivot joint"],"optionsTa":["தோள்பட்டை – கீல் மூட்டு","முழங்கை – கீல் மூட்டு","அட்லஸ் மற்றும் அச்சு – பந்து மற்றும் கிண்ண மூட்டு","கட்டைவிரல் – சுழல் மூட்டு"],"answer":1},{"type":"mcq","en":"Choose the correct pair.","ta":"சரியான இணையைத் தேர்வு செய்க.","optionsEn":["Kharif crop – Wheat","Rabi crop – Paddy","Zaid crop – Muskmelon","Kharif crop – Mustard"],"optionsTa":["காரிஃப் பயிர் – கோதுமை","ராபி பயிர் – நெல்","சையத் பயிர் – முலாம்பழம்","காரிஃப் பயிர் – கடுகு"],"answer":2},{"type":"mcq","en":"Choose the correct pair.","ta":"சரியான இணையைத் தேர்வு செய்க.","optionsEn":["Blue Cross of India – Founded by Captain V. Sundaram","Chipko Movement – Wangari Maathai","Green Belt Movement – Sunderlal Bahuguna","Navadanya Seed Bank – Chennai"],"optionsTa":["இந்திய நீலச் சிலுவை – கேப்டன் வி. சுந்தரத்தால் நிறுவப்பட்டது","சிப்கோ இயக்கம் – வாங்கரி மாத்தாய்","பசுமைப் பட்டை இயக்கம் – சுந்தர்லால் பகுகுணா","நவதான்யா விதை வங்கி – சென்னை"],"answer":0},{"type":"mcq","en":"Choose the correct pair.","ta":"சரியான இணையைத் தேர்வு செய்க.","optionsEn":["Estrogen – Secreted by the testes","Testosterone – Secreted by the ovaries","Oxytocin – Causes expulsion of milk from the breast","Prolactin – Contraction of the uterus during childbirth"],"optionsTa":["ஈஸ்ட்ரோஜன் – விந்தகங்களால் சுரக்கப்படுகிறது","டெஸ்டோஸ்டிரோன் – அண்டகங்களால் சுரக்கப்படுகிறது","ஆக்ஸிடோசின் – மார்பகத்திலிருந்து பால் வெளியேறக் காரணம்","புரோலாக்டின் – பிரசவத்தின் போது கருப்பைச் சுருக்கம்"],"answer":2},{"type":"mcq","en":"Choose the correct pair.","ta":"சரியான இணையைத் தேர்வு செய்க.","optionsEn":["Cornea – Watery fluid between the lens and the cornea","Aqueous humour – Nourishes the lens and the cornea","Vitreous humour – Colored portion of the eye","Iris – Refracts light entering the eye"],"optionsTa":["கார்னியா – லென்ஸ் மற்றும் கார்னியாவிற்கு இடையிலான நீர்மம்","அக்வஸ் ஹியூமர் – லென்ஸ் மற்றும் கார்னியாவிற்கு ஊட்டமளிக்கிறது","விட்ரியஸ் ஹியூமர் – கண்ணின் நிறமுடைய பகுதி","கருவிழி – கண்ணிற்குள் நுழையும் ஒளியை விலகலடையச் செய்கிறது"],"answer":1},{"type":"match","en":"Match the base quantities with their SI units.<br><br> COLUMN 1 || COLUMN 2 || <br> a. Temperature || 1. mole || <br> b. Electric current || 2. candela || <br> c. Amount of substance || 3. kelvin || <br> d. Luminous intensity || 4. ampere || <br> ","ta":"அடிப்படை அளவுகளை அவற்றின் SI அலகுகளுடன் பொருத்துக.<br><br> பட்டியல் 1 || பட்டியல் 2 || <br> a. வெப்பநிலை || 1. மோல் (mole) || <br> b. மின்னோட்டம் || 2. கேண்டெலா (candela) || <br> c. பொருளின் அளவு || 3. கெல்வின் (kelvin) || <br> d. ஒளிச்செறிவு || 4. ஆம்பியர் (ampere) || <br> ","optionsEn":["$a-3, b-4, c-1, d-2$","$a-3, b-4, c-2, d-1$","$a-4, b-3, c-1, d-2$","$a-1, b-4, c-3, d-2$"],"optionsTa":["$a-3, b-4, c-1, d-2$","$a-3, b-4, c-2, d-1$","$a-4, b-3, c-1, d-2$","$a-1, b-4, c-3, d-2$"],"answer":0},{"type":"match","en":"Match the mirrors and devices with their uses.<br><br> COLUMN 1 || COLUMN 2 || <br> a. Concave mirror || 1. Rear-view mirror in vehicles || <br> b. Convex mirror || 2. Make-up mirror || <br> c. Parabolic mirror || 3. Solar cookers and radio telescopes || <br> d. Periscope || 4. Mirrors or prisms inclined at $45^\\circ$ || <br> ","ta":"ஆடிகள் மற்றும் கருவிகளை அவற்றின் பயன்களுடன் பொருத்துக.<br><br> பட்டியல் 1 || பட்டியல் 2 || <br> a. குழியாடி || 1. வாகனங்களின் பின்னோக்கிக் கண்ணாடி || <br> b. குவியாடி || 2. ஒப்பனைக் கண்ணாடி || <br> c. பரவளைய ஆடி || 3. சூரிய அடுப்புகள் மற்றும் ரேடியோ தொலைநோக்கிகள் || <br> d. பெரிஸ்கோப் || 4. $45^\\circ$ கோணத்தில் சாய்வாக உள்ள ஆடிகள் அல்லது பட்டகங்கள் || <br> ","optionsEn":["$a-1, b-2, c-3, d-4$","$a-2, b-1, c-4, d-3$","$a-2, b-1, c-3, d-4$","$a-2, b-3, c-1, d-4$"],"optionsTa":["$a-1, b-2, c-3, d-4$","$a-2, b-1, c-4, d-3$","$a-2, b-1, c-3, d-4$","$a-2, b-3, c-1, d-4$"],"answer":2},{"type":"match","en":"Match the modes of heat transfer and processes with their descriptions.<br><br> COLUMN 1 || COLUMN 2 || <br> a. Conduction || 1. Takes place even in vacuum || <br> b. Convection || 2. Takes place in solids || <br> c. Radiation || 3. Takes place in liquids and gases || <br> d. Sublimation || 4. Solid directly to gas || <br> ","ta":"வெப்பப் பரிமாற்ற முறைகள் மற்றும் நிகழ்வுகளை அவற்றின் விளக்கங்களுடன் பொருத்துக.<br><br> பட்டியல் 1 || பட்டியல் 2 || <br> a. வெப்பக் கடத்தல் || 1. வெற்றிடத்திலும் நடைபெறும் || <br> b. வெப்பச் சலனம் || 2. திடப்பொருட்களில் நடைபெறும் || <br> c. வெப்பக் கதிர்வீச்சு || 3. நீர்மங்கள் மற்றும் வாயுக்களில் நடைபெறும் || <br> d. பதங்கமாதல் || 4. திடப்பொருள் நேரடியாக வாயுவாக மாறுதல் || <br> ","optionsEn":["$a-3, b-2, c-1, d-4$","$a-2, b-3, c-4, d-1$","$a-2, b-1, c-3, d-4$","$a-2, b-3, c-1, d-4$"],"optionsTa":["$a-3, b-2, c-1, d-4$","$a-2, b-3, c-4, d-1$","$a-2, b-1, c-3, d-4$","$a-2, b-3, c-1, d-4$"],"answer":3},{"type":"match","en":"Match the elements with their symbols.<br><br> COLUMN 1 || COLUMN 2 || <br> a. Sodium || 1. Cu || <br> b. Potassium || 2. K || <br> c. Iron || 3. Fe || <br> d. Copper || 4. Na || <br> ","ta":"தனிமங்களை அவற்றின் குறியீடுகளுடன் பொருத்துக.<br><br> பட்டியல் 1 || பட்டியல் 2 || <br> a. சோடியம் || 1. Cu || <br> b. பொட்டாசியம் || 2. K || <br> c. இரும்பு || 3. Fe || <br> d. தாமிரம் || 4. Na || <br> ","optionsEn":["$a-4, b-2, c-3, d-1$","$a-2, b-4, c-3, d-1$","$a-4, b-2, c-1, d-3$","$a-1, b-2, c-3, d-4$"],"optionsTa":["$a-4, b-2, c-3, d-1$","$a-2, b-4, c-3, d-1$","$a-4, b-2, c-1, d-3$","$a-1, b-2, c-3, d-4$"],"answer":0},{"type":"match","en":"Match the fuel gases with their constituents.<br><br> COLUMN 1 || COLUMN 2 || <br> a. Producer gas || 1. Carbon monoxide and hydrogen || <br> b. Water gas || 2. Carbon monoxide and nitrogen || <br> c. Coal gas || 3. Hydrogen, methane and carbon monoxide || <br> d. Bio-gas || 4. Methane and carbon dioxide || <br> ","ta":"எரிவாயுக்களை அவற்றின் உட்பொருட்களுடன் பொருத்துக.<br><br> பட்டியல் 1 || பட்டியல் 2 || <br> a. உற்பத்தி வாயு || 1. கார்பன் மோனாக்சைடு மற்றும் ஹைட்ரஜன் || <br> b. நீர் வாயு || 2. கார்பன் மோனாக்சைடு மற்றும் நைட்ரஜன் || <br> c. நிலக்கரி வாயு || 3. ஹைட்ரஜன், மீத்தேன் மற்றும் கார்பன் மோனாக்சைடு || <br> d. உயிரி வாயு || 4. மீத்தேன் மற்றும் கார்பன் டை ஆக்சைடு || <br> ","optionsEn":["$a-1, b-2, c-3, d-4$","$a-2, b-1, c-4, d-3$","$a-2, b-1, c-3, d-4$","$a-3, b-1, c-2, d-4$"],"optionsTa":["$a-1, b-2, c-3, d-4$","$a-2, b-1, c-4, d-3$","$a-2, b-1, c-3, d-4$","$a-3, b-1, c-2, d-4$"],"answer":2},{"type":"match","en":"Match the agricultural institutions with their descriptions.<br><br> COLUMN 1 || COLUMN 2 || <br> a. IARI || 1. Farm science centre || <br> b. ICAR || 2. Commonly known as the Pusa Institute || <br> c. KVK || 3. Autonomous body co-ordinating agricultural research and education || <br> d. FCI || 4. Set up on 14 January 1965 at Chennai || <br> ","ta":"வேளாண் நிறுவனங்களை அவற்றின் விளக்கங்களுடன் பொருத்துக.<br><br> பட்டியல் 1 || பட்டியல் 2 || <br> a. IARI || 1. வேளாண் அறிவியல் மையம் || <br> b. ICAR || 2. பொதுவாக பூசா நிறுவனம் என அறியப்படுகிறது || <br> c. KVK || 3. வேளாண் ஆராய்ச்சி மற்றும் கல்வியை ஒருங்கிணைக்கும் தன்னாட்சி அமைப்பு || <br> d. FCI || 4. 14 ஜனவரி 1965-இல் சென்னையில் நிறுவப்பட்டது || <br> ","optionsEn":["$a-2, b-3, c-1, d-4$","$a-3, b-2, c-1, d-4$","$a-2, b-1, c-3, d-4$","$a-2, b-3, c-4, d-1$"],"optionsTa":["$a-2, b-3, c-1, d-4$","$a-3, b-2, c-1, d-4$","$a-2, b-1, c-3, d-4$","$a-2, b-3, c-4, d-1$"],"answer":0},{"type":"mcq","en":"Choose the odd one out.","ta":"பொருந்தாத ஒன்றைத் தேர்வு செய்க.","optionsEn":["Length","Mass","Plane angle","Time"],"optionsTa":["நீளம்","நிறை","தளக் கோணம்","காலம்"],"answer":2},{"type":"mcq","en":"Choose the odd one out.","ta":"பொருந்தாத ஒன்றைத் தேர்வு செய்க.","optionsEn":["Conduction","Convection","Radiation","Sublimation"],"optionsTa":["வெப்பக் கடத்தல்","வெப்பச் சலனம்","வெப்பக் கதிர்வீச்சு","பதங்கமாதல்"],"answer":3},{"type":"mcq","en":"Choose the odd one out.","ta":"பொருந்தாத ஒன்றைத் தேர்வு செய்க.","optionsEn":["Sulphur","Carbon","Phosphorus","Arsenic"],"optionsTa":["கந்தகம்","கார்பன்","பாஸ்பரஸ்","ஆர்சனிக்"],"answer":3},{"type":"mcq","en":"Choose the odd one out.","ta":"பொருந்தாத ஒன்றைத் தேர்வு செய்க.","optionsEn":["Riccia","Anthoceros","Funaria","Nephrolepis"],"optionsTa":["ரிக்ஸியா","ஆந்தோசெரஸ்","ஃபியூனேரியா","நெஃப்ரோலெபிஸ்"],"answer":3},{"type":"mcq","en":"Choose the odd one out among musical instruments.","ta":"இசைக்கருவிகளில் பொருந்தாத ஒன்றைத் தேர்வு செய்க.","optionsEn":["Flute","Trumpet","Shehnai","Violin"],"optionsTa":["புல்லாங்குழல்","எக்காளம் (Trumpet)","ஷெனாய்","வயலின்"],"answer":3},{"type":"mcq","en":"Choose the odd one out among animals.","ta":"விலங்குகளில் பொருந்தாத ஒன்றைத் தேர்வு செய்க.","optionsEn":["Snow leopard","Asiatic lion","Nilgiri Tahr","Dodo"],"optionsTa":["பனிச்சிறுத்தை","ஆசியச் சிங்கம்","நீலகிரி வரையாடு","டோடோ (Dodo)"],"answer":3},{"type":"assertion","en":"Assertion (A): Sound cannot travel through a vacuum.<br><br>Reason (R): Sound needs a material medium for its propagation.","ta":"கூற்று (A): வெற்றிடத்தின் வழியே ஒலி பயணிக்க முடியாது.<br><br>காரணம் (R): ஒலி பரவுவதற்கு ஒரு பொருள் ஊடகம் தேவை.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true."],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி."],"answer":0},{"type":"assertion","en":"Assertion (A): Ice floats on water.<br><br>Reason (R): The density of ice is higher than the density of water.","ta":"கூற்று (A): பனிக்கட்டி நீரில் மிதக்கும்.<br><br>காரணம் (R): பனிக்கட்டியின் அடர்த்தி நீரின் அடர்த்தியை விட அதிகம்.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true."],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி."],"answer":2},{"type":"assertion","en":"Assertion (A): A fuse wire melts when the current exceeds a safe limit.<br><br>Reason (R): A fuse wire is made of an alloy of lead and tin with a very low melting point.","ta":"கூற்று (A): மின்னோட்டம் பாதுகாப்பான அளவை விட அதிகரிக்கும் போது உருகி இழை (fuse wire) உருகுகிறது.<br><br>காரணம் (R): உருகி இழை மிகக் குறைந்த உருகுநிலை கொண்ட காரீயம் மற்றும் வெள்ளீயக் கலவையால் ஆனது.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true."],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி."],"answer":0},{"type":"assertion","en":"Assertion (A): Water is called the universal solvent.<br><br>Reason (R): Pure water is neutral and shows no action towards litmus paper.","ta":"கூற்று (A): நீர் உலகளாவிய கரைப்பான் என்று அழைக்கப்படுகிறது.<br><br>காரணம் (R): தூய நீர் நடுநிலையானது மற்றும் லிட்மஸ் தாளில் எந்த மாற்றத்தையும் ஏற்படுத்தாது.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true."],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி."],"answer":1},{"type":"assertion","en":"Assertion (A): Violet light is deviated less than red light by a prism.<br><br>Reason (R): The refraction of a light ray is inversely proportional to its wavelength.","ta":"கூற்று (A): பட்டகத்தால் சிவப்பு ஒளியை விட ஊதா ஒளி குறைவாக விலகலடைகிறது.<br><br>காரணம் (R): ஒளிக்கதிரின் விலகல் அதன் அலைநீளத்திற்கு எதிர்விகிதத்தில் இருக்கும்.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true."],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி."],"answer":3},{"type":"assertion","en":"Assertion (A): Aerobic respiration yields 36 ATP per glucose molecule.<br><br>Reason (R): Anaerobic respiration releases more energy than aerobic respiration.","ta":"கூற்று (A): காற்றுச் சுவாசத்தில் ஒரு குளுக்கோஸ் மூலக்கூறிலிருந்து 36 ATP கிடைக்கிறது.<br><br>காரணம் (R): காற்றில்லா சுவாசம் காற்றுச் சுவாசத்தை விட அதிக ஆற்றலை வெளியிடுகிறது.","optionsEn":["Both A and R are true, and R is the correct explanation of A.","Both A and R are true, but R is not the correct explanation of A.","A is true, but R is false.","A is false, but R is true."],"optionsTa":["A மற்றும் R இரண்டும் சரி, மேலும் R என்பது A-க்கான சரியான விளக்கமாகும்.","A மற்றும் R இரண்டும் சரி, ஆனால் R என்பது A-க்கான சரியான விளக்கம் அல்ல.","A சரி, ஆனால் R தவறு.","A தவறு, ஆனால் R சரி."],"answer":2},{"type":"mcq","en":"Choose the correct statement.","ta":"சரியான கூற்றைத் தேர்வு செய்க.","optionsEn":["Hydrocarbons are denser than water and sink in it.","Methane is the simplest hydrocarbon, in which four hydrogen atoms are linked to one carbon atom.","Natural gas that contains propane and butane is called dry gas.","The primary hydrocarbon present in CNG is ethane."],"optionsTa":["ஹைட்ரோகார்பன்கள் நீரை விட அடர்த்தி அதிகம் கொண்டவை; அதில் மூழ்கும்.","மீத்தேன் எளிய ஹைட்ரோகார்பன் ஆகும்; இதில் ஒரு கார்பன் அணுவுடன் நான்கு ஹைட்ரஜன் அணுக்கள் இணைந்துள்ளன.","புரோபேன் மற்றும் பியூட்டேன் கொண்ட இயற்கை வாயு உலர் வாயு எனப்படும்.","CNG-இல் உள்ள முதன்மை ஹைட்ரோகார்பன் ஈத்தேன் ஆகும்."],"answer":1},{"type":"mcq","en":"Choose the correct statement.","ta":"சரியான கூற்றைத் தேர்வு செய்க.","optionsEn":["The human skull has 22 bones, of which 8 form the cranium and 14 form the face.","The vertebral column has 5 cervical vertebrae.","The pelvic girdle is a part of the axial skeleton.","Ten pairs of ribs are free-floating."],"optionsTa":["மனித மண்டையோட்டில் 22 எலும்புகள் உள்ளன; அவற்றில் 8 மண்டையோட்டுப் பகுதியையும் 14 முகப் பகுதியையும் உருவாக்குகின்றன.","முதுகெலும்புத் தொடரில் 5 கழுத்து முள்ளெலும்புகள் உள்ளன.","இடுப்பு வளையம் அச்சு எலும்புக்கூட்டின் ஒரு பகுதியாகும்.","பத்து இணை விலா எலும்புகள் மிதக்கும் விலா எலும்புகளாக உள்ளன."],"answer":0},{"type":"mcq","en":"Choose the correct statement.","ta":"சரியான கூற்றைத் தேர்வு செய்க.","optionsEn":["The loudness of a sound depends on its frequency.","The pitch of a sound depends on its amplitude.","The speed of sound in a medium increases as the temperature increases.","Infrasonic sound has a frequency greater than 20000 Hz."],"optionsTa":["ஒலியின் உரப்பு அதன் அதிர்வெண்ணைச் சார்ந்தது.","ஒலியின் சுருதி அதன் வீச்சைச் சார்ந்தது.","வெப்பநிலை அதிகரிக்கும் போது ஒரு ஊடகத்தில் ஒலியின் திசைவேகம் அதிகரிக்கிறது.","குற்றொலி 20000 Hz-க்கு அதிகமான அதிர்வெண் கொண்டது."],"answer":2},{"type":"mcq","en":"Choose the correct statement.","ta":"சரியான கூற்றைத் தேர்வு செய்க.","optionsEn":["The cell wall of fungi is made up of cellulose.","The reserve food materials of fungi are glycogen and oil.","Fungi are autotrophs.","Yeast is a multicellular fungus."],"optionsTa":["பூஞ்சைகளின் செல் சுவர் செல்லுலோஸால் ஆனது.","பூஞ்சைகளின் சேமிப்பு உணவுப் பொருட்கள் கிளைக்கோஜன் மற்றும் எண்ணெய் ஆகும்.","பூஞ்சைகள் தற்சார்பு ஊட்ட உயிரிகள்.","ஈஸ்ட் ஒரு பலசெல் பூஞ்சை."],"answer":1},{"type":"mcq","en":"Choose the correct statement.","ta":"சரியான கூற்றைத் தேர்வு செய்க.","optionsEn":["Menstruation occurs 14 days before ovulation.","Menopause marks the beginning of the reproductive phase of a woman's life.","Menarche is the first menstrual flow that begins at puberty.","The testes secrete estrogen."],"optionsTa":["அண்டம் விடுபடுவதற்கு 14 நாட்களுக்கு முன்பு மாதவிடாய் ஏற்படுகிறது.","மாதவிடாய் நின்றுபோதல் பெண்ணின் இனப்பெருக்கக் காலத்தின் தொடக்கத்தைக் குறிக்கிறது.","பருவமடையும் போது தொடங்கும் முதல் மாதவிடாய் மெனார்க் (Menarche) ஆகும்.","விந்தகங்கள் ஈஸ்ட்ரோஜனைச் சுரக்கின்றன."],"answer":2},{"type":"mcq","en":"Consider the following statements.<br>I. One radian is the angle subtended at the centre of a circle by an arc whose length is equal to the radius.<br>II. $60^\\circ$ is equal to $\\frac{\\pi}{3}$ radian.<br>III. The SI unit of solid angle is the radian.<br>Which of the above is/are correct?","ta":"பின்வரும் கூற்றுகளைக் கருதுக.<br>I. ஆரத்திற்குச் சமமான நீளம் கொண்ட வில் வட்டத்தின் மையத்தில் ஏற்படுத்தும் கோணம் ஒரு ரேடியன் ஆகும்.<br>II. $60^\\circ$ என்பது $\\frac{\\pi}{3}$ ரேடியனுக்குச் சமம்.<br>III. திண்மக் கோணத்தின் SI அலகு ரேடியன் ஆகும்.<br>மேற்கூறியவற்றில் எது/எவை சரியானவை?","optionsEn":["I only","I and II only","II and III only","I, II and III"],"optionsTa":["I மட்டும்","I மற்றும் II மட்டும்","II மற்றும் III மட்டும்","I, II மற்றும் III"],"answer":1},{"type":"mcq","en":"Consider the following statements.<br>I. Atomic clocks are used in the Global Positioning System (GPS).<br>II. Quartz clocks have an accuracy of one second in every $10^9$ seconds.<br>III. Indian Standard Time is $GMT + 5:30$ hours.<br>Which of the above is/are correct?","ta":"பின்வரும் கூற்றுகளைக் கருதுக.<br>I. உலகளாவிய இடநிர்ணய அமைப்பில் (GPS) அணுக் கடிகாரங்கள் பயன்படுத்தப்படுகின்றன.<br>II. குவார்ட்ஸ் கடிகாரங்களின் துல்லியம் ஒவ்வொரு $10^9$ வினாடிகளுக்கு ஒரு வினாடி ஆகும்.<br>III. இந்திய திட்ட நேரம் $GMT + 5:30$மணி ஆகும்.<br>மேற்கூறியவற்றில் எது/எவை சரியானவை?","optionsEn":["I and II only","II and III only","I and III only","I, II and III"],"optionsTa":["I மற்றும் II மட்டும்","II மற்றும் III மட்டும்","I மற்றும் III மட்டும்","I, II மற்றும் III"],"answer":3},{"type":"mcq","en":"Consider the following statements.<br>I. Panchgavya is a promoter made from five products obtained from the cow.<br>II. Heirloom seeds are also called organic seeds.<br>III. The Navadanya Seed Bank is a government organisation located in Kolkata.<br>Which of the above is/are correct?","ta":"பின்வரும் கூற்றுகளைக் கருதுக.<br>I. பஞ்சகவ்யா என்பது மாட்டிலிருந்து கிடைக்கும் ஐந்து பொருட்களால் ஆன ஊக்கி ஆகும்.<br>II. பாரம்பரிய விதைகள் (Heirloom seeds) இயற்கை விதைகள் என்றும் அழைக்கப்படுகின்றன.<br>III. நவதான்யா விதை வங்கி கொல்கத்தாவில் அமைந்துள்ள ஒரு அரசு அமைப்பாகும்.<br>மேற்கூறியவற்றில் எது/எவை சரியானவை?","optionsEn":["I only","II and III only","I and II only","I, II and III"],"optionsTa":["I மட்டும்","II மற்றும் III மட்டும்","I மற்றும் II மட்டும்","I, II மற்றும் III"],"answer":2}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() {
+        // V240: medium-zoom only scales an image to FIT the screen. A pasted
+        // arrangement strip already fills the full width, so fit-to-screen
+        // scale was ~1x and tapping looked like nothing happened. This
+        // replaces it with a real zoom overlay that actually enlarges.
+        if (window.__qbZoomBound) return; window.__qbZoomBound = true;
+        document.addEventListener('click', function(e) {
+            var img = (e.target && e.target.closest) ? e.target.closest('.img-zoom-wrapper img, .review-question-img') : null;
+            if (img) { e.preventDefault(); e.stopPropagation(); qbOpenImgZoom(img.src, img.alt || 'Question image'); }
+        });
+    }
+    var qbZoom = { scale: 1, x: 0, y: 0, startX: 0, startY: 0, dragging: false, pinchD: 0 };
+    function qbZoomApply() {
+        var im = document.getElementById('qbZoomImg'); if (!im) return;
+        im.style.transform = 'translate(' + qbZoom.x + 'px,' + qbZoom.y + 'px) scale(' + qbZoom.scale + ')';
+        var lb = document.getElementById('qbZoomLabel'); if (lb) lb.textContent = Math.round(qbZoom.scale * 100) + '%';
+    }
+    function qbZoomSet(s) { qbZoom.scale = Math.max(1, Math.min(5, s)); qbZoomApply(); }
+    function qbOpenImgZoom(src, alt) {
+        var ov = document.getElementById('qbZoomOverlay');
+        if (!ov) {
+            ov = document.createElement('div'); ov.id = 'qbZoomOverlay';
+            ov.innerHTML = '<div class="qb-zoom-bar"><button type="button" class="qb-zoom-btn" data-z="out">-</button><span class="qb-zoom-pct" id="qbZoomLabel">200%</span><button type="button" class="qb-zoom-btn" data-z="in">+</button><button type="button" class="qb-zoom-btn qb-zoom-close" data-z="close">X</button></div><div class="qb-zoom-stage" id="qbZoomStage"><img id="qbZoomImg" alt=""></div><div class="qb-zoom-hint">Drag to move - Pinch / scroll / + - to zoom - Tap outside image to close</div>';
+            document.body.appendChild(ov);
+            ov.addEventListener('click', function(e) {
+                var b = (e.target && e.target.closest) ? e.target.closest('[data-z]') : null;
+                if (b) { var a = b.getAttribute('data-z'); if (a === 'close') qbZoomClose(); else if (a === 'in') qbZoomSet(qbZoom.scale * 1.4); else if (a === 'out') qbZoomSet(qbZoom.scale / 1.4); return; }
+                if (e.target.id === 'qbZoomStage' || e.target.id === 'qbZoomOverlay') qbZoomClose();
+            });
+            var stage = ov.querySelector('#qbZoomStage');
+            var im = ov.querySelector('#qbZoomImg');
+            im.addEventListener('dblclick', function() { qbZoom.x = 0; qbZoom.y = 0; qbZoomSet(qbZoom.scale > 1.6 ? 1 : 2.5); });
+            ov.addEventListener('wheel', function(e) { e.preventDefault(); qbZoomSet(qbZoom.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+            stage.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 1) { qbZoom.dragging = true; qbZoom.startX = e.touches[0].clientX - qbZoom.x; qbZoom.startY = e.touches[0].clientY - qbZoom.y; }
+                else if (e.touches.length === 2) { qbZoom.dragging = false; qbZoom.pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+            }, { passive: true });
+            stage.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 1 && qbZoom.dragging) { e.preventDefault(); qbZoom.x = e.touches[0].clientX - qbZoom.startX; qbZoom.y = e.touches[0].clientY - qbZoom.startY; qbZoomApply(); }
+                else if (e.touches.length === 2) { e.preventDefault(); var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (qbZoom.pinchD > 0) qbZoomSet(qbZoom.scale * (d / qbZoom.pinchD)); qbZoom.pinchD = d; }
+            }, { passive: false });
+            stage.addEventListener('touchend', function() { qbZoom.dragging = false; qbZoom.pinchD = 0; });
+            var md = false, mx = 0, my = 0;
+            stage.addEventListener('mousedown', function(e) { md = true; mx = e.clientX - qbZoom.x; my = e.clientY - qbZoom.y; });
+            document.addEventListener('mousemove', function(e) { if (md) { qbZoom.x = e.clientX - mx; qbZoom.y = e.clientY - my; qbZoomApply(); } });
+            document.addEventListener('mouseup', function() { md = false; });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') qbZoomClose(); });
+        }
+        var im2 = document.getElementById('qbZoomImg');
+        im2.src = src; im2.alt = alt || '';
+        qbZoom.scale = 2; qbZoom.x = 0; qbZoom.y = 0;
+        ov.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        qbZoomApply();
+    }
+    function qbZoomClose() {
+        var ov = document.getElementById('qbZoomOverlay'); if (ov) ov.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? (q.en || q.ta) : (q.ta || q.en); }
+    function getCurrentOptions(q) { var a = currentLanguage === "en" ? q.optionsEn : q.optionsTa; var b = currentLanguage === "en" ? q.optionsTa : q.optionsEn; var arr = (a && a.some(function(o){ return o; })) ? a.slice() : (b || []).slice(); while(arr.length && !String(arr[arr.length-1] || '').trim()) arr.pop(); return arr.map(function(o){ return String(o || '').replace(/\s*\(correc?t+\)\s*$/i, '').replace(/\s+correc?t\s*$/i, ''); }); }
+        // V216: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        // V217: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        function qbDirectionFor(idx){ var n = idx + 1; function dirOf(o){ return currentLanguage === "en" ? (o.directionEn || o.direction || "") : (o.directionTa || o.directionEn || o.direction || ""); } var own = dirOf(QUESTIONS[idx] || {}); if(own) return { text: own, range: (QUESTIONS[idx]||{}).directionRange || "" }; for(var j=0;j<QUESTIONS.length;j++){ var o = QUESTIONS[j] || {}; var txt = dirOf(o); if(!txt) continue; var m = String(o.directionRange || "").match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(!m) m = String(txt).match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(m && n >= parseInt(m[1],10) && n <= parseInt(m[2],10)) return { text: txt, range: o.directionRange || ("Q"+m[1]+"-Q"+m[2]) }; } return { text: "", range: "" }; }
+        function qbFixMangledTextDollar(s){ if(!s || s.indexOf(String.fromCharCode(36))<0) return s; var out=String(s); var cmd='(?:text|mathrm|textbf|textit|emph|mathbf)'; var BS=String.fromCharCode(92); var re1=new RegExp(BS+String.fromCharCode(36)+' *'+BS+BS+cmd+BS+String.fromCharCode(123)+BS+String.fromCharCode(36)+' *([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re1,'$1'); var re2=new RegExp(BS+String.fromCharCode(36)+BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125)+BS+String.fromCharCode(36),'g'); out=out.replace(re2,'$1'); var re3=new RegExp(BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re3,'$1'); return out; }
+        // V218: $...$ with NO maths character inside is not maths (Match: $m - 1.$ , $A-4, B-1, C-2, D-3$). Unwrap to plain text.
+        function qbIsFakeMath(inner){ var s=String(inner||String.fromCharCode(39)+String.fromCharCode(39)).trim(); if(!s) return true; if(s.indexOf(String.fromCharCode(92))>=0) return false; var MATH=String.fromCharCode(94)+String.fromCharCode(95)+String.fromCharCode(61)+String.fromCharCode(43)+String.fromCharCode(42)+String.fromCharCode(47)+String.fromCharCode(60)+String.fromCharCode(62)+String.fromCharCode(124)+String.fromCharCode(123)+String.fromCharCode(125)+String.fromCharCode(91)+String.fromCharCode(93); for(var k=0;k<s.length;k++){ if(MATH.indexOf(s.charAt(k))>=0) return false; } return true; }
+        function qbUnwrapFakeMath(s){ s = qbFixMangledTextDollar(s); if(!s || s.indexOf(String.fromCharCode(36))<0) return s; return String(s).replace(/\$[^$\n]+\$/g, function(m){ var inner=m.slice(1,-1); if(qbIsFakeMath(inner)) return inner; return m; }); }
+    function qbFixUnpairedDollar(s){ if(!s || s.indexOf(String.fromCharCode(36)) < 0) return s; var str = String(s), count = 0, lastIdx = -1; for(var i = 0; i < str.length; i++){ if(str[i] === String.fromCharCode(36) && (i === 0 || str[i-1] !== String.fromCharCode(92))){ count++; lastIdx = i; } } if(count % 2 === 1 && lastIdx >= 0){ var tail = str.slice(lastIdx + 1, lastIdx + 13); if(/[<>=+\-*/^\\]/.test(tail)) str = str.slice(0, lastIdx) + str.slice(lastIdx + 1); } return str; } // V196: lone $ never renders as maths - drop it
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        // V210: ### = line break in question text too (letters).
+        out = out.replace(/\s*###\s*/g, '<br>').replace(/\s*\[PARA\]\s*/g, '<br><br>');
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/[\t\r\n]+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/[\t\r\n]+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 4) rows.push([(cells[0] + ' ' + cells[1]).trim(), (cells[2] + ' ' + cells[3]).trim()]); // V226: stored table row is [marker, text, marker, text] — keep BOTH pairs
+                else if (cells.length === 3 && cells[1] === '') rows.push([cells[0], cells[2]]); // old spacer table
+                else if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        function qbSplitMatchMarker(c){ var s=String(c || '').trim(); var sp=s.indexOf(' '); if(sp<=0) return ['',s]; var tok=s.slice(0,sp); var core=tok; if(core.charAt(0)==='(') core=core.slice(1); var last=core.charAt(core.length-1); if(last===')' || last==='.') core=core.slice(0,-1); if(!core) return ['',s]; var isNum=true; for(var k=0;k<core.length;k++){ if(core.charAt(k)<'0' || core.charAt(k)>'9'){ isNum=false; break; } } if(isNum) return [tok,s.slice(sp+1).trim()]; if(core.length===1){ var code=core.charCodeAt(0); if((code>=65 && code<=69) || (code>=97 && code<=101) || (code>=2949 && code<=2952)) return [tok,s.slice(sp+1).trim()]; } var low=core.toLowerCase(); if(low==='i' || low==='ii' || low==='iii' || low==='iv' || low==='v') return [tok,s.slice(sp+1).trim()]; return ['',s]; }
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br><br>';
+        out += "<table style='width:100%; border-collapse:collapse; table-layout:fixed;'>";
+        out += "<colgroup><col style='width:2.4em'><col style='width:46%'><col style='width:2.4em'><col></colgroup>";
+        out += "<tr><td colspan='2' style='padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td colspan='2' style='padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) { var L = qbSplitMatchMarker(rows[ri][0]); var R = qbSplitMatchMarker(rows[ri][1]); out += "<tr><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + L[0] + "</td><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + L[1] + "</td><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + R[0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + R[1] + "</td></tr>"; }
+        out += '</table>';
+        return out;
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(txt))); // V218
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const _qbDir = qbDirectionFor(currentIndex); const dirText = _qbDir.text; const dirRange = _qbDir.range; // V216
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${dirRange ? 'Directions (' + dirRange + '): ' : 'Directions: '}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(qbUnwrapFakeMath(txt));
+            if (_tbl) { displayTxt = _tbl; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(opt)))}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${currentIndex+1}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        // V202: re-tapping the selected option KEEPS it selected (see selectOption).
+        userAnswers[currentIndex] = optIndex;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i+1; btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${qbUnwrapFakeMath(optsArray[idx])}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const _qbDirR = qbDirectionFor(i); const dirTextR = _qbDirR.text; const dirRangeR = _qbDirR.range; // V216
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${dirRangeR ? 'Directions (' + dirRangeR + '): ' : 'Directions: '}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(qbUnwrapFakeMath(txt)) || qbUnwrapFakeMath(txt)) : qbUnwrapFakeMath(txt);
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-wrap;">Q${i+1}. ${displayTxtR}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        // V202: save the per-question answers so a later review open (?review=true)
+        // can restore them. This key was read by checkForReview but NEVER saved.
+        try { localStorage.setItem("reviewAnswers", JSON.stringify(userAnswers)); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++; // V200: -1/undefined are skipped, not wrong (same as confirmLeaveResult)
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    // V202: the review path was defined but never called, so ?review=true never restored answers.
+    if (new URLSearchParams(window.location.search).get("review") === "true") { checkForReview(); }
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        // V202: an empty injected array must NOT wipe good in-memory answers.
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers) && injectedAnswers.length > 0) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
