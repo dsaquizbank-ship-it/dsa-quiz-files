@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>UGZ-22 - LAMARKISAM (SET-1)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                processEscapes: true,
+                linebreaks: { automatic: true, width: "container" }
+            },
+            options: { ignoreHtmlClass: "no-mathjax" },
+            chtml: {
+                displayAlign: "left",
+                displayIndent: "0",
+                mtextInheritFont: true
+            },
+            svg: {
+                scale: 0.9,
+                minScale: 0.5,
+                mtextInheritFont: true,
+                fontCache: "global"
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+    <style>
+        html { font-size: 16px; }
+        .institute-name { font-size: calc(16px * 1.8) !important; }
+        .qb-sec-chip { font-size: calc(16px * 0.8) !important; }
+        .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .question-text { font-size: calc(16px * 1.15) !important; }
+        .review-card .option-item { font-size: calc(16px * 0.95) !important; }
+        .review-card .option-item .marker { font-size: calc(16px * 0.875) !important; }
+        .review-card .your-answer, .review-card .correct-answer { font-size: calc(16px * 0.8125); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-gradient: linear-gradient(135deg, #022c22, #064e3b); --card-bg: #0f2b1f; --text-primary: #d1fae5; --border-light: #2d6a4f; --accent: #34d399; --accent-dark: #10b981; --timer-bg: #451a03; --timer-text: #fcd34d; --palette-btn: #1e3a2f; --shadow: 0 10px 25px -5px rgba(0,0,0,0.4); --correct-color: #f87171; --modal-overlay: rgba(0,0,0,0.7); --rc-bg: #1e293b; --rc-border: #60a5fa; --puzzle-bg: #451a03; --puzzle-border: #fbbf24; }
+        body { font-family: "Segoe UI", system-ui, "Inter", sans-serif; background: var(--bg-gradient); color: var(--text-primary); padding: 12px; min-height: 100vh; }
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+        .institute-name { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.8rem; color: #10b981; }
+        .quiz-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); border-radius: 1.5rem; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border-light); }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+        .candidate-badge { background: var(--accent); color: white; padding: 6px 14px; border-radius: 40px; font-weight: 600; font-size: 0.8rem; }
+        .timer-box { background: var(--timer-bg); padding: 4px 16px; border-radius: 60px; font-family: monospace; font-size: 1.4rem; font-weight: 800; color: var(--timer-text); }
+        .top-buttons { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 40px; padding: 6px 14px; font-weight: 600; cursor: pointer; color: var(--text-primary); font-size: 0.8rem; transition: 0.2s; }
+        .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .language-toggle { background: var(--accent-dark); color: white; border: none; }
+        .question-container { padding: 0; }
+        .passage-box { background: var(--rc-bg); padding: 15px; border-left: 4px solid var(--rc-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .passage-box, .direction-box, .puzzle-box, .qb-sent { white-space: pre-wrap; }
+        .direction-box { background: #1A2A5E; padding: 14px 15px; border-left: 4px solid #F5B700; border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .puzzle-box { background: var(--puzzle-bg); padding: 15px; border: 1px solid var(--puzzle-border); border-radius: 8px; margin: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.8; white-space: pre-wrap; word-wrap: break-word; padding-bottom: 20px; max-width: 100%; overflow-x: auto; }
+        mjx-container { display: inline !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; }
+        .question-text::-webkit-scrollbar { display: none; }
+        .question-text { -ms-overflow-style: none; scrollbar-width: none; }
+        .option-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; font-weight: 500; font-size: 0.95rem; transition: 0.1s; word-wrap: break-word; }
+        .option-letter { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+        .option-text { flex-grow: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; }
+        .qb-match-table td, .qb-match-table th { white-space: pre-wrap; }
+        .option-text mjx-container { display: inline-block !important; max-width: 100% !important; white-space: normal !important; word-wrap: break-word !important; overflow-x: visible !important; }
+        .option-text mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+        .option-item:hover { background: var(--border-light); transform: scale(0.99); }
+        .option-item.selected { background: var(--accent); border-color: var(--accent-dark); color: white; }
+        .nav-buttons { display: flex; justify-content: space-between; padding: 0 16px 12px; gap: 12px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 40px; font-weight: 700; cursor: pointer; background: var(--accent); color: white; font-size: 0.9rem; min-height: 44px; transition: 0.2s; }
+        .btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .btn-secondary { background: transparent; border: 1.5px solid var(--border-light); color: var(--text-primary); }
+        .btn-danger { background: #dc2626; }
+        .palette-area { padding: 8px 16px 20px; border-top: 1px solid var(--border-light); }
+        .palette-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .palette-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+        .q-palette { min-width: 44px; height: 44px; border-radius: 14px; background: var(--palette-btn); border: 1.5px solid var(--border-light); font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--text-primary); flex-shrink: 0; transition: 0.1s; }
+        .q-palette.answered { background: var(--accent); color: white; border-color: var(--accent-dark); }
+        .q-palette.current { border: 3px solid #f97316; background: var(--accent-dark); color: white; transform: scale(1.02); }
+        .result-dashboard { background: linear-gradient(145deg, #064e3b, #022c22); color: white; padding: 1.5rem 1rem; text-align: center; border-radius: 1rem; margin: 1rem; }
+        .score-ring { width: 130px; height: 130px; margin: 15px auto; background: conic-gradient(#10b981 0% var(--score-percent, 0%), #2d6a4f var(--score-percent, 0%) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .score-inner { width: 105px; height: 105px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #022c22; }
+        .stats { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+        .stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 1rem; padding: 8px 12px; min-width: 80px; }
+        .stat-number { font-size: 1.6rem; font-weight: 800; }
+        .review-card { background: var(--card-bg); border-radius: 1rem; padding: 14px; margin-bottom: 12px; border-left: 5px solid; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .review-card p, .review-card strong, .review-card .option-item { word-wrap: break-word !important; overflow-wrap: break-word !important; white-space: pre-wrap !important; max-width: 100% !important; } /* V263: card itself NOT pre-wrap - template indentation rendered as large blank gap after question */
+        .review-card mjx-container, .review-card svg { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+        .review-card .MathJax, .review-card .MathJax_Display { white-space: normal !important; overflow-x: auto !important; }
+        .review-card .question-text { overflow-x: hidden !important; white-space: pre-wrap !important; word-wrap: break-word !important; padding-bottom: 0 !important; line-height: 1.5 !important; }
+        .review-card strong { color: var(--text-primary); font-size: 16px; }
+        .review-card .option-item { background-color: var(--rc-bg); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .review-card .option-item.correct { background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #28a745; font-weight: 600; }
+        .review-card .option-item.wrong { background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; }
+        .review-card .option-item .marker { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
+        .review-card .option-item.correct .marker { background-color: #28a745; color: white; }
+        .review-card .option-item.wrong .marker { background-color: #dc3545; color: white; }
+        .review-card .your-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-top: 12px; margin-bottom: 4px; }
+        .review-nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--border-light); }
+        .review-nav-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .review-nav-btn:disabled { background: var(--border-light); color: var(--text-primary); opacity: 0.5; cursor: not-allowed; }
+        .review-nav-text { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .review-card .correct-answer { font-size: 13px; color: var(--text-primary); opacity: 0.7; margin-bottom: 12px; }
+        .btn-pdf { background: #ef4444; }
+        .start-panel { padding: 1.8rem 1.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .start-panel > * { width: 100%; }
+        .empty-message { text-align: center; padding: 40px; color: var(--text-primary); font-style: italic; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-container { background: var(--card-bg); border-radius: 1.5rem; max-width: 400px; width: 90%; padding: 1.5rem; text-align: center; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3); border: 1px solid var(--border-light); }
+        .modal-container h3 { margin-bottom: 1rem; color: var(--accent); }
+        .modal-container p { margin-bottom: 1.5rem; color: var(--text-primary); }
+        .modal-buttons { display: flex; gap: 12px; justify-content: center; }
+        .modal-buttons .btn { min-width: 100px; }
+        .img-zoom-wrapper { width: 100%; margin: 15px 0; background: var(--rc-bg); border-radius: 12px; border: 1px solid var(--border-light); padding: 5px; }
+        .img-zoom-wrapper img { width: 100%; height: auto; object-fit: contain; cursor: zoom-in; display: block; }
+        .review-question-img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light); margin: 10px 0; cursor: zoom-in; display: block; }
+        .medium-zoom-overlay { z-index: 9999 !important; }
+        .medium-zoom-image--opened { z-index: 10000 !important; }
+        #qbZoomOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 100000; display: none; flex-direction: column; align-items: center; justify-content: center; }
+        .qb-zoom-bar { display: flex; gap: 10px; align-items: center; padding: 10px; }
+        .qb-zoom-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-light); background: #0f2b1f; color: var(--text-primary); font-size: 20px; font-weight: 800; cursor: pointer; }
+        .qb-zoom-pct { color: #fcd34d; font-weight: 800; min-width: 56px; text-align: center; }
+        .qb-zoom-stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+        .qb-zoom-img { max-width: 94vw; max-height: 80vh; object-fit: contain; cursor: grab; will-change: transform; }
+        .qb-zoom-hint { color: #a7f3d0; font-size: 12px; padding: 8px 10px; text-align: center; }
+        @media print { 
+            html, body { background: white !important; color: black !important; min-height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; } 
+            .quiz-wrapper { overflow: visible !important; max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; background: white !important; } 
+            #startScreen, #quizContainer, .header-bar, .palette-area, .nav-buttons, .flex-buttons, .btn, .icon-btn, .review-nav-container, .result-dashboard { display: none !important; } 
+            #resultContainer { display: block !important; max-height: none !important; overflow: visible !important; } 
+            #printHeader { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; } 
+            .review-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; background: white !important; color: black !important; margin-bottom: 20px !important; display: block !important; } 
+            .review-card .option-item { border: 1px solid #ccc !important; background: white !important; color: black !important; } 
+            .review-card .option-item.correct { background: #e6ffe6 !important; border-color: #28a745 !important; color: black !important; } 
+            .review-card .option-item.wrong { background: #ffe6e6 !important; border-color: #dc3545 !important; color: black !important; } 
+            @page { size: A4; margin: 1.5cm; } 
+        }
+        @media (max-width: 480px) { .question-text { font-size: 1rem; } .option-item { padding: 10px 14px; } .timer-box { font-size: 1.2rem; padding: 4px 12px; } }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="app">
+    <div id="startScreen" class="start-panel">
+        <div id="dashboardContainer"></div>
+        <button id="startExamBtn" class="btn" onclick="startNewExam()">▶ START NEW EXAM</button>
+    </div>
+    <div id="quizContainer" style="display: none;">
+        <div class="header-bar">
+            <div class="candidate-badge" id="quizCandidateName">Candidate</div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <div class="top-buttons">
+                <div id="topClearBtnContainer"></div>
+                <button id="langToggleBtn" class="icon-btn language-toggle" onclick="toggleLanguage()" style="">தமிழ்</button>
+            </div>
+        </div>
+        <div class="question-container" id="questionArea"></div>
+        <div class="nav-buttons" id="navButtons"></div>
+        <div class="palette-area">
+            <div class="palette-title" id="paletteTitle">📌 JUMP TO QUESTION</div>
+            <div class="palette-scroll" id="paletteScroll"></div>
+        </div>
+    </div>
+    <div id="resultContainer" style="display: none; max-height: 100vh; overflow-y: auto; padding-bottom: 120px;">
+        <div id="printHeader" style="display: none;">
+            <h1>DR SAHITHA IAS ACADEMY</h1>
+            <h3>ANSWER KEY & DETAILED REVIEW</h3>
+            <p><strong>Test:</strong> UGZ-22 - UGTRB ZOOLOGY</p>
+        </div>
+        <div class="result-dashboard">
+            <h2 id="quizCompletedLabel">✨ QUIZ COMPLETED ✨</h2>
+            <div id="resultCandidateName"></div>
+            <div id="resultTopicName" style="margin: 5px 0 10px; font-size: 1rem; opacity: 0.9;"></div>
+            <div class="score-ring" id="scoreRing"><div class="score-inner"><span id="finalScore" style="font-size: 36px;">0</span><span id="totalQsSpan">/25</span></div></div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="correctCountStat">0</div><div id="correctLabel">✅ Correct</div></div>
+                <div class="stat-card"><div class="stat-number" id="incorrectCountStat">0</div><div id="incorrectLabel">❌ Incorrect</div></div>
+                <div class="stat-card"><div class="stat-number" id="notAttemptedStat">0</div><div id="notAttemptedLabel">⚠️ Not Attempted</div></div>
+                <div class="stat-card"><div class="stat-number" id="accuracySpan">0%</div><div id="accuracyLabel">Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number" id="timeTakenSpan">0:00</div><div id="timeTakenLabel">Time taken</div></div>
+            </div>
+            <div class="flex-buttons" style="gap:12px; margin-top:18px; display:flex; justify-content:center; flex-wrap:wrap;">
+                <button id="restartQuizBtn" class="btn" onclick="clearAllAndRestart()">🔄 New Attempt</button>
+                <button class="btn" style="background:#F5B700; color:#000;" onclick="openNativeLeaderboard()">🏆 Leaderboard</button>
+                <button class="btn btn-pdf" onclick="downloadPdfWithAssets(this)">📄 Download PDF</button>
+            </div>
+        </div>
+        <div style="padding:0 1.2rem 1.2rem 1.2rem;">
+            <h3 id="detailedReviewLabel">📖 Detailed Review (with images)</h3>
+            <div id="reviewList"></div>
+            <div id="reviewPagination" class="review-nav-container" style="display: none;">
+                <button class="review-nav-btn" id="prevReviewBtn" onclick="navigateReview(-1)">◀ PREV</button>
+                <span class="review-nav-text" id="reviewPageText">1 / 25</span>
+                <button class="review-nav-btn" id="nextReviewBtn" onclick="navigateReview(1)">NEXT ▶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLanguage = "en";
+    const translations = {
+        en: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ PREV", nextBtn: "NEXT ▶", submitBtn: "✅ SUBMIT QUIZ", paletteTitle: "📌 JUMP TO QUESTION", quizCompleted: "✨ QUIZ COMPLETED ✨", correct: "✅ Correct", incorrect: "❌ Incorrect", notAttempted: "⚠️ Not Attempted", accuracy: "Accuracy", timeTaken: "Time taken", newAttempt: "🔄 New Attempt", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" },
+        ta: { startExamBtn: "▶ START NEW EXAM", prevBtn: "◀ முந்தைய", nextBtn: "அடுத்த ▶", submitBtn: "✅ தேர்வைச் சமர்ப்பிக்கவும்", paletteTitle: "📌 கேள்விக்குச் செல்க", quizCompleted: "✨ தேர்வு முடிந்தது ✨", correct: "✅ சரியானவை", incorrect: "❌ தவறானவை", notAttempted: "⚠️ முயற்சிக்கப்படாதவை", accuracy: "துல்லியம்", timeTaken: "எடுத்த நேரம்", newAttempt: "🔄 புதிய முயற்சி", langToggleBtnEn: "தமிழ்", langToggleBtnTa: "English" }
+    };
+    function updateUILanguage() {
+        const t = translations[currentLanguage];
+        const el = (id) => document.getElementById(id);
+        if (el("paletteTitle")) el("paletteTitle").innerText = t.paletteTitle;
+        if (el("quizCompletedLabel")) el("quizCompletedLabel").innerText = t.quizCompleted;
+        if (el("correctLabel")) el("correctLabel").innerText = t.correct;
+        if (el("incorrectLabel")) el("incorrectLabel").innerText = t.incorrect;
+        if (el("notAttemptedLabel")) el("notAttemptedLabel").innerText = t.notAttempted;
+        if (el("accuracyLabel")) el("accuracyLabel").innerText = t.accuracy;
+        if (el("timeTakenLabel")) el("timeTakenLabel").innerText = t.timeTaken;
+        if (el("restartQuizBtn")) el("restartQuizBtn").innerText = t.newAttempt;
+        if (el("langToggleBtn")) el("langToggleBtn").innerText = currentLanguage === "en" ? t.langToggleBtnEn : t.langToggleBtnTa;
+        if (quizActive && !isSubmitted && el("navButtons")) updateNavButtons();
+    }
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "ta" : "en";
+        updateUILanguage();
+        if (quizActive && !isSubmitted && QUESTIONS.length > 0) renderQuestion();
+        if (document.getElementById("resultContainer").style.display === "block") buildDetailedReview();
+        renderDashboard();
+    }
+    let dashboard = {
+        examTitle: "UGTRB ZOOLOGY",
+        testNo: "UGZ-22",
+        date: "01/01/2027",
+        subject: "UGTRB ZOOLOGY",
+        topic: "LAMARKISAM",
+        duration: "30",
+        totalMarks: "0",
+        negativeMark: 0,
+    };
+let QUESTIONS = [{"type":"mcq","en":"In Sumner's experiment, what happened when white mice were reared at a higher temperature ($20–30^0$)?","ta":"சம்னரின் (Sumner) சோதனையில், வெள்ளை எலிகள் அதிக வெப்பநிலையில் ($20–30^0$) வளர்க்கப்பட்டபோது என்ன நிகழ்ந்தது?","optionsEn":["Their body, hindlimbs and tail decreased in length","Their body, hindlimbs and tail increased in length","Their body size remained unchanged","They lost their tails"],"optionsTa":["அவற்றின் உடல், பின்னங்கால்கள் மற்றும் வாலின் நீளம் குறைந்தது","அவற்றின் உடல், பின்னங்கால்கள் மற்றும் வாலின் நீளம் அதிகரித்தது","அவற்றின் உடல் அளவில் மாற்றம் ஏற்படவில்லை","அவை வால்களை இழந்தன"],"answer":1},{"type":"mcq","en":"Who showed that potato beetles exposed to extreme conditions of moisture and temperature produced offspring with inherited abnormalities?","ta":"அதிகப்படியான ஈரப்பதம் மற்றும் வெப்பநிலைக்கு உட்படுத்தப்பட்ட உருளைக்கிழங்கு வண்டுகள் பரம்பரைக் குறைபாடுகளுடன் கூடிய சந்ததிகளை உருவாக்கின என்பதைக் காட்டியவர் யார்?","optionsEn":["Tower","Sumner","Griffith","Guyer"],"optionsTa":["டவர் (Tower)","சம்னர் (Sumner)","கிரிஃபித் (Griffith)","கையர் (Guyer)"],"answer":0},{"type":"mcq","en":"According to Neo-Lamarckians, how do environmental changes become heritable?","ta":"நியோ-லாமார்க்கியர்களின் (Neo-Lamarckians) கூற்றுப்படி, சுற்றுச்சூழல் மாற்றங்கள் எவ்வாறு பரம்பரையாகின்றன?","optionsEn":["Through direct mutation of somatic cells","Hormones secreted by gonads change somatoplasm, and somatic cells secrete substances that reach the germplasm and bring about heritable changes in germ cells","Through natural selection alone","Through genetic drift"],"optionsTa":["உடல் செல்களின் நேரடி சடுதிமாற்றம் மூலம்","இனப்பெருக்க உறுப்புகள் சுரக்கும் ஹார்மோன்கள் உடலப்பிளாசத்தை மாற்றுகின்றன; உடல் செல்கள் சுரக்கும் பொருட்கள் இனச்செல் பிளாசத்தை அடைந்து இனச்செல்களில் பரம்பரை மாற்றங்களை ஏற்படுத்துகின்றன","இயற்கைத் தேர்வு மூலம் மட்டுமே","மரபணு நகர்வு மூலம்"],"answer":1},{"type":"mcq","en":"What happened when Kammerer brought Proteus to daylight?","ta":"கம்மரர் (Kammerer) புரோட்டஸை (Proteus) பகல் வெளிச்சத்திற்குக் கொண்டு வந்தபோது என்ன நிகழ்ந்தது?","optionsEn":["The skin gradually became black by the development of black pigments and eyes became prominent and functional","The skin remained colourless","The eyes disappeared completely","The animal died"],"optionsTa":["கருப்பு நிறமிகளின் வளர்ச்சியால் தோல் படிப்படியாகக் கருப்பாக மாறியது; கண்கள் தெளிவாகவும் செயல்பாட்டுடனும் ஆயின","தோல் நிறமற்றதாகவே இருந்தது","கண்கள் முற்றிலும் மறைந்தன","விலங்கு இறந்தது"],"answer":0},{"type":"mcq","en":"Were the characters developed by Proteus in daylight inherited?","ta":"பகல் வெளிச்சத்தில் புரோட்டஸ் பெற்ற பண்புகள் சந்ததிகளுக்குக் கடத்தப்பட்டனவா?","optionsEn":["No, they were not inherited","Yes, these characters were inherited to the offspring","Only the eye character was inherited","Only the pigment character was inherited"],"optionsTa":["இல்லை, அவை பரம்பரையாகக் கடத்தப்படவில்லை","ஆம், இந்தப் பண்புகள் சந்ததிகளுக்குக் கடத்தப்பட்டன","கண் பண்பு மட்டுமே கடத்தப்பட்டது","நிறமிப் பண்பு மட்டுமே கடத்தப்பட்டது"],"answer":1},{"type":"mcq","en":"Who performed the experiment of training rats in 1938?","ta":"1938-ல் எலிகளுக்குப் பயிற்சி அளிக்கும் சோதனையை நிகழ்த்தியவர் யார்?","optionsEn":["Griffith","McDougall","Sumner","Tower"],"optionsTa":["கிரிஃபித்","மெக்டூகல் (McDougall)","சம்னர்","டவர்"],"answer":1},{"type":"mcq","en":"In the antiserum experiment, into which animals was the antiserum injected?","ta":"எதிர்சீரம் (antiserum) சோதனையில், எதிர்சீரம் எந்த விலங்குகளுக்குச் செலுத்தப்பட்டது?","optionsEn":["Pregnant rabbits","Fowls","Rats","Mice"],"optionsTa":["கர்ப்பிணி முயல்கள்","கோழிகள்","எலிகள்","சுண்டெலிகள்"],"answer":0},{"type":"mcq","en":"What was the result of injecting antiserum into pregnant rabbits?","ta":"கர்ப்பிணி முயல்களுக்கு எதிர்சீரம் செலுத்தியதன் விளைவு என்ன?","optionsEn":["The offspring were normal","The offspring died immediately","The offspring developed longer limbs","Some offspring exhibited defects of eyes and these defects were inherited for many generations"],"optionsTa":["குட்டிகள் இயல்பாக இருந்தன","குட்டிகள் உடனடியாக இறந்தன","குட்டிகளுக்கு நீளமான கால்கள் வளர்ந்தன","சில குட்டிகளில் கண் குறைபாடுகள் தோன்றின; இக்குறைபாடுகள் பல தலைமுறைகளுக்குத் தொடர்ந்தன"],"answer":3},{"type":"mcq","en":"Who conducted the experiment of rearing rats on rotating cages?","ta":"சுழலும் கூண்டுகளில் எலிகளை வளர்க்கும் சோதனையை நடத்தியவர்கள் யார்?","optionsEn":["Guyer and Smith","Griffith and Detlefsen","McDougall","Kammerer"],"optionsTa":["கையர் மற்றும் ஸ்மித்","கிரிஃபித் மற்றும் டெட்டெல்ஃப்சென்","மெக்டூகல்","கம்மரர்"],"answer":1},{"type":"mcq","en":"Who proposed Neo-Lamarckism and in which year?","ta":"நியோ-லாமார்க்கியத்தை முன்மொழிந்தவர் யார் மற்றும் எந்த ஆண்டு?","optionsEn":["Lamarck – 1809","Steele – 1980","Weismann – 1880","Darwin – 1859"],"optionsTa":["லாமார்க் – 1809","ஸ்டீல் – 1980","வெய்ஸ்மன் – 1880","டார்வின் – 1859"],"answer":1},{"type":"mcq","en":"What does Neo-Lamarckism explain?","ta":"நியோ-லாமார்க்கியம் எதை விளக்குகிறது?","optionsEn":["The origin of new species by natural selection","The origin of new species by the inheritance of acquired characters","The origin of new species by mutation","The origin of new species by genetic drift"],"optionsTa":["இயற்கைத் தேர்வால் புதிய சிற்றினங்களின் தோற்றம்","பெற்ற பண்புகளின் மரபுவழியால் புதிய சிற்றினங்களின் தோற்றம்","சடுதிமாற்றத்தால் புதிய சிற்றினங்களின் தோற்றம்","மரபணு நகர்வால் புதிய சிற்றினங்களின் தோற்றம்"],"answer":1},{"type":"mcq","en":"What does Neo-Lamarckism provide for Lamarckism?","ta":"லாமார்க்கியத்திற்கு நியோ-லாமார்க்கியம் எதை வழங்குகிறது?","optionsEn":["Theoretical criticism","Genetic proof against Lamarckism","Taxonomical classification","Experimental evidence"],"optionsTa":["கோட்பாட்டு விமர்சனம்","லாமார்க்கியத்திற்கு எதிரான மரபணுச் சான்று","வகைப்பாட்டியல் வகைப்பாடு","சோதனைச் சான்றுகள்"],"answer":3},{"type":"mcq","en":"Who stated that Lamarck was the most prominent figure between Aristotle and Darwin?","ta":"அரிஸ்டாட்டிலுக்கும் டார்வினுக்கும் இடையே மிகவும் முக்கியமான நபர் லாமார்க் எனக் கூறியவர் யார்?","optionsEn":["Weismann","Osborn","Steele","Darlington"],"optionsTa":["வெய்ஸ்மன்","ஆஸ்போர்ன் (Osborn)","ஸ்டீல்","டார்லிங்டன்"],"answer":1},{"type":"mcq","en":"Which term was coined by Lamarck?","ta":"லாமார்க்கால் உருவாக்கப்பட்ட சொல் எது?","optionsEn":["Evolution","Biology","Genetics","Ecology"],"optionsTa":["பரிணாமம்","உயிரியல் (Biology)","மரபியல்","சூழலியல்"],"answer":1},{"type":"mcq","en":"According to Lamarck, what was his belief about plant and animal series?","ta":"தாவர மற்றும் விலங்குத் தொடர்கள் குறித்து லாமார்க்கின் நம்பிக்கை என்னவாக இருந்தது?","optionsEn":["They are completely separate","They were continuous with each other at a remote point","They never evolved","They are unrelated"],"optionsTa":["அவை முற்றிலும் தனித்தவை","தொலைதூரப் புள்ளியில் அவை ஒன்றோடொன்று தொடர்ச்சியாக இருந்தன","அவை ஒருபோதும் பரிணாமம் அடையவில்லை","அவை தொடர்பற்றவை"],"answer":1},{"type":"mcq","en":"Why was Lamarck sent to study Christianity?","ta":"கிறித்துவம் பயில லாமார்க் அனுப்பப்பட்டது ஏன்?","optionsEn":["Because his father wished him to enter priesthood","Because he wished to become a priest","Because he was interested in religion","Because he failed in medicine"],"optionsTa":["அவர் குருத்துவத்தில் சேர வேண்டும் என அவரது தந்தை விரும்பியதால்","அவர் குருவாக விரும்பியதால்","மதத்தில் அவருக்கு ஆர்வம் இருந்ததால்","மருத்துவத்தில் தோல்வியடைந்ததால்"],"answer":0},{"type":"mcq","en":"What did Lamarck do as soon as his father died?","ta":"தந்தை இறந்த உடனேயே லாமார்க் என்ன செய்தார்?","optionsEn":["He continued his religious studies","He discontinued his course","He became a professor","He went to England"],"optionsTa":["மதக் கல்வியைத் தொடர்ந்தார்","தனது படிப்பை நிறுத்தினார்","பேராசிரியரானார்","இங்கிலாந்து சென்றார்"],"answer":1},{"type":"mcq","en":"After discontinuing his religious course, which service did Lamarck join?","ta":"மதக் கல்வியை நிறுத்திய பிறகு, லாமார்க் எந்தப் பணியில் சேர்ந்தார்?","optionsEn":["Medical service","Navy","Teaching service","French army"],"optionsTa":["மருத்துவப் பணி","கடற்படை","ஆசிரியப் பணி","பிரெஞ்சு இராணுவம்"],"answer":3},{"type":"mcq","en":"According to the germplasm theory, which cells alone are transmitted from parents to offspring?","ta":"இனச்செல் பிளாசக் கோட்பாட்டின்படி, பெற்றோரிடமிருந்து சந்ததிகளுக்குக் கடத்தப்படும் செல்கள் எவை?","optionsEn":["Somatic cells","Germ cells (gametes of parents)","Both somatic and germ cells","Nerve cells"],"optionsTa":["உடல் செல்கள்","இனச்செல்கள் (பெற்றோரின் கேமீட்டுகள்)","உடல் மற்றும் இனச்செல்கள் இரண்டும்","நரம்பு செல்கள்"],"answer":1},{"type":"mcq","en":"What was Lamarck's failure regarding germplasm and somatoplasm, according to the criticism?","ta":"விமர்சனத்தின்படி, இனச்செல் பிளாசம் மற்றும் உடலப்பிளாசம் தொடர்பாக லாமார்க்கின் தவறு என்ன?","optionsEn":["He differentiated between germplasm and somatoplasm","He could not differentiate between the germplasm and the somatoplasm","He said only germ cells are inherited","He rejected the inheritance of acquired characters"],"optionsTa":["அவர் இனச்செல் பிளாசத்திற்கும் உடலப்பிளாசத்திற்கும் இடையே வேறுபடுத்தினார்","இனச்செல் பிளாசத்திற்கும் உடலப்பிளாசத்திற்கும் இடையே அவரால் வேறுபடுத்த முடியவில்லை","இனச்செல்கள் மட்டுமே மரபுவழியாகும் என்றார்","பெற்ற பண்புகளின் மரபுவழியை நிராகரித்தார்"],"answer":1},{"type":"mcq","en":"According to August Weismann, why are acquired characters not inherited?","ta":"ஆகஸ்ட் வெய்ஸ்மனின் கூற்றுப்படி, பெற்ற பண்புகள் ஏன் பரம்பரையாகக் கடத்தப்படுவதில்லை?","optionsEn":["Because environmental factors directly affect the genes in sex cells","Because environmental factors cannot influence the next generation, as they do not affect the genes in the sex cells","Because somatic cells are transmitted to offspring","Because germ cells perish with the death of the animal"],"optionsTa":["சுற்றுச்சூழல் காரணிகள் பாலணுக்களில் உள்ள மரபணுக்களை நேரடியாகப் பாதிப்பதால்","பாலணுக்களில் உள்ள மரபணுக்களைப் பாதிக்காததால், சுற்றுச்சூழல் காரணிகளால் அடுத்த தலைமுறையைப் பாதிக்க முடியாது","உடல் செல்கள் சந்ததிகளுக்குக் கடத்தப்படுவதால்","விலங்கு இறக்கும்போது இனச்செல்கள் அழிவதால்"],"answer":1},{"type":"mcq","en":"Why did Chinese girls wear iron shoes, according to the text?","ta":"பாடத்தின்படி, சீனப் பெண்கள் ஏன் இரும்புக் காலணிகளை அணிந்தனர்?","optionsEn":["Because Chinese people like to keep the feet of their women smaller","To walk faster","To protect their feet from cold","To develop longer feet"],"optionsTa":["தங்கள் பெண்களின் பாதங்களைச் சிறியதாக வைத்திருக்கச் சீனர்கள் விரும்பியதால்","வேகமாக நடப்பதற்காக","குளிரிலிருந்து பாதங்களைப் பாதுகாக்க","நீளமான பாதங்களை உருவாக்க"],"answer":0},{"type":"mcq","en":"What is the actual observation regarding the feet of newborn Chinese babies, contradicting Lamarckism?","ta":"லாமார்க்கியத்திற்கு எதிராக, புதிதாகப் பிறந்த சீனக் குழந்தைகளின் பாதங்கள் குறித்த உண்மையான கவனிப்பு என்ன?","optionsEn":["They are born with small feet","Newborn babies have normal feet size","They are born with deformed feet","They are born without feet"],"optionsTa":["சிறிய பாதங்களுடன் பிறக்கின்றன","புதிதாகப் பிறந்த குழந்தைகளுக்கு இயல்பான பாத அளவு உள்ளது","விகாரமான பாதங்களுடன் பிறக்கின்றன","பாதங்கள் இல்லாமல் பிறக்கின்றன"],"answer":1},{"type":"mcq","en":"Who cut the tails of mice continuously for about twenty generations?","ta":"சுமார் இருபது தலைமுறைகளாக எலிகளின் வால்களைத் தொடர்ந்து வெட்டியவர் யார்?","optionsEn":["Lamarck","C.D. Darlington","Darwin","August Weismann"],"optionsTa":["லாமார்க்","சி.டி. டார்லிங்டன்","டார்வின்","ஆகஸ்ட் வெய்ஸ்மன்"],"answer":3},{"type":"mcq","en":"According to the criticism, if Lamarck's \"use theory\" were correct, what should happen to the eyes of a person who reads books frequently?","ta":"விமர்சனத்தின்படி, லாமார்க்கின் \"பயன்பாட்டுக் கோட்பாடு\" சரியானதாக இருந்தால், அடிக்கடி புத்தகம் படிப்பவரின் கண்களுக்கு என்ன நடந்திருக்க வேண்டும்?","optionsEn":["The size and power of the eye should decrease with age","The size and power of the eye should increase with increasing age","The eyes should degenerate completely","The eyes should remain unchanged"],"optionsTa":["வயது ஆக ஆகக் கண்ணின் அளவும் திறனும் குறைய வேண்டும்","வயது அதிகரிக்க அதிகரிக்கக் கண்ணின் அளவும் திறனும் அதிகரிக்க வேண்டும்","கண்கள் முற்றிலும் சிதைவடைய வேண்டும்","கண்கள் மாறாமல் இருக்க வேண்டும்"],"answer":1},{"type":"mcq","en":"What actually happens to the eyes of a person who reads frequently, contradicting Lamarck's use theory?","ta":"லாமார்க்கின் பயன்பாட்டுக் கோட்பாட்டிற்கு எதிராக, அடிக்கடி படிப்பவரின் கண்களுக்கு உண்மையில் என்ன நிகழ்கிறது?","optionsEn":["The eyes increase in size","The eyes become more powerful","The eyes develop new structures","The size and power of the eye do not increase with age"],"optionsTa":["கண்களின் அளவு அதிகரிக்கிறது","கண்கள் அதிக சக்தி பெறுகின்றன","கண்களில் புதிய அமைப்புகள் உருவாகின்றன","வயது ஆக ஆகக் கண்ணின் அளவும் திறனும் அதிகரிப்பதில்லை"],"answer":3},{"type":"mcq","en":"Which organ is cited as being put to continuous use but still remaining the same size generation after generation?","ta":"தொடர்ந்து பயன்படுத்தப்பட்டாலும் தலைமுறை தலைமுறையாக ஒரே அளவில் இருக்கும் உறுப்பாகக் குறிப்பிடப்படுவது எது?","optionsEn":["Eye","Heart","Biceps muscle","Legs"],"optionsTa":["கண்","இதயம்","பைசெப்ஸ் தசை","கால்கள்"],"answer":1},{"type":"mcq","en":"The degenerated wing of the kiwi is an example of:","ta":"கிவியின் சிதைந்த இறக்கை எதற்கு எடுத்துக்காட்டு?","optionsEn":["An acquired character inherited by its progeny generation after generation","An inherited character present at birth","A genetic mutation","A vestigial organ in man"],"optionsTa":["தலைமுறை தலைமுறையாக அதன் சந்ததிகளுக்குக் கடத்தப்பட்ட பெற்ற பண்பு","பிறக்கும்போதே உள்ள பரம்பரைப் பண்பு","மரபணு சடுதிமாற்றம்","மனிதனில் உள்ள எச்ச உறுப்பு"],"answer":0},{"type":"mcq","en":"Who stated that Lamarck's theory is an \"ever-green superstition\"?","ta":"லாமார்க்கின் கோட்பாடு ஒரு \"என்றென்றும் பசுமையான மூடநம்பிக்கை\" எனக் கூறியவர் யார்?","optionsEn":["Darwin","C.D. Darlington","Mendel","Wallace"],"optionsTa":["டார்வின்","சி.டி. டார்லிங்டன்","மெண்டல்","வாலஸ்"],"answer":1},{"type":"mcq","en":"What is the criticism against Lamarck's first principle of increase in size?","ta":"அளவில் அதிகரிப்பு என்ற லாமார்க்கின் முதல் கொள்கைக்கு எதிரான விமர்சனம் என்ன?","optionsEn":["It is universally applicable to all animals","It is true of many animals but not universally applicable because there are instances of reduction in size of organs","It is completely false for all animals","It is supported by all scientists"],"optionsTa":["அனைத்து விலங்குகளுக்கும் உலகளவில் பொருந்தும்","பல விலங்குகளுக்கு உண்மை; ஆனால் உறுப்புகளின் அளவு குறையும் நிகழ்வுகள் உள்ளதால் உலகளவில் பொருந்தாது","அனைத்து விலங்குகளுக்கும் முற்றிலும் தவறானது","அனைத்து விஞ்ஞானிகளாலும் ஆதரிக்கப்படுகிறது"],"answer":1},{"type":"mcq","en":"The well-developed biceps muscles in blacksmiths is an example of:","ta":"கொல்லர்களின் நன்கு வளர்ந்த பைசெப்ஸ் தசைகள் எதற்கு எடுத்துக்காட்டு?","optionsEn":["Disuse theory","Use theory","Mutation theory","Vestigial organs"],"optionsTa":["பயன்படுத்தாமைக் கோட்பாடு","பயன்பாட்டுக் கோட்பாடு","சடுதிமாற்றக் கோட்பாடு","எச்ச உறுப்புகள்"],"answer":1},{"type":"mcq","en":"Which bones are labeled along with the biceps muscle in the diagram of the hand?","ta":"கையின் வரைபடத்தில் பைசெப்ஸ் தசையுடன் குறிக்கப்பட்டுள்ள எலும்புகள் எவை?","optionsEn":["Femur, tibia, fibula","Humerus, ulna, radius","Skull, sternum, ribs","Pelvis, sacrum, coccyx"],"optionsTa":["ஃபீமர், டிபியா, ஃபிபுலா","ஹியூமரஸ், அல்னா, ரேடியஸ்","மண்டை ஓடு, மார்பெலும்பு, விலா எலும்புகள்","இடுப்பு, சாக்ரம், கோக்சிக்ஸ்"],"answer":1},{"type":"mcq","en":"In the giraffe example, what was the sequence of events according to Lamarck?","ta":"ஒட்டகச்சிவிங்கி எடுத்துக்காட்டில், லாமார்க்கின் கூற்றுப்படி நிகழ்வுகளின் வரிசை என்ன?","optionsEn":["Scarcity of grass $\\rightarrow forced$ to feed on tree foliage $\\rightarrow stretching neck \\rightarrow slight increase$ in neck length $\\rightarrow continued stretching over generations \\rightarrow modern giraffe$","Abundance of grass $\\rightarrow shorter neck \\rightarrow modern giraffe$","Mutation $\\rightarrow long neck \\rightarrow modern giraffe$","Natural selection $\\rightarrow short neck \\rightarrow modern giraffe$"],"optionsTa":["புல் பற்றாக்குறை $\\rightarrow$மர இலைகளை உண்ண நிர்ப்பந்தம் $\\rightarrow$கழுத்தை நீட்டுதல் $\\rightarrow$கழுத்து நீளத்தில் சிறிய அதிகரிப்பு $\\rightarrow$தலைமுறைகளாக நீட்டுதல் $\\rightarrow$நவீன ஒட்டகச்சிவிங்கி","புல் மிகுதி $\\rightarrow$குட்டையான கழுத்து $\\rightarrow$நவீன ஒட்டகச்சிவிங்கி","சடுதிமாற்றம் $\\rightarrow$நீண்ட கழுத்து $\\rightarrow$நவீன ஒட்டகச்சிவிங்கி","இயற்கைத் தேர்வு $\\rightarrow$குட்டையான கழுத்து $\\rightarrow$நவீன ஒட்டகச்சிவிங்கி"],"answer":0},{"type":"mcq","en":"According to Lamarck, the same species of plants grown in different environmental conditions show:","ta":"லாமார்க்கின் கூற்றுப்படி, வெவ்வேறு சுற்றுச்சூழல் நிலைகளில் வளர்க்கப்படும் ஒரே தாவரச் சிற்றினங்கள் எதைக் காட்டுகின்றன?","optionsEn":["No differences","Differences in growth and appearance","Identical characteristics","Genetic mutations only"],"optionsTa":["வேறுபாடுகள் இல்லை","வளர்ச்சி மற்றும் தோற்றத்தில் வேறுபாடுகள்","ஒரே மாதிரியான பண்புகள்","மரபணு சடுதிமாற்றங்கள் மட்டும்"],"answer":1},{"type":"mcq","en":"Which of the following is NOT an example cited by Lamarck in support of the use and disuse theory?","ta":"பயன்பாடு மற்றும் பயன்படுத்தாமைக் கோட்பாட்டிற்கு ஆதரவாக லாமார்க் குறிப்பிட்ட எடுத்துக்காட்டுகளில் எது அல்ல?","optionsEn":["Giraffe","Webfoot of aquatic birds","Muscles developed through exercise","Darwin's finches"],"optionsTa":["ஒட்டகச்சிவிங்கி","நீர்ப்பறவைகளின் வலைக்கால்","பயிற்சியால் வளர்ந்த தசைகள்","டார்வினின் பின்சஸ் (Finches)"],"answer":3},{"type":"mcq","en":"According to Lamarck, what resulted from the ancestral giraffes stretching their neck and forelimbs to reach the foliage of trees?","ta":"மரங்களின் இலைகளை அடைய மூதாதையர் ஒட்டகச்சிவிங்கிகள் கழுத்தையும் முன்னங்கால்களையும் நீட்டியதால் ஏற்பட்ட விளைவு என்ன?","optionsEn":["A slight decrease in neck length","A slight increase in the length of the neck","No change in neck length","Immediate evolution into modern giraffe"],"optionsTa":["கழுத்து நீளத்தில் சிறிய குறைவு","கழுத்து நீளத்தில் சிறிய அதிகரிப்பு","கழுத்து நீளத்தில் மாற்றம் இல்லை","உடனடியாக நவீன ஒட்டகச்சிவிங்கியாகப் பரிணாமம்"],"answer":1},{"type":"mcq","en":"According to Lamarck, the long neck of the modern giraffe is the result of:","ta":"லாமார்க்கின் கூற்றுப்படி, நவீன ஒட்டகச்சிவிங்கியின் நீண்ட கழுத்து எதன் விளைவு?","optionsEn":["Sudden mutation","Continuous use of the neck generation after generation","Natural selection alone","Genetic drift"],"optionsTa":["திடீர் சடுதிமாற்றம்","தலைமுறை தலைமுறையாகக் கழுத்தைத் தொடர்ந்து பயன்படுத்துதல்","இயற்கைத் தேர்வு மட்டும்","மரபணு நகர்வு"],"answer":1},{"type":"mcq","en":"In Lamarck's giraffe example, the process of stretching the neck continued generation after generation to:","ta":"லாமார்க்கின் ஒட்டகச்சிவிங்கி எடுத்துக்காட்டில், கழுத்தை நீட்டும் செயல்முறை தலைமுறை தலைமுறையாகத் தொடர்ந்தது எதற்காக?","optionsEn":["To reach the foliage of taller trees","To fight predators","To attract mates","To run faster"],"optionsTa":["உயரமான மரங்களின் இலைகளை அடைய","வேட்டையாடிகளுடன் போராட","துணைகளைக் கவர","வேகமாக ஓட"],"answer":0},{"type":"mcq","en":"What do animals develop to live comfortably in their environment, according to Lamarck?","ta":"லாமார்க்கின் கூற்றுப்படி, தங்கள் சூழலில் வசதியாக வாழ விலங்குகள் எதை உருவாக்குகின்றன?","optionsEn":["Reproductive barriers","Genetic mutations","Adaptive characters","Homologous structures"],"optionsTa":["இனப்பெருக்கத் தடைகள்","மரபணு சடுதிமாற்றங்கள்","தகவமைப்புப் பண்புகள்","ஒத்தமைப்பு அமைப்புகள்"],"answer":2},{"type":"mcq","en":"According to Lamarck, what brings about new structures or characters in animals?","ta":"லாமார்க்கின் கூற்றுப்படி, விலங்குகளில் புதிய அமைப்புகள் அல்லது பண்புகளை ஏற்படுத்துவது எது?","optionsEn":["Changes in the environment","Genetic drift","Natural selection","Random mating"],"optionsTa":["சுற்றுச்சூழலில் ஏற்படும் மாற்றங்கள்","மரபணு நகர்வு","இயற்கைத் தேர்வு","சீரற்ற இனச்சேர்க்கை"],"answer":0},{"type":"mcq","en":"Lamarck observed differences in the same species of plants grown in different environmental conditions. What did he conclude from this?","ta":"வெவ்வேறு சுற்றுச்சூழல் நிலைகளில் வளர்க்கப்பட்ட ஒரே தாவரச் சிற்றினங்களில் உள்ள வேறுபாடுகளைக் கண்ட லாமார்க் எவ்வாறு முடிவுக்கு வந்தார்?","optionsEn":["Environment has no effect on plants","Environmental factors bring about changes in plants","Plants are genetically identical regardless of environment","Soil has no role in plant growth"],"optionsTa":["சுற்றுச்சூழலுக்குத் தாவரங்களில் எந்தப் பாதிப்பும் இல்லை","சுற்றுச்சூழல் காரணிகள் தாவரங்களில் மாற்றங்களை ஏற்படுத்துகின்றன","சூழலைப் பொருட்படுத்தாமல் தாவரங்கள் மரபணு ரீதியாக ஒரே மாதிரியானவை","தாவர வளர்ச்சியில் மண்ணுக்குப் பங்கு இல்லை"],"answer":1},{"type":"mcq","en":"According to Lamarck, the desire and internal urge of an animal results in:","ta":"லாமார்க்கின் கூற்றுப்படி, ஒரு விலங்கின் விருப்பமும் உள்ளார்ந்த உந்துதலும் எதில் முடிகிறது?","optionsEn":["Decrease in size","Increase in size","Loss of structures","Genetic mutation"],"optionsTa":["அளவில் குறைவு","அளவில் அதிகரிப்பு","அமைப்புகளின் இழப்பு","மரபணு சடுதிமாற்றம்"],"answer":1},{"type":"mcq","en":"Which statement about Lamarckism is correct?","ta":"லாமார்க்கியம் பற்றிய சரியான கூற்று எது?","optionsEn":["It explains the origin of new species through inheritance of acquired characters","It explains the origin of new species through natural selection","It denies the role of environment in evolution","It states that the environment remains constant"],"optionsTa":["பெற்ற பண்புகளின் மரபுவழி மூலம் புதிய சிற்றினங்களின் தோற்றத்தை விளக்குகிறது","இயற்கைத் தேர்வு மூலம் புதிய சிற்றினங்களின் தோற்றத்தை விளக்குகிறது","பரிணாமத்தில் சுற்றுச்சூழலின் பங்கை மறுக்கிறது","சுற்றுச்சூழல் மாறாமல் உள்ளது என்கிறது"],"answer":0},{"type":"mcq","en":"According to Lamarckism, changes in the environment influence:","ta":"லாமார்க்கியத்தின்படி, சுற்றுச்சூழலில் ஏற்படும் மாற்றங்கள் எவற்றைப் பாதிக்கின்றன?","optionsEn":["Only plants","Only animals","Both plants and animals","Neither plants nor animals"],"optionsTa":["தாவரங்களை மட்டும்","விலங்குகளை மட்டும்","தாவரங்கள் மற்றும் விலங்குகள் இரண்டையும்","தாவரங்களையோ விலங்குகளையோ அல்ல"],"answer":2},{"type":"mcq","en":"In Lamarckism, what provides new needs for organisms?","ta":"லாமார்க்கியத்தில், உயிரினங்களுக்குப் புதிய தேவைகளை வழங்குவது எது?","optionsEn":["Genetic variation","Changes in the environment","Predation","Competition"],"optionsTa":["மரபணு வேறுபாடு","சுற்றுச்சூழலில் ஏற்படும் மாற்றங்கள்","வேட்டையாடுதல்","போட்டி"],"answer":1},{"type":"mcq","en":"According to Lamarckism, the environment:","ta":"லாமார்க்கியத்தின்படி, சுற்றுச்சூழல்:","optionsEn":["Remains constant","Is irrelevant to evolution","Only affects plants, not animals","Does not remain constant; it changes"],"optionsTa":["மாறாமல் உள்ளது","பரிணாமத்திற்குத் தொடர்பற்றது","தாவரங்களை மட்டுமே பாதிக்கும், விலங்குகளை அல்ல","மாறாமல் இருப்பதில்லை; மாறுகிறது"],"answer":3},{"type":"mcq","en":"In the mechanism of Lamarckism, what directly follows \"Environmental change\"?","ta":"லாமார்க்கியத்தின் செயல்பாட்டில், \"சுற்றுச்சூழல் மாற்றத்தை\" நேரடியாகத் தொடர்ந்து வருவது எது?","optionsEn":["Origin of new species","Inheritance of acquired characters","Structures degenerate","New needs"],"optionsTa":["புதிய சிற்றினங்களின் தோற்றம்","பெற்ற பண்புகளின் மரபுவழி","அமைப்புகள் சிதைதல்","புதிய தேவைகள்"],"answer":3},{"type":"mcq","en":"According to Lamarckism, complex living organisms are formed from:","ta":"லாமார்க்கியத்தின்படி, சிக்கலான உயிரினங்கள் எவற்றிலிருந்து உருவாகின்றன?","optionsEn":["Complex organisms","Simple living organisms","Non-living matter","Dead organic matter"],"optionsTa":["சிக்கலான உயிரினங்கள்","எளிய உயிரினங்கள்","உயிரற்ற பொருட்கள்","இறந்த கரிமப் பொருட்கள்"],"answer":1},{"type":"mcq","en":"According to Lamarck, what is the primary cause of variation in organisms?","ta":"லாமார்க்கின் கூற்றுப்படி, உயிரினங்களில் வேறுபாட்டிற்கு முதன்மைக் காரணம் எது?","optionsEn":["Genetic mutation","Effects of use and disuse","Natural selection","Random mating"],"optionsTa":["மரபணு சடுதிமாற்றம்","பயன்பாடு மற்றும் பயன்படுத்தாமையின் விளைவுகள்","இயற்கைத் தேர்வு","சீரற்ற இனச்சேர்க்கை"],"answer":1},{"type":"mcq","en":"What happens to a structure when it is continuously used, according to Lamarckism?","ta":"லாமார்க்கியத்தின்படி, ஒரு அமைப்பு தொடர்ந்து பயன்படுத்தப்படும்போது என்ன நிகழ்கிறது?","optionsEn":["It degenerates","It remains unchanged","It greatly develops","It disappears completely"],"optionsTa":["அது சிதைகிறது","அது மாறாமல் உள்ளது","அது பெரிதும் வளர்கிறது","அது முற்றிலும் மறைகிறது"],"answer":2}];
+    dashboard.totalMarks = QUESTIONS.length.toString();
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxGQo6igNL2hA28yetRivo44Kte9LzCuLoNNw-iq7VTEf1MZTLgi9pllqFJfr1zL28rVw/exec";
+    function escapeHtml(s) { if(!s) return ""; return String(s).replace(/[&<>]/g, function(m){ return m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m;}); }
+    function getSafeImageUrl(url) { if (!url) return ""; let c = url.trim(); if (c.includes("github.com") && c.includes("/blob/")) { c = c.replace("github.com","raw.githubusercontent.com").replace("/blob/","/").replace("?raw=true",""); } return c; }
+    function initImageZoom() {
+        // V240: medium-zoom only scales an image to FIT the screen. A pasted
+        // arrangement strip already fills the full width, so fit-to-screen
+        // scale was ~1x and tapping looked like nothing happened. This
+        // replaces it with a real zoom overlay that actually enlarges.
+        if (window.__qbZoomBound) return; window.__qbZoomBound = true;
+        document.addEventListener('click', function(e) {
+            var img = (e.target && e.target.closest) ? e.target.closest('.img-zoom-wrapper img, .review-question-img') : null;
+            if (img) { e.preventDefault(); e.stopPropagation(); qbOpenImgZoom(img.src, img.alt || 'Question image'); }
+        });
+    }
+    var qbZoom = { scale: 1, x: 0, y: 0, startX: 0, startY: 0, dragging: false, pinchD: 0 };
+    function qbZoomApply() {
+        var im = document.getElementById('qbZoomImg'); if (!im) return;
+        im.style.transform = 'translate(' + qbZoom.x + 'px,' + qbZoom.y + 'px) scale(' + qbZoom.scale + ')';
+        var lb = document.getElementById('qbZoomLabel'); if (lb) lb.textContent = Math.round(qbZoom.scale * 100) + '%';
+    }
+    function qbZoomSet(s) { qbZoom.scale = Math.max(1, Math.min(5, s)); qbZoomApply(); }
+    function qbOpenImgZoom(src, alt) {
+        var ov = document.getElementById('qbZoomOverlay');
+        if (!ov) {
+            ov = document.createElement('div'); ov.id = 'qbZoomOverlay';
+            ov.innerHTML = '<div class="qb-zoom-bar"><button type="button" class="qb-zoom-btn" data-z="out">-</button><span class="qb-zoom-pct" id="qbZoomLabel">200%</span><button type="button" class="qb-zoom-btn" data-z="in">+</button><button type="button" class="qb-zoom-btn qb-zoom-close" data-z="close">X</button></div><div class="qb-zoom-stage" id="qbZoomStage"><img id="qbZoomImg" alt=""></div><div class="qb-zoom-hint">Drag to move - Pinch / scroll / + - to zoom - Tap outside image to close</div>';
+            document.body.appendChild(ov);
+            ov.addEventListener('click', function(e) {
+                var b = (e.target && e.target.closest) ? e.target.closest('[data-z]') : null;
+                if (b) { var a = b.getAttribute('data-z'); if (a === 'close') qbZoomClose(); else if (a === 'in') qbZoomSet(qbZoom.scale * 1.4); else if (a === 'out') qbZoomSet(qbZoom.scale / 1.4); return; }
+                if (e.target.id === 'qbZoomStage' || e.target.id === 'qbZoomOverlay') qbZoomClose();
+            });
+            var stage = ov.querySelector('#qbZoomStage');
+            var im = ov.querySelector('#qbZoomImg');
+            im.addEventListener('dblclick', function() { qbZoom.x = 0; qbZoom.y = 0; qbZoomSet(qbZoom.scale > 1.6 ? 1 : 2.5); });
+            ov.addEventListener('wheel', function(e) { e.preventDefault(); qbZoomSet(qbZoom.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+            stage.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 1) { qbZoom.dragging = true; qbZoom.startX = e.touches[0].clientX - qbZoom.x; qbZoom.startY = e.touches[0].clientY - qbZoom.y; }
+                else if (e.touches.length === 2) { qbZoom.dragging = false; qbZoom.pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+            }, { passive: true });
+            stage.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 1 && qbZoom.dragging) { e.preventDefault(); qbZoom.x = e.touches[0].clientX - qbZoom.startX; qbZoom.y = e.touches[0].clientY - qbZoom.startY; qbZoomApply(); }
+                else if (e.touches.length === 2) { e.preventDefault(); var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (qbZoom.pinchD > 0) qbZoomSet(qbZoom.scale * (d / qbZoom.pinchD)); qbZoom.pinchD = d; }
+            }, { passive: false });
+            stage.addEventListener('touchend', function() { qbZoom.dragging = false; qbZoom.pinchD = 0; });
+            var md = false, mx = 0, my = 0;
+            stage.addEventListener('mousedown', function(e) { md = true; mx = e.clientX - qbZoom.x; my = e.clientY - qbZoom.y; });
+            document.addEventListener('mousemove', function(e) { if (md) { qbZoom.x = e.clientX - mx; qbZoom.y = e.clientY - my; qbZoomApply(); } });
+            document.addEventListener('mouseup', function() { md = false; });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') qbZoomClose(); });
+        }
+        var im2 = document.getElementById('qbZoomImg');
+        im2.src = src; im2.alt = alt || '';
+        qbZoom.scale = 2; qbZoom.x = 0; qbZoom.y = 0;
+        ov.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        qbZoomApply();
+    }
+    function qbZoomClose() {
+        var ov = document.getElementById('qbZoomOverlay'); if (ov) ov.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+    function renderDashboard() {
+        const c = document.getElementById("dashboardContainer");
+        if (c) c.innerHTML = `<div class="institute-name">DR SAHITHA IAS ACADEMY</div><div style="font-size:0.9rem;">(Since 2025)</div><div style="margin:8px 0 0; font-size:1.5rem;font-weight:800;color:var(--accent);">📖 ${escapeHtml(dashboard.examTitle)}</div><div>TEST.NO - ${escapeHtml(dashboard.testNo)}</div><div>📅 DATE: ${escapeHtml(dashboard.date)}</div><div>📖 SUBJECT: ${escapeHtml(dashboard.subject)}</div><div>🎯 TOPIC: ${escapeHtml(dashboard.topic)}</div><div>⏱️ DURATION: ${escapeHtml(dashboard.duration)} MIN</div><div>🏆 TOTAL MARKS: ${dashboard.totalMarks}</div>`;
+        const ts = document.getElementById("totalQsSpan"); if (ts) ts.innerText = `/${dashboard.totalMarks}`;
+    }
+    function autoSaveState() { if (!quizActive || isSubmitted) return; try { localStorage.setItem("tetEnglishAutoResume", JSON.stringify({ userAnswers: userAnswers, currentIndex: currentIndex, timeLeft: timeLeft, startTimestamp: startTimestamp, isSubmitted: false, quizActive: true, savedAt: Date.now(), language: currentLanguage })); } catch(e) {} }
+    function showResumePopup(savedState) {
+        const answeredCount = savedState.userAnswers.filter(a => a !== null).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        document.body.insertAdjacentHTML("beforeend", `<div id="resumeModal" class="modal-overlay"><div class="modal-container"><h3>🔄 Unfinished Exam Found</h3><p>You have an incomplete exam.<br><strong>${answeredCount}</strong> questions answered, <strong>${remaining}</strong> remaining.<br>Do you want to continue?</p><div class="modal-buttons"><button id="modalResumeBtn" class="btn">✅ Resume</button><button id="modalNewBtn" class="btn btn-secondary">❌ Start New</button></div></div></div>`);
+        document.getElementById("modalResumeBtn").onclick = () => { document.getElementById("resumeModal").remove(); autoResumeExam(savedState); };
+        document.getElementById("modalNewBtn").onclick = () => { document.getElementById("resumeModal").remove(); try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {} };
+    }
+    function checkForAutoResume() {
+        let saved = null;
+        try { saved = localStorage.getItem("tetEnglishAutoResume"); } catch(e) {}
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state && !state.isSubmitted) {
+                    if (state.language) currentLanguage = state.language;
+                    updateUILanguage();
+                    showResumePopup(state);
+                    return true;
+                } else try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+            } catch(e) { try { localStorage.removeItem("tetEnglishAutoResume"); } catch(er) {} }
+        }
+        return false;
+    }
+    function autoResumeExam(state) {
+        userAnswers = state.userAnswers;
+        currentIndex = state.currentIndex;
+        timeLeft = state.timeLeft;
+        startTimestamp = state.startTimestamp;
+        quizActive = true; isSubmitted = false;
+        if (state.language) currentLanguage = state.language;
+        updateUILanguage();
+        const m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+        renderQuestion(); startTimer();
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+    }
+    function clearAllAndRestart() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("quizContainer").style.display = "none";
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; isSubmitted = false;
+        if (window.history && window.history.state && window.history.state.resultPage) {
+            history.back();
+        }
+    }
+    function openNativeLeaderboard() {
+        if (window.AndroidBridge && window.AndroidBridge.openLeaderboard) {
+            window.AndroidBridge.openLeaderboard(dashboard.examTitle + " - " + dashboard.testNo);
+        } else {
+            alert("Leaderboard is only available inside the Android App.");
+        }
+    }
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    if (typeof injectedAnswers !== "undefined" && injectedAnswers.length > 0) { userAnswers = injectedAnswers; }
+    let currentIndex = 0;
+    let timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+    let timerInterval = null;
+    let quizActive = false;
+    let startTimestamp = null;
+    let isSubmitted = false;
+    function getCurrentQuestionText(q) { return currentLanguage === "en" ? (q.en || q.ta) : (q.ta || q.en); }
+    function getCurrentOptions(q) { var a = currentLanguage === "en" ? q.optionsEn : q.optionsTa; var b = currentLanguage === "en" ? q.optionsTa : q.optionsEn; var arr = (a && a.some(function(o){ return o; })) ? a.slice() : (b || []).slice(); while(arr.length && !String(arr[arr.length-1] || '').trim()) arr.pop(); return arr.map(function(o){ return String(o || '').replace(/\s*\(correc?t+\)\s*$/i, '').replace(/(?<!\b(?:are|is))\s+correc?t\s*$/i, ''); }); }
+        // V216: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        function qbSecNo(idx){ var sec=(QUESTIONS[idx]||{}).section||""; if(!sec) return idx+1; var n=0; for(var k=0;k<=idx;k++){ if(((QUESTIONS[k]||{}).section||"")===sec) n++; } return n; }
+        // V217: Direction 11-15 stored on Q11 must show on Q11-Q15.
+        function qbDirectionFor(idx){ var n = qbSecNo(idx); var mySec=(QUESTIONS[idx]||{}).section||""; function dirOf(o){ return currentLanguage === "en" ? (o.directionEn || o.direction || "") : (o.directionTa || o.directionEn || o.direction || ""); } var own = dirOf(QUESTIONS[idx] || {}); var ownM = String((QUESTIONS[idx]||{}).directionRange || "").match(/(d{1,3})s*-s*Q?(d{1,3})/) || String(own).match(/(d{1,3})s*-s*Q?(d{1,3})/); if(own && (!ownM || (n >= parseInt(ownM[1],10) && n <= parseInt(ownM[2],10)))) return { text: own, range: (QUESTIONS[idx]||{}).directionRange || "" }; for(var j=idx;j>=0;j--){ var o = QUESTIONS[j] || {}; if(((o.section||""))!==mySec) continue; var txt = dirOf(o); if(!txt) continue; var m = String(o.directionRange || "").match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(!m) m = String(txt).match(/(\d{1,3})\s*-\s*Q?(\d{1,3})/); if(m && n >= parseInt(m[1],10) && n <= parseInt(m[2],10)) return { text: txt, range: o.directionRange || ("Q"+m[1]+"-Q"+m[2]) }; } return { text: "", range: "" }; }
+        function qbFixMangledTextDollar(s){ if(!s || s.indexOf(String.fromCharCode(36))<0) return s; var out=String(s); var cmd='(?:text|mathrm|textbf|textit|emph|mathbf)'; var BS=String.fromCharCode(92); var re1=new RegExp(BS+String.fromCharCode(36)+' *'+BS+BS+cmd+BS+String.fromCharCode(123)+BS+String.fromCharCode(36)+' *([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re1,'$1'); var re2=new RegExp(BS+String.fromCharCode(36)+BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125)+BS+String.fromCharCode(36),'g'); out=out.replace(re2,'$1'); var re3=new RegExp(BS+BS+cmd+BS+String.fromCharCode(123)+'([^{}]*)'+BS+String.fromCharCode(125),'g'); out=out.replace(re3,'$1'); return out; }
+        // V218: $...$ with NO maths character inside is not maths (Match: $m - 1.$ , $A-4, B-1, C-2, D-3$). Unwrap to plain text.
+        function qbIsFakeMath(inner){ var s=String(inner||String.fromCharCode(39)+String.fromCharCode(39)).trim(); if(!s) return true; if(s.indexOf(String.fromCharCode(92))>=0) return false; var MATH=String.fromCharCode(94)+String.fromCharCode(95)+String.fromCharCode(61)+String.fromCharCode(43)+String.fromCharCode(42)+String.fromCharCode(47)+String.fromCharCode(60)+String.fromCharCode(62)+String.fromCharCode(124)+String.fromCharCode(123)+String.fromCharCode(125)+String.fromCharCode(91)+String.fromCharCode(93); for(var k=0;k<s.length;k++){ if(MATH.indexOf(s.charAt(k))>=0) return false; } return true; }
+        function qbUnwrapFakeMath(s){ s = qbFixMangledTextDollar(s); if(!s || s.indexOf(String.fromCharCode(36))<0) return s; return String(s).replace(/\$[^$\n]+\$/g, function(m){ var inner=m.slice(1,-1); if(qbIsFakeMath(inner)) return inner; return m; }); }
+    function qbFixUnpairedDollar(s){ if(!s || s.indexOf(String.fromCharCode(36)) < 0) return s; var str = String(s), count = 0, lastIdx = -1; for(var i = 0; i < str.length; i++){ if(str[i] === String.fromCharCode(36) && (i === 0 || str[i-1] !== String.fromCharCode(92))){ count++; lastIdx = i; } } if(count % 2 === 1 && lastIdx >= 0){ var tail = str.slice(lastIdx + 1, lastIdx + 13); if(/[<>=+\-*/^\\]/.test(tail)) str = str.slice(0, lastIdx) + str.slice(lastIdx + 1); } return str; } // V196: lone $ never renders as maths - drop it
+    function qbHighlightHtml(s){
+        var out = String(s||'').replace(/==([^=]+?)==/g, '<mark class="qb-hl">$1</mark>');
+        var prot = [];
+        // V210: ### = line break in question text too (letters).
+        out = out.replace(/(?:<br\s*\/?>|\s)*###(?:<br\s*\/?>|\s)*/g, '<br><br>').replace(/(?:<br\s*\/?>|\s)*\[PARA\](?:<br\s*\/?>|\s)*/g, '<br><br>').replace(/\r?\n/g, '<br>');
+        out = out.replace(/<\/?(?:br|mark|p|b|i|u|sub|sup|span|strong|em|div|li|ul|ol|table|tr|td|th)(?:\s[^>]*)?\/?>/gi, function(m){ prot.push(m); return '\u0002'+(prot.length-1)+'\u0002'; });
+        out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return out.replace(/\u0002(\d+)\u0002/g, function(m, i){ return prot[+i]; });
+    }
+    function qbMatchTableHtml(text){
+        var raw = String(text || '');
+        var prompt = '';
+        var header = null;
+        var rows = [];
+        var cleanCell = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/[\u21c5\u2195]/g, '').replace(/[\t\r\n]+/g, ' ').trim(); };
+        var cleanPrompt = function(x){ return String(x || '').replace(/<[^>]+>/g, ' ').replace(/[\t\r\n]+/g, ' ').trim(); };
+        var hasMarker = function(c){ return /^\s*(\([A-Ea-e\u0b85-\u0b88]\)|[A-Ea-e\u0b85-\u0b88][.)]|\d+[.)]|\(?(iv|iii|ii|i|v)\)?[.)]?)/i.test(c); };
+        var tableM = raw.match(/<table[\s\S]*?<\/table>/i);
+        if (tableM) {
+            var before = cleanPrompt(raw.slice(0, raw.indexOf(tableM[0])));
+            if (before) prompt = before;
+            var trs = raw.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+            for (var ti = 0; ti < trs.length; ti++) {
+                var cells = [];
+                var cm = trs[ti].match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || [];
+                for (var ci = 0; ci < cm.length; ci++) { var cc = cleanCell(cm[ci]); if (cc) cells.push(cc); }
+                if (cells.length >= 4) rows.push([(cells[0] + ' ' + cells[1]).trim(), (cells[2] + ' ' + cells[3]).trim()]); // V226: stored table row is [marker, text, marker, text] — keep BOTH pairs
+                else if (cells.length === 3 && cells[1] === '') rows.push([cells[0], cells[2]]); // old spacer table
+                else if (cells.length >= 2) rows.push([cells[0], cells[1]]);
+                else if (cells.length === 1 && !prompt) prompt = cells[0];
+            }
+            if (rows.length && !hasMarker(rows[0][0]) && !hasMarker(rows[0][1])) header = rows.shift();
+        } else {
+            var s = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?(p|div|li)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ');
+            var lines = s.split(/\n+/);
+            for (var li = 0; li < lines.length; li++) {
+                var line = lines[li].trim(); if (!line) continue;
+                if (line.indexOf('||') === -1) { if (!prompt) prompt = line; continue; }
+                var parts = line.split('||').map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+                if (parts.length < 2) continue;
+                if (!header && !hasMarker(parts[0]) && !hasMarker(parts[1])) { header = [parts[0], parts[1]]; continue; }
+                rows.push([parts[0], parts[1]]);
+            }
+        }
+        if (!rows.length) return '';
+        if (!prompt || (/column|list/i.test(prompt) && !/match/i.test(prompt))) prompt = 'Match the following:';
+        var h1 = header ? header[0] : 'COLUMN 1';
+        var h2 = header ? header[1] : 'COLUMN 2';
+        function qbSplitMatchMarker(c){ var s=String(c || '').trim(); var sp=s.indexOf(' '); if(sp<=0) return ['',s]; var tok=s.slice(0,sp); var core=tok; if(core.charAt(0)==='(') core=core.slice(1); var last=core.charAt(core.length-1); if(last===')' || last==='.') core=core.slice(0,-1); if(!core) return ['',s]; var isNum=true; for(var k=0;k<core.length;k++){ if(core.charAt(k)<'0' || core.charAt(k)>'9'){ isNum=false; break; } } if(isNum) return [tok,s.slice(sp+1).trim()]; if(core.length===1){ var code=core.charCodeAt(0); if((code>=65 && code<=69) || (code>=97 && code<=101) || (code>=2949 && code<=2952)) return [tok,s.slice(sp+1).trim()]; } var low=core.toLowerCase(); if(low==='i' || low==='ii' || low==='iii' || low==='iv' || low==='v') return [tok,s.slice(sp+1).trim()]; return ['',s]; }
+        var out = '';
+        if (prompt) out += '<b>' + prompt + '</b><br>'; // V286 exact: no forced gap after Match heading
+        out += "<table style='width:100%; border-collapse:collapse; table-layout:fixed;'>";
+        out += "<colgroup><col style='width:2.4em'><col style='width:46%'><col style='width:2.4em'><col></colgroup>";
+        out += "<tr><td colspan='2' style='padding:18px 24px 14px 0; font-weight:700; vertical-align:top;'>" + h1 + "</td><td colspan='2' style='padding:18px 0 14px 0; font-weight:700; vertical-align:top;'>" + h2 + "</td></tr>";
+        for (var ri = 0; ri < rows.length; ri++) { var L = qbSplitMatchMarker(rows[ri][0]); var R = qbSplitMatchMarker(rows[ri][1]); out += "<tr><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + L[0] + "</td><td style='padding:10px 24px 10px 0; vertical-align:top;'>" + L[1] + "</td><td style='padding:10px 6px 10px 0; vertical-align:top; font-weight:700; white-space:nowrap;'>" + R[0] + "</td><td style='padding:10px 0; vertical-align:top;'>" + R[1] + "</td></tr>"; }
+        out += '</table>';
+        return out;
+    }
+    function renderQuestion() {
+        if (QUESTIONS.length === 0) {
+            document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ No questions loaded.</div>';
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const txt = getCurrentQuestionText(q);
+        const optsArray = getCurrentOptions(q);
+        const sel = userAnswers[currentIndex];
+        let displayTxt = qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(txt))); // V218
+        let extraClass = "question-text";
+        let passageHtml = "";
+        const _qbDir = qbDirectionFor(currentIndex); const dirText = _qbDir.text; const dirRange = _qbDir.range; // V216
+        if (q.type === "rc") {
+            let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+            if (pText && dirText) passageHtml = `<div class="direction-box"><b>${/^\s*(Directions?|Instructions?|Headline)\b/i.test(dirText) ? '' : (dirRange ? 'Directions (' + dirRange + '): ' : 'Directions: ')}${dirText}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+            else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            else displayTxt = `<div class="passage-box">${txt}</div>`;
+        } else if (q.type === "puzzle") {
+            displayTxt = `<div class="puzzle-box">${txt}</div>`;
+            extraClass = "question-text";
+        } else if (q.type === "match" || q.match || txt.indexOf("||") !== -1) {
+            const _tbl = qbMatchTableHtml(qbUnwrapFakeMath(txt));
+            if (_tbl) { displayTxt = _tbl; }
+        }
+        let imageHtml = "";
+        const urlsToLoad = [];
+        if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+        else if (q.imageUrl && q.imageUrl.trim() !== "") urlsToLoad.push(q.imageUrl);
+        urlsToLoad.forEach(url => {
+            let safeUrl = getSafeImageUrl(url);
+            imageHtml += `<div class="img-zoom-wrapper"><img src="${escapeHtml(safeUrl)}" alt="Question image" loading="lazy"></div>`;
+        });
+        let optsHtml = "";
+        optsArray.forEach((opt, i) => {
+            optsHtml += `<div class="option-item ${sel===i ? "selected" : ""}" onclick="selectOption(${i})">
+                <span class="option-letter">${String.fromCharCode(65+i)}.</span>
+                <span class="option-text">${qbHighlightHtml(qbUnwrapFakeMath(qbFixUnpairedDollar(opt)))}</span>
+            </div>`;
+        });
+        document.getElementById("questionArea").innerHTML = `
+            ${passageHtml}
+            <div style="padding: 0 16px 20px 16px;">
+                ${imageHtml}
+                <div class="${extraClass}">${qbSecNo(currentIndex)}. ${displayTxt}</div>
+                <div>${optsHtml}</div>
+            </div>
+        `;
+        updateTopClearButton();
+        updateNavButtons(); updatePalette();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+    }
+    function updateTopClearButton() {
+        const container = document.getElementById("topClearBtnContainer");
+        if (!container) return;
+        const sel = userAnswers[currentIndex];
+        if (sel !== null && sel !== undefined) {
+            container.innerHTML = `<button class="btn btn-danger" style="padding: 6px 14px; font-size: 0.8rem; min-height: auto; opacity: 0.9; border-radius: 40px;" onclick="clearSelection()">✖ Clear Selection</button>`;
+        } else {
+            container.innerHTML = "";
+        }
+    }
+    function selectOption(optIndex) {
+        if (isSubmitted) return;
+        // V202: re-tapping the selected option KEEPS it selected (see selectOption).
+        userAnswers[currentIndex] = optIndex;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+
+    function clearSelection() {
+        if (isSubmitted) return;
+        userAnswers[currentIndex] = null;
+        renderQuestion(); updatePalette(); autoSaveState();
+    }
+    function updateNavButtons() {
+        if (QUESTIONS.length === 0) { document.getElementById("navButtons").innerHTML = ""; return; }
+        const t = translations[currentLanguage];
+        let html = `<button class="btn btn-secondary" onclick="prevQuestion()">${t.prevBtn}</button>`;
+        if (currentIndex === QUESTIONS.length-1) html += `<button class="btn btn-danger" onclick="submitQuiz()">${t.submitBtn}</button>`;
+        else html += `<button class="btn" onclick="nextQuestion()">${t.nextBtn}</button>`;
+        document.getElementById("navButtons").innerHTML = html;
+    }
+    function prevQuestion() { if (!isSubmitted && currentIndex>0) { currentIndex--; renderQuestion(); autoSaveState(); } }
+    function nextQuestion() { if (!isSubmitted && currentIndex<QUESTIONS.length-1) { currentIndex++; renderQuestion(); autoSaveState(); } }
+    function updatePalette() {
+        const ps = document.getElementById("paletteScroll");
+        if (!ps) return;
+        ps.innerHTML = "";
+        if (QUESTIONS.length === 0) return;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = qbSecNo(i); btn.title = (QUESTIONS[i].section||"") + " Q" + qbSecNo(i); btn.classList.add("q-palette");
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            btn.onclick = (function(idx) { return function() { if (!isSubmitted) { currentIndex = idx; renderQuestion(); updatePalette(); autoSaveState(); } }; })(i);
+            ps.appendChild(btn);
+        }
+    }
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isSubmitted) return;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isSubmitted) submitQuiz(); }
+            else {
+                timeLeft--;
+                const m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById("timerDisplay").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+                if (timeLeft % 10 === 0) autoSaveState();
+                if (timeLeft === 0) submitQuiz();
+            }
+        }, 1000);
+    }
+    let currentReviewIndex = 0;
+    function buildDetailedReview() {
+        let html = "";
+        for (let i=0; i<QUESTIONS.length; i++) {
+            const q = QUESTIONS[i]; const u = userAnswers[i]; const corr = q.answer;
+            const isCorr = (u !== null && u !== undefined && u === corr);
+            const txt = getCurrentQuestionText(q) || "";
+            const optsArray = getCurrentOptions(q) || [];
+            let optsHtml = "";
+            optsArray.forEach((_, idx) => {
+                let cssClass = "option-item";
+                let markerHtml = "";
+                if (idx === corr) { cssClass += " correct"; markerHtml = "<div class='marker'>✔</div>"; }
+                else if (u === idx && idx !== corr) { cssClass += " wrong"; markerHtml = "<div class='marker'>✖</div>"; }
+                optsHtml += `<div class="${cssClass}"><span>${String.fromCharCode(65+idx)}. ${qbUnwrapFakeMath(optsArray[idx])}</span>${markerHtml}</div>`;
+            });
+            let passageHtml = "";
+            const _qbDirR = qbDirectionFor(i); const dirTextR = _qbDirR.text; const dirRangeR = _qbDirR.range; // V216
+            if (q.type === "rc") {
+                let pText = currentLanguage === "en" ? (q.passageTextEN || q.passageEn || q.passage) : (q.passageTextTA || q.passageTa || q.passage);
+                if (pText && dirTextR) passageHtml = `<div class="direction-box"><b>${/^\s*(Directions?|Instructions?|Headline)\b/i.test(dirTextR) ? '' : (dirRangeR ? 'Directions (' + dirRangeR + '): ' : 'Directions: ')}${dirTextR}</b><br>${pText}</div>`; // V101: Direction + passage = ONE box
+                else if (pText) passageHtml = `<div class="passage-box">${pText}</div>`;
+            } else if (q.type === "puzzle") {
+                passageHtml = `<div class="puzzle-box">${txt}</div>`;
+            }
+            let imgHtml = "";
+            const urlsToLoad = [];
+            if (q.imageUrls && Array.isArray(q.imageUrls)) q.imageUrls.forEach(u => urlsToLoad.push(u));
+            else if (q.imageUrl && String(q.imageUrl).trim() !== "") urlsToLoad.push(q.imageUrl);
+            urlsToLoad.forEach(url => {
+                let safeUrl = getSafeImageUrl(url);
+                imgHtml += `<img class="review-question-img" src="${escapeHtml(safeUrl)}" alt="Q${i+1} image" loading="eager">`;
+            });
+            const displayTxtR = (q.type === "match" || q.match || txt.indexOf("||") !== -1) ? (qbMatchTableHtml(qbUnwrapFakeMath(txt)) || qbUnwrapFakeMath(txt)) : qbUnwrapFakeMath(txt);
+            const userAns = (u !== null && u !== undefined && u !== -1) ? `${String.fromCharCode(65+u)}. ${optsArray[u]}` : "Not answered";
+            html += `<div class="review-card" id="review-card-${i}" style="display: none;">
+                        <div class="question-text" style="font-weight:bold; font-size:16px; margin-bottom:8px; word-wrap: break-word; overflow-wrap: break-word; white-space:pre-wrap;">Q${qbSecNo(i)}. ${displayTxtR}</div>
+                        ${passageHtml}
+                        ${imgHtml}
+                        <div class="your-answer">Your Answer: ${userAns}</div>
+                        <div class="correct-answer">Correct Answer: ${String.fromCharCode(65+corr)}. ${optsArray[corr]}</div>
+                        ${optsHtml}
+                    </div>`;
+        }
+        document.getElementById("reviewList").innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise().catch(function(e){console.error(e);}); }
+        initImageZoom();
+        document.querySelectorAll("#reviewList img").forEach(img => {
+            if (!img.complete) { const pre = new Image(); pre.src = img.src; }
+        });
+        currentReviewIndex = 0;
+        showReviewCard(currentReviewIndex);
+    }
+    function showReviewCard(index) {
+        const cards = document.querySelectorAll(".review-card");
+        if (cards.length === 0) return;
+        cards.forEach(c => c.style.display = "none");
+        cards[index].style.display = "block";
+        document.getElementById("reviewPageText").innerText = `${index + 1} / ${cards.length}`;
+        document.getElementById("prevReviewBtn").disabled = (index === 0);
+        document.getElementById("nextReviewBtn").disabled = (index === cards.length - 1);
+        document.getElementById("reviewPagination").style.display = "flex";
+        window.scrollTo(0, 0);
+    }
+    function navigateReview(direction) {
+        const cards = document.querySelectorAll(".review-card");
+        currentReviewIndex += direction;
+        if (currentReviewIndex >= 0 && currentReviewIndex < cards.length) {
+            showReviewCard(currentReviewIndex);
+        }
+    }
+    async function downloadPdfWithAssets(btn) {
+        const originalText = btn ? btn.innerText : "📄 Download PDF";
+        if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing..."; }
+        try {
+            if (window.MathJax && MathJax.typesetPromise) { try { await MathJax.typesetPromise(); } catch(e) {} }
+            document.querySelectorAll(".review-card").forEach(c => c.style.display = "block");
+            document.getElementById("reviewPagination").style.display = "none";
+            await new Promise(r => setTimeout(r, 600));
+            if (window.AndroidBridge && window.AndroidBridge.printPage) {
+                window.AndroidBridge.printPage();
+                if (btn) btn.innerText = "✅ Select Save as PDF";
+            } else {
+                window.print();
+            }
+        } catch (e) {
+            console.error("PDF export failed:", e);
+        } finally {
+            setTimeout(() => { 
+                if (btn) { btn.disabled = false; btn.innerText = originalText; }
+                showReviewCard(currentReviewIndex);
+            }, 3000);
+        }
+    }
+    async function sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore) {
+        if (!GOOGLE_SHEET_URL) return;
+        const studentName = window.actualStudentName || "Student";
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "Candidate Name": studentName,
+                    "Test No": dashboard.testNo,
+                    "Subject": dashboard.subject,
+                    "Topic Name": dashboard.topic,
+                    "Total Questions": QUESTIONS.length,
+                    "Correct Answers": correct,
+                    "Incorrect Answers": incorrect,
+                    "Final Score (after negative marking)": finalScore,
+                    "Accuracy (%)": ((correct/QUESTIONS.length)*100).toFixed(1),
+                    "Time Taken": timeStr
+                })
+            });
+        } catch(err) { console.error("Sheet Error:", err); }
+    }
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true; quizActive = false; clearInterval(timerInterval);
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        // V202: save the per-question answers so a later review open (?review=true)
+        // can restore them. This key was read by checkForReview but NEVER saved.
+        try { localStorage.setItem("reviewAnswers", JSON.stringify(userAnswers)); } catch(e) {}
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++; // V200: -1/undefined are skipped, not wrong (same as confirmLeaveResult)
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        try {
+            if (window.AndroidBridge && window.AndroidBridge.submitScore) {
+                window.AndroidBridge.submitScore(JSON.stringify({
+                    testId: dashboard.testNo || "",
+                    testName: dashboard.examTitle + " - " + dashboard.testNo,
+                    correct: correct, wrong: incorrect, skipped: na,
+                    total: QUESTIONS.length, score: finalScore,
+                    stayOnScreen: true, answers: userAnswers, questions: QUESTIONS
+                }));
+            }
+        } catch (e) { console.log("Bridge error", e); }
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        const takenSec = startTimestamp ? Math.floor((Date.now()-startTimestamp)/1000) : ((parseInt(dashboard.duration)||15)*60 - timeLeft);
+        const mins = Math.floor(takenSec/60), secs = takenSec%60, timeStr = `${mins}:${secs.toString().padStart(2,"0")}`;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = `${acc.toFixed(1)}%`;
+        document.getElementById("timeTakenSpan").innerHTML = timeStr;
+        document.getElementById("resultTopicName").innerHTML = `📖 Topic: ${dashboard.topic}`;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", `${pct}%`);
+        buildDetailedReview();
+        sendToGoogleSheet(correct, incorrect, na, timeStr, finalScore);
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        history.replaceState({ resultPage: true }, "", "#result");
+    }
+    function startNewExam() {
+        try { localStorage.removeItem("tetEnglishAutoResume"); } catch(e) {}
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        timeLeft = (parseInt(dashboard.duration) || 15) * 60;
+        startTimestamp = Date.now();
+        quizActive = true; isSubmitted = false;
+        // V77: NEVER use prompt() — blocked in preview iframe, Cancel = dead START button.
+        let candidateName = window.actualStudentName || "Preview Candidate";
+        window.actualStudentName = candidateName;
+        document.getElementById("quizCandidateName").innerText = candidateName;
+        // V77: show quiz screen FIRST, then render — render error must not trap you on Start.
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "block";
+        document.getElementById("resultContainer").style.display = "none";
+        try { renderQuestion(); startTimer(); }
+        catch(e){ document.getElementById("questionArea").innerHTML = '<div class="empty-message">⚠️ Could not show question: ' + (e && e.message ? e.message : e) + '</div>'; }
+    }
+    renderDashboard();
+    document.documentElement.setAttribute("data-theme", "dark");
+    updateUILanguage();
+    checkForAutoResume();
+    // V202: the review path was defined but never called, so ?review=true never restored answers.
+    if (new URLSearchParams(window.location.search).get("review") === "true") { checkForReview(); }
+    window.addEventListener("popstate", function(e) {
+        if (isSubmitted && document.getElementById("resultContainer").style.display === "block") {
+            history.pushState({ resultPage: true }, "", "#result");
+            confirmLeaveResult();
+        }
+    });
+    function confirmLeaveResult() {
+        if (window.AndroidBridge && window.AndroidBridge.exitResultPage) {
+            window.AndroidBridge.exitResultPage();
+        } else {
+            history.back();
+        }
+    }
+    window.checkForReview = function() {
+        // V202: an empty injected array must NOT wipe good in-memory answers.
+        if (typeof injectedAnswers !== "undefined" && Array.isArray(injectedAnswers) && injectedAnswers.length > 0) {
+            userAnswers = injectedAnswers;
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("review") === "true") {
+                let savedAnswers = null; try { savedAnswers = localStorage.getItem("reviewAnswers"); } catch(e) {}
+                if (savedAnswers) {
+                    try { userAnswers = JSON.parse(savedAnswers); } catch(e) {}
+                }
+            }
+        }
+        try { localStorage.removeItem("reviewAnswers"); } catch(e) {}
+        isSubmitted = true; quizActive = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        let correct=0, incorrect=0, na=0;
+        for (let i=0; i<QUESTIONS.length; i++) {
+            if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] === -1) na++;
+            else if (userAnswers[i] === QUESTIONS[i].answer) correct++;
+            else incorrect++;
+        }
+        const negMark = dashboard.negativeMark || 0;
+        const finalScore = correct - (incorrect * negMark);
+        const acc = (QUESTIONS.length===0)?0:(correct/QUESTIONS.length)*100;
+        document.getElementById("finalScore").innerText = finalScore;
+        document.getElementById("correctCountStat").innerText = correct;
+        document.getElementById("incorrectCountStat").innerText = incorrect;
+        document.getElementById("notAttemptedStat").innerText = na;
+        document.getElementById("accuracySpan").innerHTML = acc.toFixed(1) + "%";
+        document.getElementById("resultTopicName").innerHTML = "📖 Topic: " + dashboard.topic;
+        const pct = (QUESTIONS.length===0)?0:(finalScore/QUESTIONS.length)*100;
+        document.getElementById("scoreRing").style.setProperty("--score-percent", pct + "%");
+        buildDetailedReview();
+    };
+    window.addEventListener("beforeunload", function() { if (quizActive && !isSubmitted) autoSaveState(); });
+</script>
+</body>
+</html>
